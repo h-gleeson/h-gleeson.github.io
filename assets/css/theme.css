@@ -40,6 +40,16 @@
     --text-label:  #9E9E9E;
     --mono:        'Share Tech Mono', 'Courier New', monospace;
     --sans:        'Space Grotesk', system-ui, sans-serif;
+    /* Adobe Fonts kit ywv5zti (linked in each page's <head>) */
+    --cusp-round:        'p22-cusp-round', var(--sans);
+    --cusp-round-slant:  'p22-cusp-round-slant', var(--sans);
+    --cusp-square:       'p22-cusp-square', var(--sans);
+    --cusp-square-slant: 'p22-cusp-square-slant', var(--sans);
+    --gravel:            'bd-gravel-vf', var(--sans);   /* bold (700) only */
+    --narly:             'narly', var(--sans);          /* 400 and 700 */
+    --narly-outline:     'narly-outline', var(--sans);  /* 400 only */
+    --narly-inline:      'narly-inline', var(--sans);   /* bold (700) only */
+    --velzyland:         'velzyland', var(--sans);
     /* Legacy aliases kept for any residual usages */
     --bg-color:       #0A0A0A;
     --text-color:     #FFFFFF;
