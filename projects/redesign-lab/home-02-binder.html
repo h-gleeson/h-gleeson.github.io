@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-motion-control>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>Collector’s binder — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/pack.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script>document.documentElement.classList.add('lazy-art');</script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── Collector's binder ─────────────────────────────────────
+           The site as one trading-card set. Narly for the big type
+           (it has the old card-game feel), BD Gravel for set numbers,
+           Space Grotesk for reading. Sections are binder pages with
+           ring holes; a checklist card ticks off what you've opened. */
+        :root {
+            --page: #111315;          /* binder page */
+            --page-edge: #2A3036;
+            --foil-a: #B2CDE6;
+            --foil-b: #7FA6C9;
+            --hole: #0A0A0A;
+        }
+        :root.light-mode {
+            --page: #FFFFFF;
+            --page-edge: #CFD8E0;
+            --foil-a: #0A69C7;
+            --foil-b: #B2CDE6;
+            --hole: #FAFAFA;
+        }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--orange); }
+        .wrap { max-width: 1240px; margin: 0 auto; padding: 0 5vw 60px; }
+
+        /* Strip across the top */
+        .site-header { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--border); }
+        .set-badge { display: inline-flex; align-items: center; gap: 10px; font: 700 0.9rem/1 var(--gravel); color: var(--text-bright); white-space: nowrap; }
+        .set-badge i { width: 26px; height: 26px; display: grid; place-items: center; font: 700 0.62rem/1 var(--gravel); font-style: normal; color: var(--on-accent); background: var(--accent); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+        .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; }
+        .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 6px; text-decoration: none; font: 700 1rem/1 var(--narly); letter-spacing: 0.02em; }
+        .site-nav a:hover { text-decoration: underline; }
+        .site-header .theme-controls { margin-left: auto; flex-direction: row; }
+
+        /* Set header */
+        .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 36px; padding: 48px 0 44px; }
+        .kicker { font: 700 0.85rem/1.2 var(--gravel); letter-spacing: 0.08em; color: var(--orange); margin-bottom: 16px; }
+        h1 { font: 700 clamp(3.2rem, 9.5vw, 8rem)/0.82 var(--narly); color: var(--text-bright); letter-spacing: -0.01em; margin-bottom: 26px; }
+        h1 em { font: 700 1em/0.82 var(--narly-inline); font-style: normal; display: block; color: var(--orange); }
+        .intro-text { font-size: clamp(1.05rem, 1.5vw, 1.2rem); max-width: 34rem; line-height: 1.6; }
+        .intro-text + .intro-text { margin-top: 10px; }
+        .set-line { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
+        .set-line span { font: 0.8125rem var(--mono); color: var(--text-dim); border: 1px solid var(--border-mid); padding: 5px 9px; border-radius: 999px; }
+        .set-line b { color: var(--text-bright); font-weight: 400; }
+
+        /* Collection box (right of the set header) */
+        .collection {
+            align-self: center; position: relative; overflow: hidden;
+            border: 2px solid var(--foil-a); border-radius: 14px; padding: 22px 22px 24px;
+            background: var(--page);
+            display: grid; gap: 14px;
+        }
+        /* foil sweep, printed as a dither so it stays "techy" */
+        .collection::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.22;
+            background: linear-gradient(115deg, transparent 15%, var(--foil-a) 35%, var(--foil-b) 50%, transparent 70%);
+            -webkit-mask: conic-gradient(at 1px 1px, transparent 75%, #000 0) 0 0 / 3px 3px;
+                    mask: conic-gradient(at 1px 1px, transparent 75%, #000 0) 0 0 / 3px 3px;
+        }
+        .collection > * { position: relative; }
+        .collection h2 { font: 700 1.5rem/1 var(--narly); color: var(--text-bright); }
+        .collection p { font-size: 0.95rem; line-height: 1.5; }
+        .progress { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+        .progress i { height: 18px; border: 2px solid var(--foil-a); border-radius: 3px; }
+        .progress i.on { background: var(--foil-a); }
+        .progress-text { font: 700 0.95rem var(--gravel); color: var(--text-bright); }
+        .progress-text b { color: var(--orange); }
+        .big-rip {
+            justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+            padding: 10px 18px; border: 2px solid var(--text-bright); border-radius: 999px; cursor: pointer;
+            background: var(--accent); color: var(--on-accent); font: 700 1.15rem/1 var(--narly); letter-spacing: 0.02em;
+            box-shadow: 3px 3px 0 var(--text-bright);
+        }
+        .big-rip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--text-bright); }
+        .big-rip[hidden] { display: none; }
+
+        /* Binder pages */
+        .page { position: relative; margin-bottom: 30px; }
+        .section-collapse > summary { list-style: none; cursor: pointer; }
+        .section-collapse > summary::-webkit-details-marker { display: none; }
+        .tab {
+            display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 18px;
+            padding: 14px 18px 14px 20px; background: var(--page); border: 1px solid var(--page-edge);
+            border-radius: 14px 14px 0 0; border-bottom-style: dashed;
+        }
+        .section-collapse:not([open]) > summary .tab, .section-collapse.is-closing > summary .tab { border-radius: 14px; border-bottom-style: solid; }
+        .tab-set { font: 700 0.8rem/1.1 var(--gravel); color: var(--orange); letter-spacing: 0.06em; text-align: center; border: 2px solid currentColor; border-radius: 8px; padding: 6px 8px; min-width: 4.4rem; }
+        .tab-set b { display: block; font-size: 1.4rem; line-height: 1; }
+        .tab h2 { font: 700 clamp(1.7rem, 3.6vw, 2.6rem)/0.95 var(--narly); color: var(--text-bright); }
+        .section-collapse > summary:hover h2 { color: var(--orange); }
+        .tab .section-meta { grid-column: 2; font-size: 0.95rem; color: var(--text-dim); line-height: 1.45; }
+        .tab-count { grid-column: 3; grid-row: 1 / span 2; display: grid; justify-items: center; gap: 6px; font: 0.75rem var(--mono); color: var(--text-dim); }
+        .section-toggle { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border-mid); display: grid; place-items: center; font: 400 1.3rem/1 var(--sans); color: var(--text-bright); transition: transform 0.25s ease; }
+        .section-collapse[open] > summary .section-toggle { transform: rotate(45deg); }
+        .section-collapse[open].is-closing > summary .section-toggle { transform: rotate(0deg); }
+        .sheet {
+            --bg: var(--page);
+            position: relative; background: var(--page); border: 1px solid var(--page-edge); border-top: 0;
+            border-radius: 0 0 14px 14px; padding: 10px 10px 4px 42px;
+        }
+        /* three ring holes down the left edge */
+        .sheet::before {
+            content: ''; position: absolute; left: 12px; top: 10%; bottom: 10%; width: 16px; pointer-events: none;
+            background: radial-gradient(circle at 8px 8px, var(--hole) 6px, var(--page-edge) 6.5px 7.5px, transparent 8px) 0 0 / 16px 100% no-repeat,
+                        radial-gradient(circle at 8px 50%, var(--hole) 6px, var(--page-edge) 6.5px 7.5px, transparent 8px),
+                        radial-gradient(circle at 8px calc(100% - 8px), var(--hole) 6px, var(--page-edge) 6.5px 7.5px, transparent 8px);
+        }
+        .sheet .card-rail-wrap { margin-bottom: 14px; }
+        .sheet .rail-hud { font-family: var(--gravel); font-weight: 700; color: var(--text-dim); }
+        .sheet .rail-btn { border-radius: 999px; font-family: var(--gravel); font-weight: 700; }
+        .sheet .rail-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+        /* Checklist card */
+        .checklist { margin: 0 0 30px; border: 2px solid var(--foil-a); border-radius: 14px; background: var(--page); padding: 20px 22px 18px; }
+        .checklist header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin-bottom: 14px; }
+        .checklist h2 { font: 700 1.6rem/1 var(--narly); color: var(--text-bright); }
+        .checklist header p { font: 0.8125rem var(--mono); color: var(--text-dim); }
+        .checklist ol { list-style: none; columns: 2 22rem; column-gap: 36px; }
+        .checklist li { break-inside: avoid; }
+        .checklist a { display: grid; grid-template-columns: 22px 3.2em 1fr auto; align-items: center; gap: 10px; min-height: 2.75rem; padding: 2px 0; border-bottom: 1px dotted var(--border-mid); text-decoration: none; color: var(--text-bright); }
+        .checklist a:hover .cl-title { color: var(--orange); text-decoration: underline; }
+        .cl-box { width: 18px; height: 18px; border: 2px solid var(--text-dim); border-radius: 3px; display: grid; place-items: center; font: 700 0.85rem/1 var(--sans); color: var(--on-accent); }
+        .is-seen .cl-box { background: var(--accent); border-color: var(--accent); }
+        .is-seen .cl-box::before { content: '✓'; }
+        .cl-num { font: 700 0.85rem var(--gravel); color: var(--orange); }
+        .cl-title { font-size: 0.98rem; line-height: 1.3; }
+        .cl-kind { font: 0.72rem var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+
+        /* Pack inserts */
+        .side-trips { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0 0 30px; }
+        .side-trips a { display: grid; gap: 8px; padding: 18px 20px; border: 2px dashed var(--border-mid); border-radius: 14px; text-decoration: none; }
+        .side-trips a:hover { border-color: var(--orange); border-style: solid; }
+        .side-trips span { font: 700 0.8rem var(--gravel); color: var(--orange); letter-spacing: 0.06em; }
+        .side-trips strong { font: 700 1.45rem/1.05 var(--narly); color: var(--text-bright); }
+        .side-trips p { line-height: 1.55; }
+
+        /* Collector profile */
+        .profile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px 34px; padding: 26px 26px 26px 42px; }
+        .monogram { width: 9.5rem; aspect-ratio: 5 / 7; border: 2px solid var(--foil-a); border-radius: 12px; display: grid; place-items: center; font: 400 4.4rem/1 var(--narly-outline); color: var(--orange); position: relative; overflow: hidden; }
+        .monogram span { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: 700 0.7rem var(--gravel); letter-spacing: 0.1em; color: var(--text-dim); }
+        .about-content { max-width: 680px; font-size: 1.05rem; line-height: 1.75; }
+        .about-content p + p { margin-top: 1em; }
+        .contact-list { list-style: none; margin-top: 1.3em; display: flex; flex-wrap: wrap; gap: 10px; }
+        .contact-list li { display: grid; border: 1px solid var(--border-mid); border-radius: 10px; padding: 8px 14px 6px; }
+        .contact-label { font: 700 0.72rem var(--gravel); color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+        .contact-list a { color: var(--text-bright); min-height: 2.25rem; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+
+        section { scroll-margin-top: 20px; }
+
+        @media (max-width: 860px) {
+            .hero { grid-template-columns: 1fr; padding: 30px 0 30px; gap: 26px; }
+        }
+        @media (max-width: 768px) {
+            .wrap { padding: 0 14px 40px; }
+            .site-header { gap: 6px 12px; }
+            .site-nav { order: 3; width: 100%; gap: 0 4px; }
+            .tab { grid-template-columns: auto 1fr; padding: 12px 14px; gap: 6px 12px; }
+            .tab .section-meta { grid-column: 1 / -1; }
+            .tab-count { grid-column: 2; grid-row: 1; justify-self: end; grid-auto-flow: column; align-items: center; }
+            .tab-set { min-width: 0; }
+            .tab h2 { grid-column: 1 / -1; grid-row: 2; }
+            .sheet { padding: 6px 4px 2px 26px; }
+            .sheet::before { left: 5px; width: 14px; }
+            .checklist { padding: 16px 14px; }
+            .checklist a { grid-template-columns: 22px 2.8em 1fr; }
+            .cl-kind { display: none; }
+            .side-trips { grid-template-columns: 1fr; }
+            .profile { grid-template-columns: 1fr; padding: 20px 14px 22px 30px; }
+            .monogram { width: 7rem; font-size: 3.2rem; }
+        }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#projects">Skip to projects</a>
+
+    <div class="wrap">
+        <div class="site-header">
+            <span class="set-badge"><i aria-hidden="true">HG</i>Set 01</span>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#projects">Projects</a>
+                <a href="../../experiments/media/">Play</a>
+                <a href="#about">About me</a>
+                <button type="button" class="pack-sticker" id="rip-pack" aria-haspopup="dialog" aria-controls="pack-dialog" hidden><span>RIP A PACK!!</span></button>
+            </nav>
+            <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+        </div>
+
+        <header class="hero">
+            <div>
+                <p class="kicker">The complete collection · Set 01</p>
+                <h1>Henry <em>Gleeson</em></h1>
+                <p class="intro-text">Architecture, drawings, and things to play with.</p>
+                <p class="intro-text">Hello! I’m a designer (of various things). <a href="#about">More about me</a></p>
+                <div class="set-line" aria-label="What's in the set">
+                    <span><b>12</b> cards</span><span><b>7</b> projects</span><span><b>1</b> essay</span><span><b>4</b> experiments</span><span>full art <b>1 in 20</b></span>
+                </div>
+            </div>
+            <aside class="collection" aria-labelledby="collection-title">
+                <h2 id="collection-title">Your collection</h2>
+                <div class="progress" id="progress" aria-hidden="true"></div>
+                <p class="progress-text" id="progress-text"></p>
+                <p>Every project you open gets checked off in this browser. Or skip the hunting and rip a pack of six.</p>
+                <button type="button" class="big-rip" data-rip hidden>Rip a pack!! <span aria-hidden="true">↗</span></button>
+            </aside>
+        </header>
+
+        <main>
+            <section id="projects" class="page">
+                <details class="section-collapse" open>
+                    <summary>
+                        <div class="tab">
+                            <span class="tab-set">SET<b>01</b></span>
+                            <h2>Projects</h2>
+                            <span class="tab-count"><span>7 cards</span><span class="section-toggle" aria-hidden="true">+</span></span>
+                            <p class="section-meta">Buildings &amp; drawings. Seven projects. Pick a card to take a closer look.</p>
+                        </div>
+                    </summary>
+                    <div class="sheet"><div data-rail="projects"></div></div>
+                </details>
+            </section>
+
+            <section class="checklist" aria-labelledby="checklist-title">
+                <header><h2 id="checklist-title">Checklist</h2><p id="checklist-count"></p></header>
+                <ol id="checklist"></ol>
+            </section>
+
+            <aside class="side-trips" aria-label="More to explore">
+                <a href="../../experiments/media/">
+                    <span>Bonus insert · Something to play with</span>
+                    <strong>Play Tetris on a building ↗</strong>
+                    <p>The Last Archive has an interactive facade. Try Tetris, Snake, or a little music.</p>
+                </a>
+                <a href="../../writings/studio-album-by-war-1975/">
+                    <span>Bonus insert · Something to read</span>
+                    <strong>Studio Album by War — 1975 ↗</strong>
+                    <p>“Architecture is a WEIRD space. I love it.” A few thoughts on being better friends.</p>
+                </a>
+            </aside>
+
+            <section id="writing" class="page">
+                <details class="section-collapse">
+                    <summary>
+                        <div class="tab">
+                            <span class="tab-set">SET<b>02</b></span>
+                            <h2>Writing</h2>
+                            <span class="tab-count"><span>1 card</span><span class="section-toggle" aria-hidden="true">+</span></span>
+                            <p class="section-meta">Words. An essay on architecture, friendship, and paying attention.</p>
+                        </div>
+                    </summary>
+                    <div class="sheet"><div data-rail="writing"></div></div>
+                </details>
+            </section>
+
+            <section id="experiments" class="page">
+                <details class="section-collapse">
+                    <summary>
+                        <div class="tab">
+                            <span class="tab-set">SET<b>03</b></span>
+                            <h2>Experiments</h2>
+                            <span class="tab-count"><span>4 cards</span><span class="section-toggle" aria-hidden="true">+</span></span>
+                            <p class="section-meta">Things to try. Buildings and cards you can mess around with.</p>
+                        </div>
+                    </summary>
+                    <div class="sheet"><div data-rail="experiments"></div></div>
+                </details>
+            </section>
+
+            <section id="about" class="page">
+                <details class="section-collapse" open>
+                    <summary>
+                        <div class="tab">
+                            <span class="tab-set">NO.<b>04</b></span>
+                            <h2>About me</h2>
+                            <span class="tab-count"><span>Collector</span><span class="section-toggle" aria-hidden="true">+</span></span>
+                            <p class="section-meta">Hello. A little about the person making all this.</p>
+                        </div>
+                    </summary>
+                    <div class="sheet profile">
+                        <div class="monogram" aria-hidden="true">HG<span>COLLECTOR</span></div>
+                        <div class="about-content">
+                            <p>I’m Henry Gleeson. I grew up in Northeast Ohio, and my work brings together architecture, drawing, digital modeling, and interactive experiments.</p>
+                            <p>I like a lot of stuff, but some of my favorites are forests, playing the drums, writing, and video games. I love stories. Hearing personal anecdotes always reminds me of the possibilities of life, so let's inspire each other! My contact is below, and thanks for checking out my website!</p>
+                            <ul class="contact-list" aria-label="Contact">
+                                <li><span class="contact-label">Email</span> <a href="mailto:arch.hsgleeson@gmail.com">arch.hsgleeson@gmail.com</a></li>
+                                <li><span class="contact-label">Instagram</span> <a href="https://www.instagram.com/hsgleeson/" rel="noopener noreferrer">@hsgleeson</a></li>
+                                <li><span class="contact-label">LinkedIn</span> <a href="https://www.linkedin.com/in/henry-gleeson-b725252b5/" rel="noopener noreferrer">Henry Gleeson</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        Lab.mountHome();
+        (function () {
+            var esc = Lab.esc, S = Lab.data.sections, pair = Lab.here.layout.pair;
+            var rows = [];
+            [['projects', 'Project'], ['writing', 'Writing'], ['experiments', 'Experiment']].forEach(function (s) {
+                S[s[0]].cards.forEach(function (c) {
+                    rows.push({ key: c.slug || c.href, href: c.slug ? pair + '?p=' + c.slug : c.href, num: (s[0] === 'projects' ? 'P' : s[0] === 'writing' ? 'W' : 'X') + c.index, title: c.title, kind: s[1], project: !!c.slug });
+                });
+            });
+            function render() {
+                var seen = Lab.seen();
+                document.getElementById('checklist').innerHTML = rows.map(function (r) {
+                    var on = seen.indexOf(r.key) >= 0;
+                    return '<li><a href="' + esc(r.href) + '" data-key="' + esc(r.key) + '"' + (on ? ' class="is-seen"' : '') + '>' +
+                        '<span class="cl-box" aria-hidden="true"></span><span class="cl-num">' + esc(r.num) + '</span>' +
+                        '<span class="cl-title">' + esc(r.title) + (on ? '<span class="visually-hidden"> (opened)</span>' : '') + '</span><span class="cl-kind">' + r.kind + '</span></a></li>';
+                }).join('');
+                var got = rows.filter(function (r) { return seen.indexOf(r.key) >= 0; });
+                var projectsGot = got.filter(function (r) { return r.project; }).length;
+                document.getElementById('checklist-count').textContent = got.length + ' / ' + rows.length + ' opened';
+                document.getElementById('progress').innerHTML = S.projects.cards.map(function (c) {
+                    return '<i class="' + (seen.indexOf(c.slug) >= 0 ? 'on' : '') + '"></i>';
+                }).join('');
+                document.getElementById('progress-text').innerHTML = '<b>' + projectsGot + '</b> of 7 projects opened';
+            }
+            render();
+            // Opening a card or checklist line checks it off.
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest('a.card, #checklist a');
+                if (!a || e.defaultPrevented) return;
+                var key = a.getAttribute('data-key');
+                if (!key) rows.forEach(function (r) { if (a.getAttribute('href') === r.href) key = r.key; });
+                if (key) Lab.markSeen(key);
+            });
+            window.addEventListener('pageshow', render);
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/pack.js"></script>
+</body>
+</html>

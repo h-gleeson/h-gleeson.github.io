@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>Exhibition — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── Exhibition ─────────────────────────────────────────────
+           The calm one. An exhibition wall (Narly for the show title,
+           the only loud thing), wall text, then each image hung alone
+           with a museum label: title, maker, year, medium, room. A
+           small floor plan jumps between rooms. Dark mode is the
+           gallery after hours. */
+        :root { --wall: #111214; --label: #18191B; --rule: #2B2D30; }
+        :root.light-mode { --wall: #F4F3F0; --label: #FFFFFF; --rule: #DAD8D3; }
+        body { background: var(--wall); }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--orange); }
+
+        .door { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding: 16px clamp(16px, 4vw, 48px); font: 0.8125rem var(--mono); color: var(--text-dim); }
+        .door .where { letter-spacing: 0.08em; text-transform: uppercase; }
+        .door .theme-controls { margin-left: auto; flex-direction: row; }
+
+        .entrance { max-width: 1100px; margin: 0 auto; padding: clamp(40px, 10vw, 140px) clamp(16px, 4vw, 48px) clamp(40px, 7vw, 90px); text-align: center; display: grid; justify-items: center; gap: 22px; }
+        .project-kicker { font: 0.8125rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+        .project-heading { font: 700 clamp(2.8rem, 8vw, 7.4rem)/0.88 var(--narly); color: var(--text-bright); max-width: 14ch; overflow-wrap: anywhere; }
+        .dates { font: 0.9rem var(--mono); color: var(--text); letter-spacing: 0.06em; }
+        .project-summary { font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.5; color: var(--text-bright); max-width: 36rem; }
+
+        .wall-text { max-width: 1100px; margin: 0 auto 30px; padding: 0 clamp(16px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 30px 60px; align-items: start; }
+        .wall-copy { columns: 2 20rem; column-gap: 40px; font-size: 1.05rem; line-height: 1.75; }
+        .wall-copy p { margin-bottom: 1em; }
+        .desc-heading { break-after: avoid; font: 500 1.05rem var(--sans); color: var(--text-bright); margin-bottom: 4px; }
+        .credits { border-top: 1px solid var(--rule); font-size: 0.95rem; line-height: 1.5; }
+        .credits div { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+        .credits dt { font: 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 2px; }
+        .credits dd { color: var(--text-bright); }
+        .credits dd a { text-decoration: underline; text-decoration-color: var(--border-mid); }
+
+        /* Floor plan */
+        .plan { max-width: 1100px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font: 0.75rem var(--mono); color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+        .plan ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--text-dim); }
+        .plan a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; text-decoration: none; color: var(--text); border-right: 1px solid var(--text-dim); font-size: 0.8rem; }
+        .plan li:last-child a { border-right: 0; }
+        .plan a:hover, .plan a.is-here { background: var(--text-bright); color: var(--wall); }
+
+        /* Rooms: one work each */
+        .room { min-height: 92vh; display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 40px; align-items: center; max-width: 1400px; margin: 0 auto; padding: clamp(40px, 8vh, 90px) clamp(16px, 4vw, 48px); scroll-margin-top: 0; }
+        .room > img { display: block; justify-self: center; max-width: 100%; height: auto; max-height: 80vh; width: auto; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6), 0 0 0 1px var(--rule); }
+        .room figcaption { align-self: end; background: var(--label); padding: 16px 16px 14px; box-shadow: 0 1px 0 var(--rule), 0 10px 20px -16px rgba(0,0,0,0.5); font-size: 0.875rem; line-height: 1.45; color: var(--text); display: grid; gap: 4px; margin: 0; }
+        .room figcaption .maker { font: 700 0.95rem var(--gravel); color: var(--text-bright); }
+        .room figcaption .work { font-size: 1rem; color: var(--text-bright); font-style: italic; }
+        .room figcaption .med { color: var(--text-dim); }
+        .room figcaption .no { font: 0.72rem var(--mono); letter-spacing: 0.1em; color: var(--text-dim); margin-top: 8px; }
+        .room figcaption a { font: 0.8125rem var(--mono); color: var(--text-bright); padding: 6px 0; }
+
+        /* Gift shop */
+        .shop { max-width: 1100px; margin: 20px auto 0; padding: 50px clamp(16px, 4vw, 48px) 30px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 30px 50px; align-items: center; }
+        .shop .label { font: 0.75rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+        .shop h2 { font: 700 clamp(1.6rem, 3vw, 2.4rem)/1 var(--narly); color: var(--text-bright); margin: 8px 0 12px; }
+        .shop p { line-height: 1.6; max-width: 32rem; }
+        .shop .next-link { display: inline-flex; margin-top: 14px; min-height: 2.75rem; align-items: center; font-size: 1.1rem; color: var(--text-bright); }
+        .stand { display: grid; justify-items: center; gap: 0; }
+        .stand::after { content: ''; width: 70%; height: 10px; background: var(--rule); border-radius: 2px; margin-top: -2px; }
+
+        @media (max-width: 860px) {
+            .wall-text { grid-template-columns: 1fr; }
+            .room { grid-template-columns: 1fr; min-height: 0; gap: 16px; padding: 34px 14px; }
+            .room > img { max-height: none; width: 100%; }
+            .room.portrait > img { max-height: 85vh; width: auto; }
+            .room figcaption { align-self: start; }
+            .shop { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+        }
+        @media (max-width: 520px) { .door .where { display: none; } .door .theme-controls { flex-direction: column; gap: 3px; } }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="door">
+        <a class="back-btn" id="back">All projects</a>
+        <span class="where" id="where" aria-hidden="true"></span>
+        <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+    </header>
+
+    <main id="main"></main>
+
+    <script>
+        (function () {
+            var p = Lab.project(), next = Lab.neighbour(p, 1), esc = Lab.esc, n = p.figures.length;
+            Lab.setTitle(p);
+            Lab.markSeen(p.slug);
+            document.getElementById('back').href = Lab.backHref();
+            document.getElementById('where').textContent = 'Gallery ' + p.number + ' · ' + n + ' rooms';
+            var partners = p.info.filter(function (b) { return /^Partner/.test(b.label); }).map(function (b) { return b.values.map(function (v) { return v.text; }).join(', '); }).join(', ');
+            var maker = 'Henry Gleeson' + (partners ? ' with ' + partners : '');
+            var medium = function (f) {
+                var ext = (f.full || f.src).split('.').pop().toLowerCase();
+                return (ext === 'jpg' || ext === 'jpeg' ? 'Image' : 'Digital drawing') + ', ' + f.dims + ' px';
+            };
+            function room(f, lead) {
+                return Lab.figureHTML(f, {
+                    lead: lead,
+                    cls: 'room',
+                    attrs: ' id="room-' + f.number + '"',
+                    sizes: '(max-width: 860px) calc(100vw - 28px), 70vw',
+                    capBefore: '<span class="maker">' + esc(maker) + '</span><span class="med" aria-hidden="true">' + esc(p.year) + '</span>',
+                    capAfter: '<span class="med">' + esc(medium(f)) + '</span><span class="no" aria-hidden="true">ROOM ' + f.number + ' / ' + n + '</span>'
+                }).replace('<span>' + esc(f.caption) + '</span>', '<span class="work">' + esc(f.caption) + '</span>');
+            }
+            var credits = p.info.map(function (b) { return '<div><dt>' + esc(b.label) + '</dt><dd>' + Lab.infoValuesHTML(b) + '</dd></div>'; }).join('');
+
+            document.getElementById('main').innerHTML =
+                '<header class="entrance">' +
+                    '<p class="project-kicker">' + esc(p.kicker) + '</p>' +
+                    '<h1 class="project-heading">' + esc(p.title) + '</h1>' +
+                    '<p class="dates">' + esc(p.location) + ' · ' + esc(p.year) + '</p>' +
+                    '<p class="project-summary">' + esc(p.summary) + '</p>' +
+                '</header>' +
+                '<section class="wall-text" aria-label="About the project"><div class="wall-copy">' + Lab.descHTML(p) + '</div><dl class="credits" aria-label="Project details">' + credits + '</dl></section>' +
+                '<nav class="plan" aria-label="Rooms"><span>Floor plan</span><ol>' + p.figures.map(function (f) { return '<li><a href="#room-' + f.number + '" aria-label="Room ' + f.number + ': ' + esc(f.caption.replace(/\.$/, '')) + '">' + f.number + '</a></li>'; }).join('') + '</ol></nav>' +
+                room(p.figures[0], true) +
+                '<section aria-label="Project images">' + p.figures.slice(1).map(function (f) { return room(f, false); }).join('') + '</section>' +
+                '<nav class="shop" aria-label="Next project"><div class="stand">' + Lab.projectCardHTML(next, { href: Lab.projectHref(next), attrs: ' tabindex="-1" aria-hidden="true"' }) + '</div>' +
+                    '<div><span class="label">Gift shop · next exhibition</span><h2>' + esc(next.title) + '</h2><p>' + esc(next.summary) + '</p><a class="next-link" href="' + esc(Lab.projectHref(next)) + '">Visit the next gallery →</a></div></nav>';
+
+            var links = document.querySelectorAll('.plan a');
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (es) {
+                    es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('is-here', a.getAttribute('href') === '#' + e.target.id); }); });
+                }, { rootMargin: '-45% 0px -45% 0px' });
+                document.querySelectorAll('.room').forEach(function (r) { io.observe(r); });
+            }
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script>Lab.fitCards();</script>
+</body>
+</html>

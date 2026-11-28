@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>Photocopy zine — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── Photocopy zine ─────────────────────────────────────────
+           Cut, paste, photocopy. The title is a ransom note set in every
+           face in the Adobe kit; images are Bayer halftones taped to the
+           page (hover or tap for the real thing); the details print as a
+           till receipt. Dark mode is the negative copy. */
+        :root {
+            --paper: #F2EFE8; --ink: #111111; --scrap: #FFFFFF; --tape: rgba(178, 205, 230, 0.55); --mark: #0A69C7;
+            --text-bright: #0A0A0A; --text: #222222; --text-dim: #555555; --bg: #F2EFE8; --border-mid: #8E8E8E;
+        }
+        :root:not(.light-mode) {
+            --paper: #121314; --ink: #ECEAE4; --scrap: #1D1F21; --tape: rgba(178, 205, 230, 0.32); --mark: #B2CDE6;
+            --text-bright: #FFFFFF; --text: #D8D6D0; --text-dim: #A6A6A6; --bg: #121314;
+        }
+        body { background-color: var(--paper); color: var(--text); }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--mark); }
+
+        .top { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 3px solid var(--ink); }
+        .back-btn { font: 0.85rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-bright); background: var(--scrap); padding: 0 10px; box-shadow: 2px 2px 0 var(--ink); transform: rotate(-1deg); }
+        .issue { font: 700 0.9rem var(--gravel); letter-spacing: 0.06em; color: var(--text-bright); }
+        .top .theme-controls { margin-left: auto; flex-direction: row; }
+        #theme-toggle, #motion-toggle { border-color: var(--ink); color: var(--text-bright); }
+
+        .zine { max-width: 1180px; margin: 0 auto; padding: 30px 22px 60px; }
+
+        /* Ransom-note title */
+        .cover { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.8fr); gap: 34px; align-items: start; margin-bottom: 44px; }
+        .project-heading { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 8px 0 26px; line-height: 1; }
+        .scrap { display: inline-block; padding: 0.12em 0.28em 0.16em; background: var(--scrap); color: var(--text-bright); box-shadow: 3px 3px 0 var(--ink); }
+        .scrap.inv { background: var(--ink); color: var(--paper); }
+        .scrap.f0 { font: 700 clamp(2.4rem, 5.6vw, 4.6rem) var(--narly); transform: rotate(-2.5deg); }
+        .scrap.f1 { font: 700 clamp(2.1rem, 5vw, 4.1rem) var(--gravel); transform: rotate(1.8deg); }
+        .scrap.f2 { font: 400 clamp(2.2rem, 5.2vw, 4.3rem) var(--cusp-square); text-transform: uppercase; letter-spacing: 0.04em; transform: rotate(-1deg); }
+        .scrap.f3 { font: 400 clamp(2.2rem, 5.2vw, 4.4rem)/1.2 var(--velzyland); transform: rotate(2.6deg); padding-bottom: 0.25em; }
+        .scrap.f4 { font: 700 clamp(2.3rem, 5.4vw, 4.5rem) var(--narly-inline); transform: rotate(-1.6deg); }
+        .scrap.f5 { font: 400 clamp(2.2rem, 5.2vw, 4.3rem) var(--cusp-round-slant); text-transform: uppercase; letter-spacing: 0.04em; transform: rotate(1.2deg); }
+        .stamp { display: inline-block; font: 700 0.95rem var(--gravel); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mark); border: 3px solid var(--mark); padding: 6px 10px; transform: rotate(-3deg); margin-bottom: 18px; }
+        .project-summary { position: relative; font: 1.2rem/1.55 var(--mono); color: var(--text-bright); background: var(--scrap); padding: 18px 20px; box-shadow: 3px 3px 0 var(--ink); max-width: 36rem; transform: rotate(-0.4deg); }
+        .project-summary::before, .tape::before, .tape::after { content: ''; position: absolute; width: 90px; height: 24px; background: var(--tape); }
+        .project-summary::before { top: -12px; left: 40%; transform: rotate(-4deg); }
+
+        /* Receipt */
+        .receipt { position: relative; background: var(--scrap); color: var(--text-bright); font: 0.9rem/1.5 var(--mono); padding: 20px 18px 34px; transform: rotate(1.4deg); box-shadow: 3px 3px 0 var(--ink);
+            -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at 50% 0, #000 90deg, transparent 0) bottom / 14px 10px repeat-x;
+                    mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at 50% 0, #000 90deg, transparent 0) bottom / 14px 10px repeat-x; }
+        .receipt .shop { text-align: center; font: 700 1.2rem var(--gravel); letter-spacing: 0.08em; }
+        .receipt .sub { text-align: center; color: var(--text-dim); font-size: 0.8rem; margin-bottom: 10px; }
+        .receipt hr { border: 0; border-top: 2px dashed var(--text-dim); margin: 10px 0; }
+        .receipt .row { display: flex; gap: 8px; align-items: baseline; }
+        .receipt dt { text-transform: uppercase; color: var(--text-dim); white-space: nowrap; }
+        .receipt .row::after { content: ''; order: 1; flex: 1; min-width: 10px; border-bottom: 2px dotted var(--text-dim); transform: translateY(-4px); }
+        .receipt dd { order: 2; text-align: right; }
+        .receipt dd a { text-decoration: underline; }
+        .receipt .total { display: flex; justify-content: space-between; font: 700 1.05rem var(--gravel); }
+        .barcode { height: 40px; margin: 14px 0 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px); }
+        .receipt .thanks { text-align: center; font-size: 0.8rem; color: var(--text-dim); }
+
+        /* Article */
+        .article { position: relative; background: var(--scrap); padding: 26px 28px 20px; box-shadow: 3px 3px 0 var(--ink); margin: 0 0 54px; columns: 2 22rem; column-gap: 36px; transform: rotate(0.3deg); }
+        .article > h2 { column-span: all; font: 700 clamp(1.6rem, 3vw, 2.4rem)/1 var(--narly); color: var(--text-bright); margin-bottom: 16px; }
+        .article p { font-size: 1.02rem; line-height: 1.7; margin-bottom: 1em; color: var(--text); }
+        .article > p:first-of-type::first-letter { float: left; font: 700 4.2rem/0.8 var(--narly); color: var(--text-bright); margin: 6px 8px 0 0; }
+        .desc-heading { display: inline-block; break-after: avoid; font: 700 0.95rem var(--gravel); letter-spacing: 0.04em; background: var(--ink); color: var(--paper); padding: 3px 8px; margin: 4px 0 8px; transform: rotate(-1deg); }
+
+        /* Taped images */
+        .pasteup { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 20px; }
+        .clip { position: relative; margin: 0; background: var(--scrap); padding: 12px 12px 14px; box-shadow: 4px 4px 0 var(--ink); --dither-hi: var(--scrap); --dither-lo: var(--ink); --dither-invert: 0; }
+        :root:not(.light-mode) .clip { --dither-hi: var(--ink); --dither-lo: var(--scrap); --dither-invert: auto; }
+        .clip:nth-child(4n+1) { grid-column: 1 / span 9; transform: rotate(-1deg); }
+        .clip:nth-child(4n+2) { grid-column: 4 / span 9; transform: rotate(1.2deg); }
+        .clip:nth-child(4n+3) { grid-column: 2 / span 10; transform: rotate(0.6deg); }
+        .clip:nth-child(4n+4) { grid-column: 1 / span 10; transform: rotate(-0.8deg); }
+        .clip.portrait { grid-column: span 6 !important; align-self: start; }
+        .tape::before { top: -12px; left: 18px; transform: rotate(-8deg); }
+        .tape::after { top: -12px; right: 18px; transform: rotate(7deg); }
+        .clip img { display: block; width: 100%; height: auto; }
+        .clip figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-top: 10px; font: 0.95rem/1.45 var(--sans); color: var(--text-bright); }
+        .clip figcaption .no { font: 700 0.85rem var(--gravel); background: var(--ink); color: var(--paper); padding: 1px 6px; }
+        .clip figcaption a { font: 0.8125rem var(--mono); color: var(--text-bright); padding: 6px 0; }
+        .lead-clip { margin: 0 0 54px; transform: rotate(-0.6deg); }
+
+        .next { margin-top: 70px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 26px 40px; }
+        .next .card { transform: rotate(-3deg); }
+        .next-text { display: grid; gap: 10px; max-width: 26rem; }
+        .next-text span { font: 700 0.9rem var(--gravel); letter-spacing: 0.1em; color: var(--mark); }
+        .next-text a { font: 700 clamp(1.6rem, 3.4vw, 2.6rem)/1 var(--narly); color: var(--text-bright); text-decoration: none; background: var(--scrap); padding: 8px 12px; box-shadow: 3px 3px 0 var(--ink); }
+        .next-text a:hover { color: var(--mark); }
+
+        @media (max-width: 860px) {
+            .cover { grid-template-columns: 1fr; gap: 30px; }
+            .zine { padding: 20px 14px 40px; }
+            .pasteup { gap: 40px 0; }
+            .clip:nth-child(n), .clip.portrait { grid-column: 1 / -1 !important; transform: rotate(0.5deg); }
+            .clip:nth-child(even) { transform: rotate(-0.5deg); }
+            .article { padding: 20px 16px 12px; transform: none; }
+            .receipt { transform: rotate(0.6deg); }
+        }
+        @media (max-width: 520px) {
+            .top .theme-controls { flex-direction: column; gap: 3px; }
+            .issue { display: none; }
+        }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="top">
+        <a class="back-btn" id="back">All projects</a>
+        <span class="issue" id="issue" aria-hidden="true"></span>
+        <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+    </header>
+
+    <main class="zine" id="main"></main>
+
+    <script>
+        (function () {
+            var p = Lab.project(), next = Lab.neighbour(p, 1), esc = Lab.esc;
+            Lab.setTitle(p);
+            Lab.markSeen(p.slug);
+            document.getElementById('back').href = Lab.backHref();
+            document.getElementById('issue').textContent = 'ISSUE #' + p.card.index + ' — FREE, TAKE ONE';
+
+            // Each word on its own scrap, cycling through the kit's faces
+            var words = p.title.split(/\s+/);
+            var title = words.map(function (w, i) {
+                return '<span class="scrap f' + (i % 6) + (i % 3 === 1 ? ' inv' : '') + '">' + esc(w) + '</span>';
+            }).join(' ');
+
+            var receipt = p.info.map(function (b) { return '<div class="row"><dt>' + esc(b.label) + '</dt><dd>' + Lab.infoValuesHTML(b) + '</dd></div>'; }).join('');
+            var clip = function (f, lead) {
+                return Lab.figureHTML(f, {
+                    lead: lead,
+                    cls: 'clip tape' + (lead ? ' lead-clip' : ''),
+                    sizes: '(max-width: 860px) calc(100vw - 52px), 820px',
+                    capBefore: '<span class="no" aria-hidden="true">' + Lab.pad(f.number) + '</span>'
+                });
+            };
+
+            document.getElementById('main').innerHTML =
+                '<header class="cover">' +
+                    '<div>' +
+                        '<p class="stamp project-kicker">' + esc(p.kicker) + '</p>' +
+                        '<h1 class="project-heading">' + title + '</h1>' +
+                        '<p class="project-summary">' + esc(p.summary) + '</p>' +
+                    '</div>' +
+                    '<aside class="receipt" aria-label="Project details">' +
+                        '<p class="shop" aria-hidden="true">HG ZINE CO.</p><p class="sub" aria-hidden="true">No. ' + esc(p.card.index) + ' / 007 · ' + esc(p.year) + '</p><hr>' +
+                        '<dl>' + receipt + '</dl><hr>' +
+                        '<p class="total" aria-hidden="true"><span>IMAGES</span><span>' + p.figures.length + '</span></p>' +
+                        '<div class="barcode" aria-hidden="true"></div><p class="thanks" aria-hidden="true">THANK YOU · PLEASE COPY</p>' +
+                    '</aside>' +
+                '</header>' +
+                clip(p.figures[0], true) +
+                '<article class="article" aria-labelledby="art-h"><h2 id="art-h">The story</h2>' + Lab.descHTML(p) + '</article>' +
+                '<section class="pasteup" aria-label="Project images">' + p.figures.slice(1).map(function (f) { return clip(f, false); }).join('') + '</section>' +
+                '<nav class="next" aria-label="Next project">' + Lab.projectCardHTML(next, { href: Lab.projectHref(next), attrs: ' tabindex="-1" aria-hidden="true"' }) +
+                    '<div class="next-text"><span>NEXT ISSUE · #' + esc(next.card.index) + '</span><a href="' + esc(Lab.projectHref(next)) + '">' + esc(next.title) + ' →</a></div></nav>';
+
+            document.querySelectorAll('.clip img').forEach(function (img, i) {
+                Lab.dither(img, { mode: 'bayer', contrast: 1.35, lines: 0.5, eager: i === 0 });
+            });
+
+            // photocopier speckle on the paper (1-bit noise tile)
+            try {
+                var c = document.createElement('canvas'); c.width = c.height = 160;
+                var x = c.getContext('2d'), d = x.createImageData(160, 160);
+                for (var i = 0; i < d.data.length; i += 4) { if (Math.random() < 0.018) { d.data[i + 3] = 40 + Math.random() * 60; } }
+                x.putImageData(d, 0, 0);
+                document.body.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+            } catch (e) { /* plain paper */ }
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script>Lab.fitCards();</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>Contact sheet — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── Contact sheet ──────────────────────────────────────────
+           A film slate for the details; the selected (lead) frame
+           printed large; then every image as a frame on a contact sheet
+           with sprocket holes and edge numbers. Any frame opens in a
+           light-table viewer (arrows to step, Esc to close). */
+        :root { --film: #0E0E0E; --edge: #2A2A2A; --edge-ink: #C9A227; --grease: #E5484D; --table: #F7F7F2; }
+        :root.light-mode { --film: #141414; --edge: #2A2A2A; --edge-ink: #C9A227; --grease: #D4281F; }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--orange); }
+
+        .top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding: 12px clamp(14px, 4vw, 40px); border-bottom: 1px solid var(--border); font: 0.8125rem var(--mono); }
+        .top .theme-controls { margin-left: auto; flex-direction: row; }
+        .wrap { max-width: 1240px; margin: 0 auto; padding: 30px clamp(14px, 4vw, 40px) 60px; }
+
+        /* Slate */
+        .slate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 30px 40px; align-items: start; margin-bottom: 40px; }
+        .board { background: #111; color: #F5F5F5; border: 3px solid #F5F5F5; box-shadow: 6px 6px 0 var(--border-mid); position: sticky; top: 24px; }
+        .clapper { height: 34px; background: repeating-linear-gradient(-55deg, #F5F5F5 0 22px, #111 22px 44px); border-bottom: 3px solid #F5F5F5; transform-origin: 0 100%; transform: rotate(-4deg) translateY(-6px); }
+        .board dl { display: grid; grid-template-columns: 1fr 1fr; }
+        .board dl > div { padding: 10px 12px; border-right: 2px solid #F5F5F5; border-bottom: 2px solid #F5F5F5; min-width: 0; }
+        .board dl > div:nth-child(even) { border-right: 0; }
+        .board dl > div.wide { grid-column: 1 / -1; border-right: 0; }
+        .board dt { font: 700 0.72rem var(--gravel); letter-spacing: 0.14em; text-transform: uppercase; color: #BDBDBD; }
+        .board dd { font: 1rem/1.35 var(--mono); color: #FFF; overflow-wrap: anywhere; }
+        .board dd a { color: #FFF; }
+        .board dd.big { font: 700 clamp(1.4rem, 2.6vw, 2rem)/1.05 var(--gravel); }
+        .project-kicker { font: 0.8125rem var(--mono); color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+        .project-heading { font: 700 clamp(2.4rem, 5vw, 4.4rem)/0.95 var(--gravel); color: var(--text-bright); margin-bottom: 18px; overflow-wrap: anywhere; }
+        .project-summary { font-size: 1.2rem; line-height: 1.5; color: var(--text-bright); margin-bottom: 22px; }
+        .notes { font-size: 1rem; line-height: 1.7; }
+        .notes p { margin-bottom: 0.9em; }
+        .desc-heading { font: 0.8125rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-bright); margin: 1.2em 0 0.3em; }
+
+        /* Selected frame (the lead) */
+        .select { margin: 0 0 44px; position: relative; }
+        .select img { display: block; width: 100%; height: auto; }
+        .select.portrait img { width: auto; max-width: 100%; max-height: 82vh; margin-inline: auto; }
+        .select figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-top: 10px; font-size: 1rem; }
+        .select figcaption a { font: 0.8125rem var(--mono); padding: 6px 0; color: var(--text-bright); }
+        .select-tag { position: absolute; top: -14px; left: -8px; z-index: 2; font: 700 0.85rem var(--gravel); letter-spacing: 0.08em; color: #fff; background: var(--grease); padding: 4px 10px; transform: rotate(-3deg); }
+
+        /* The sheet */
+        .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin-bottom: 12px; }
+        .sheet-head h2 { font: 700 1.5rem var(--gravel); color: var(--text-bright); }
+        .sheet-head p { font: 0.8125rem var(--mono); color: var(--text-dim); }
+        .contact { background: var(--film); padding: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0 6px; border-radius: 3px; }
+        .strip { position: relative; padding: 22px 0 26px; }
+        /* sprocket holes above and below every frame */
+        .strip::before, .strip::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: radial-gradient(closest-side, #000 0 3.5px, transparent 4px) 0 50% / 16px 12px repeat-x, var(--edge); border-radius: 2px; }
+        :root.light-mode .strip::before, :root.light-mode .strip::after { background: radial-gradient(closest-side, #F7F7F2 0 3.5px, transparent 4px) 0 50% / 16px 12px repeat-x, var(--edge); }
+        .strip::before { top: 4px; } .strip::after { bottom: 8px; }
+        .edge { position: absolute; left: 6px; bottom: -1px; font: 700 0.65rem var(--gravel); letter-spacing: 0.1em; color: var(--edge-ink); }
+        .frame-btn { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; border: 0; cursor: zoom-in; background: #000; position: relative; }
+        .frame-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .frame-btn:focus-visible { outline: 3px solid var(--grease); outline-offset: 2px; }
+        .frame-btn:hover img { filter: brightness(1.12); }
+        .frame-btn.is-select::after { content: ''; position: absolute; inset: -6px; border: 3px solid var(--grease); border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; transform: rotate(-2deg); pointer-events: none; }
+        .strip { margin: 0; }
+        .cap { font: 0.85rem/1.4 var(--sans); color: #E8E8E8; padding: 8px 2px 0; min-height: 3.2em; }
+        .cap b { font: 700 0.75rem var(--gravel); color: var(--edge-ink); margin-right: 6px; }
+        .cap a { display: inline-flex; align-items: center; min-height: 2.25rem; font: 0.75rem var(--mono); color: #E8E8E8; }
+        .cap a:hover { color: var(--edge-ink); }
+
+        /* Light table */
+        .viewer { width: min(1400px, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; background: var(--table); color: #111; box-shadow: 0 30px 90px #000c; }
+        .viewer::backdrop { background: #000d; }
+        html:has(.viewer[open]) { overflow: hidden; }
+        .viewer-bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; border-bottom: 1px solid #ccc; font: 0.85rem var(--mono); }
+        .viewer-bar .count { margin-right: auto; }
+        .viewer button { font: 700 0.95rem var(--gravel); min-width: 44px; min-height: 44px; border: 2px solid #111; background: #fff; color: #111; cursor: pointer; padding: 0 12px; }
+        .viewer button:hover { background: #111; color: #fff; }
+        .viewer button:focus-visible { outline: 3px solid var(--grease); outline-offset: 2px; }
+        .viewer figure { margin: 0; padding: 16px; display: grid; gap: 10px; justify-items: center; }
+        .viewer img { max-width: 100%; max-height: calc(100dvh - 12rem); width: auto; height: auto; display: block; box-shadow: 0 8px 30px -10px #0006; }
+        .viewer figcaption { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-size: 1rem; }
+        .viewer figcaption a { font: 0.8125rem var(--mono); color: #111; padding: 6px 0; }
+
+        .next { margin-top: 50px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; border-top: 1px solid var(--border); padding-top: 30px; }
+        .next span { font: 0.8125rem var(--mono); color: var(--text-dim); display: block; margin-bottom: 8px; }
+        .next a.next-link { font: 700 clamp(1.5rem, 3vw, 2.3rem)/1 var(--gravel); color: var(--text-bright); text-decoration: none; }
+        .next a.next-link:hover { color: var(--orange); }
+
+        @media (max-width: 860px) {
+            .slate { grid-template-columns: 1fr; }
+            .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; }
+            .cap { font-size: 0.8rem; }
+            .viewer { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); }
+            .viewer figure { padding: 10px; }
+        }
+        @media (max-width: 520px) { .top .theme-controls { flex-direction: column; gap: 3px; } .board dl { grid-template-columns: 1fr; } .board dl > div { border-right: 0; } }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="top">
+        <a class="back-btn" id="back">All projects</a>
+        <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+    </header>
+
+    <main class="wrap" id="main"></main>
+
+    <dialog class="viewer" id="viewer" aria-labelledby="viewer-count">
+        <div class="viewer-bar"><span class="count" id="viewer-count"></span><button type="button" id="v-prev" aria-label="Previous frame">←</button><button type="button" id="v-next" aria-label="Next frame">→</button><button type="button" id="v-close" aria-label="Close viewer">×</button></div>
+        <figure id="v-fig"></figure>
+    </dialog>
+
+    <script>
+        (function () {
+            var p = Lab.project(), next = Lab.neighbour(p, 1), esc = Lab.esc, n = p.figures.length;
+            Lab.setTitle(p);
+            Lab.markSeen(p.slug);
+            document.getElementById('back').href = Lab.backHref();
+
+            var info = {};
+            p.info.forEach(function (b) { info[b.label] = b; });
+            var cell = function (label, html, cls) { return '<div class="' + (cls || '') + '"><dt>' + label + '</dt><dd>' + html + '</dd></div>'; };
+            var board = cell('Production', esc(p.title), 'wide') + cell('Roll', esc(p.card.index)) + cell('Frames', n) +
+                p.info.map(function (b) { return cell(esc(b.label), Lab.infoValuesHTML(b, ', '), /Software|Instructor|Partner/.test(b.label) && b.values.length > 1 ? 'wide' : ''); }).join('');
+
+            var lead = p.figures[0];
+            // Each frame: a button that opens the light table (named by the
+            // image's alt text), then its caption and Full size link.
+            var frames = p.figures.map(function (f, i) {
+                return '<figure class="strip"><button type="button" class="frame-btn' + (i === 0 ? ' is-select' : '') + '" data-i="' + i + '" aria-describedby="cap-' + i + '">' +
+                    '<span class="visually-hidden">Open on the light table: </span><img src="' + esc(f.src) + '" alt="' + esc(f.alt) + '" width="' + f.width + '" height="' + f.height + '" loading="lazy" decoding="async"></button>' +
+                    '<figcaption class="cap" id="cap-' + i + '"><b aria-hidden="true">' + f.number + 'A</b>' + esc(f.caption) + ' ' + Lab.fullLinkHTML(f, { meta: false }) + '</figcaption><span class="edge" aria-hidden="true">HG 400 · ' + Lab.pad(f.number) + '</span></figure>';
+            }).join('');
+
+            document.getElementById('main').innerHTML =
+                '<section class="slate">' +
+                    '<div class="board" aria-label="Project details"><div class="clapper" aria-hidden="true"></div><dl>' + board + '</dl></div>' +
+                    '<header><p class="project-kicker">' + esc(p.kicker) + '</p><h1 class="project-heading">' + esc(p.title) + '</h1><p class="project-summary">' + esc(p.summary) + '</p>' +
+                    '<div class="notes"><h2 class="visually-hidden">About the project</h2>' + Lab.descHTML(p) + '</div></header>' +
+                '</section>' +
+                Lab.figureHTML(lead, { lead: true, cls: 'select', before: '<span class="select-tag" aria-hidden="true">SELECT</span>', sizes: '(max-width: 860px) calc(100vw - 28px), 1160px' }) +
+                '<section aria-labelledby="sheet-h"><div class="sheet-head"><h2 id="sheet-h">Contact sheet</h2><p>' + n + ' frames · select one to view it on the light table</p></div><div class="contact">' + frames + '</div></section>' +
+                '<nav class="next" aria-label="Next project">' + Lab.projectCardHTML(next, { href: Lab.projectHref(next), attrs: ' tabindex="-1" aria-hidden="true"' }) +
+                    '<div><span>Next roll · ' + esc(next.card.index) + ' / 007</span><a class="next-link" href="' + esc(Lab.projectHref(next)) + '">' + esc(next.title) + ' →</a></div></nav>';
+
+            // Light-table viewer
+            var dlg = document.getElementById('viewer'), fig = document.getElementById('v-fig'), count = document.getElementById('viewer-count');
+            var at = 0, opener = null;
+            function show(i) {
+                at = (i + n) % n;
+                var f = p.figures[at];
+                fig.innerHTML = Lab.imgHTML(f, { sizes: '100vw', lead: true }) + '<figcaption><span>' + esc(f.caption) + '</span> ' + Lab.fullLinkHTML(f) + '</figcaption>';
+                count.textContent = 'Frame ' + f.number + ' of ' + n;
+            }
+            document.querySelectorAll('.frame-btn').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    opener = b;
+                    show(+b.getAttribute('data-i'));
+                    if (dlg.showModal) dlg.showModal(); else window.open(p.figures[at].full, '_blank');
+                    document.getElementById('v-close').focus();
+                });
+            });
+            document.getElementById('v-prev').addEventListener('click', function () { show(at - 1); });
+            document.getElementById('v-next').addEventListener('click', function () { show(at + 1); });
+            document.getElementById('v-close').addEventListener('click', function () { dlg.close(); });
+            dlg.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+            });
+            dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // click the backdrop
+            dlg.addEventListener('close', function () { if (opener) opener.focus({ preventScroll: true }); });
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script>Lab.fitCards();</script>
+</body>
+</html>

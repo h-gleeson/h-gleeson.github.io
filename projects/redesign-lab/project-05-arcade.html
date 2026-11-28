@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-motion-control>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>Arcade stage — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── Arcade stage ───────────────────────────────────────────
+           Each project is a stage: a title screen, a character select
+           (the project's own card beside its stats), RPG dialogue boxes
+           for the description, every image as a numbered level, a score
+           HUD that fills as you scroll, and CONTINUE? at the end. */
+        :root { --glow: rgba(178, 205, 230, 0.55); --grid: #B2CDE6; --panel: #0F1113; }
+        :root.light-mode { --glow: rgba(10, 105, 199, 0.25); --grid: #0A69C7; --panel: #FFFFFF; }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--orange); }
+        body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 900; background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px); }
+        :root.light-mode body::after { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px); }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hud { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; padding: 6px 18px; background: var(--bg); border-bottom: 2px solid var(--grid); font: 700 0.9rem/1 var(--gravel); }
+        .back-btn { font: 700 0.9rem/1 var(--gravel); letter-spacing: 0.08em; color: var(--text-bright); }
+        .stage-name { color: var(--text-dim); letter-spacing: 0.1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; text-align: center; }
+        .stage-name b { color: var(--orange); }
+        .score { color: var(--text-dim); letter-spacing: 0.08em; white-space: nowrap; }
+        .score b { color: var(--text-bright); }
+        .lives { color: var(--orange); letter-spacing: 0.15em; }
+        .hud .theme-controls { flex-direction: row; }
+        .meter { position: absolute; left: 0; bottom: -2px; height: 2px; background: var(--orange); width: 0; }
+
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 0 5vw 60px; }
+
+        /* Title screen */
+        .title { text-align: center; padding: clamp(40px, 9vw, 110px) 0 clamp(30px, 5vw, 60px); }
+        .stage-tag { font: 700 clamp(0.95rem, 1.6vw, 1.2rem)/1 var(--gravel); letter-spacing: 0.35em; color: var(--orange); margin-bottom: 18px; }
+        .project-heading { font: 400 clamp(2.6rem, 7.6vw, 7.2rem)/1.18 var(--velzyland); color: var(--text-bright); letter-spacing: 0.02em; text-shadow: 0.05em 0.05em 0 var(--accent), 0 0 26px var(--glow); overflow-wrap: anywhere; }
+        .project-kicker { margin-top: 0.9em; padding-top: 14px; font: 700 0.9rem var(--gravel); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+        .project-kicker span { color: var(--text-bright); }
+        .press { display: inline-flex; min-height: 2.75rem; align-items: center; margin-top: 26px; font: 700 1.15rem/1 var(--gravel); letter-spacing: 0.14em; color: var(--text-bright); text-decoration: none; animation: blink 1.2s steps(1) infinite; }
+        .press:hover { color: var(--orange); animation: none; }
+
+        /* Dialogue box */
+        .box { position: relative; background: var(--panel); border: 3px double var(--grid); padding: 18px 20px 20px; }
+        .box .speaker { position: absolute; top: -0.85em; left: 14px; padding: 2px 10px; background: var(--accent); color: var(--on-accent); font: 700 0.85rem/1.3 var(--gravel); letter-spacing: 0.12em; text-transform: uppercase; }
+        .box p { font-size: 1.05rem; line-height: 1.7; color: var(--text-bright); }
+        .box p + p { margin-top: 0.9em; }
+        .box .more { position: absolute; right: 12px; bottom: 6px; color: var(--orange); font-size: 0.8rem; animation: blink 1s steps(1) infinite; }
+        .summary-box { max-width: 40rem; margin: 30px auto 0; text-align: left; }
+
+        /* Levels */
+        .level { margin: 0 0 54px; }
+        .level-banner { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font: 700 1rem var(--gravel); letter-spacing: 0.14em; }
+        .level-banner b { font: 400 clamp(1.8rem, 3.4vw, 2.8rem)/1.1 var(--velzyland); letter-spacing: 0.02em; color: var(--text-bright); text-shadow: 0.05em 0.05em 0 var(--accent); }
+        .level-banner span { color: var(--text-dim); }
+        .level-frame { border: 3px double var(--grid); padding: 10px; background: var(--panel); }
+        .level img { display: block; width: 100%; height: auto; margin-inline: auto; }
+        .level-frame.portrait img { width: auto; max-width: 100%; max-height: calc(100vh - 160px); }
+        .level figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; padding: 10px 4px 0; font-size: 1rem; line-height: 1.5; color: var(--text-bright); }
+        .level figcaption::before { content: 'OBJECTIVE ▸'; font: 700 0.8rem var(--gravel); letter-spacing: 0.14em; color: var(--orange); }
+        .level figcaption > span { flex: 1; min-width: 12rem; }
+        .level figcaption a { font: 700 0.8rem var(--gravel); letter-spacing: 0.08em; color: var(--text-bright); padding: 6px 0; }
+
+        /* Character select */
+        .select { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 30px 40px; align-items: center; margin: 10px 0 60px; }
+        .select-head { grid-column: 1 / -1; text-align: center; font: 700 0.95rem var(--gravel); letter-spacing: 0.3em; color: var(--orange); }
+        .select .card { flex: none; }
+        .stats { display: grid; gap: 10px; }
+        .stats .row { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--border-mid); }
+        .stats dt { font: 700 0.85rem var(--gravel); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+        .stats dd { font-size: 1.05rem; color: var(--text-bright); line-height: 1.45; }
+        .stats dd a { text-decoration: underline; text-decoration-color: var(--border-mid); }
+        .pips { display: flex; gap: 4px; margin-top: 4px; }
+        .pips i { width: 14px; height: 10px; background: var(--accent); }
+        .pips i.off { background: transparent; outline: 1px solid var(--border-mid); outline-offset: -1px; }
+
+        /* Story */
+        .story { display: grid; gap: 34px; margin: 0 0 64px; }
+        .story-head { text-align: center; font: 700 0.95rem var(--gravel); letter-spacing: 0.3em; color: var(--orange); }
+
+        /* Stage clear */
+        .clear { text-align: center; padding: 40px 0 10px; display: grid; justify-items: center; gap: 18px; }
+        .clear h2 { font: 400 clamp(2.4rem, 7vw, 5.6rem)/1.05 var(--velzyland); letter-spacing: 0.02em; color: var(--text-bright); text-shadow: 0.05em 0.05em 0 var(--accent), 0 0 24px var(--glow); }
+        .clear p { font: 700 1rem var(--gravel); letter-spacing: 0.16em; color: var(--text-dim); }
+        .clear .countdown { font: 700 3.6rem/1 var(--gravel); color: var(--orange); animation: blink 1s steps(1) infinite; }
+        .next-link { font: 700 1.05rem var(--gravel); letter-spacing: 0.1em; text-decoration: none; color: var(--text-bright); min-height: 2.75rem; display: inline-flex; align-items: center; border: 2px solid var(--text-bright); padding: 0 16px; box-shadow: 4px 4px 0 var(--accent); }
+        .next-link:hover { color: var(--orange); }
+
+        @media (max-width: 800px) {
+            .hud { padding: 6px 10px; position: static; }
+            .stage-name, .lives { display: none; }
+            .score { margin-left: auto; }
+            .wrap { padding: 0 14px 40px; }
+            .select { grid-template-columns: 1fr; justify-items: center; }
+            .stats { width: 100%; }
+            .stats .row { grid-template-columns: 1fr; gap: 2px; }
+            .level-frame { padding: 6px; }
+            .box { padding: 18px 14px 18px; }
+        }
+        @media (max-width: 520px) {
+            .hud .theme-controls { flex-direction: column; gap: 3px; }
+        }
+        :root.reduce-motion .press, :root.reduce-motion .box .more, :root.reduce-motion .countdown { animation: none !important; }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="hud">
+        <a class="back-btn" id="back">All projects</a>
+        <span class="stage-name" id="stage-name" aria-hidden="true"></span>
+        <span class="score" aria-hidden="true">SCORE <b id="score">000000</b></span>
+        <span class="lives" aria-hidden="true">♥♥♥</span>
+        <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+        <span class="meter" id="meter" aria-hidden="true"></span>
+    </header>
+
+    <main class="wrap" id="main"></main>
+
+    <script>
+        (function () {
+            var p = Lab.project(), next = Lab.neighbour(p, 1), esc = Lab.esc;
+            Lab.setTitle(p);
+            Lab.markSeen(p.slug);
+            document.getElementById('back').href = Lab.backHref();
+            document.getElementById('stage-name').innerHTML = 'STAGE <b>' + esc(p.card.index) + '</b> · ' + esc(p.title.toUpperCase());
+
+            function level(f, lead) {
+                return '<div class="level-banner" aria-hidden="true"><b>Level ' + p.number + '-' + f.number + '</b><span>' + esc(f.dims) + '</span></div>' +
+                    Lab.figureHTML(f, {
+                        lead: lead,
+                        cls: 'level-frame',
+                        sizes: '(max-width: 800px) calc(100vw - 52px), 1080px'
+                    });
+            }
+            var nFig = p.figures.length;
+            var stats = p.info.map(function (b) { return '<div class="row"><dt>' + esc(b.label) + '</dt><dd>' + Lab.infoValuesHTML(b) + '</dd></div>'; }).join('') +
+                '<div class="row"><dt>Levels</dt><dd>' + nFig + '<span class="pips" aria-hidden="true">' + Array.from({ length: 14 }, function (_, i) { return '<i class="' + (i < nFig ? '' : 'off') + '"></i>'; }).join('') + '</span></dd></div>';
+            var story = p.description.map(function (d) {
+                return '<div class="box">' + (d.heading ? '<h3 class="speaker">' + esc(d.heading) + '</h3>' : '<span class="speaker" aria-hidden="true">Henry</span>') + '<p>' + d.html + '</p><span class="more" aria-hidden="true">▼</span></div>';
+            }).join('');
+
+            document.getElementById('main').innerHTML =
+                '<header class="title">' +
+                    '<p class="stage-tag" aria-hidden="true">STAGE ' + esc(p.card.index) + '</p>' +
+                    '<h1 class="project-heading">' + esc(p.title) + '</h1>' +
+                    '<p class="project-kicker">World: <span>' + esc(p.kicker) + '</span></p>' +
+                    '<div class="box summary-box"><span class="speaker" aria-hidden="true">Intro</span><p class="project-summary">' + esc(p.summary) + '</p></div>' +
+                    '<a class="press" href="#level-1">PRESS START ▼</a>' +
+                '</header>' +
+                '<section class="level" id="level-1" aria-label="Level ' + p.number + '-1">' + level(p.figures[0], true) + '</section>' +
+                '<section class="select" aria-labelledby="select-h">' +
+                    '<h2 class="select-head" id="select-h">— Character select —</h2>' +
+                    Lab.projectCardHTML(p) +
+                    '<dl class="stats">' + stats + '</dl>' +
+                '</section>' +
+                '<section class="story" aria-labelledby="story-h"><h2 class="story-head" id="story-h">— Story —</h2>' + story + '</section>' +
+                '<section aria-label="Project images">' + p.figures.slice(1).map(function (f) { return '<div class="level">' + level(f, false) + '</div>'; }).join('') + '</section>' +
+                '<nav class="clear" aria-label="Next project">' +
+                    '<h2>Stage clear!</h2>' +
+                    '<p>CONTINUE?</p><span class="countdown" aria-hidden="true">9</span>' +
+                    Lab.projectCardHTML(next, { href: Lab.projectHref(next), attrs: ' tabindex="-1" aria-hidden="true"' }) +
+                    '<a class="next-link" href="' + esc(Lab.projectHref(next)) + '">NEXT STAGE ' + esc(next.card.index) + ': ' + esc(next.title.toUpperCase()) + ' ▶</a>' +
+                '</nav>';
+
+            var score = document.getElementById('score'), meter = document.getElementById('meter');
+            function update() {
+                var max = document.documentElement.scrollHeight - innerHeight;
+                var t = max > 0 ? Math.min(1, scrollY / max) : 0;
+                score.textContent = ('000000' + Math.round(t * nFig * 1000)).slice(-6);
+                meter.style.width = (t * 100) + '%';
+            }
+            addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script>Lab.fitCards();</script>
+</body>
+</html>

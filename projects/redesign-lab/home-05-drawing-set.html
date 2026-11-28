@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-motion-control>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>Drawing set — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/pack.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script>document.documentElement.classList.add('lazy-art');</script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── Drawing set: the homepage as a cover sheet ─────────────
+           Grid paper, a sheet border with zone markers, a title block
+           (nav, MODE, the pack) and a sheet index of every card. Section
+           headings are drawn as detail callouts: a numbered bubble, a
+           title on a heavy rule, "NTS". P22 Cusp Round for titles. */
+        :root {
+            --paper: #0B0D0F;
+            --grid-minor: rgba(178, 205, 230, 0.07);
+            --grid-major: rgba(178, 205, 230, 0.16);
+            --line: #B2CDE6;
+            --line-soft: rgba(178, 205, 230, 0.45);
+        }
+        :root.light-mode {
+            --paper: #FBFCFD;
+            --grid-minor: rgba(10, 105, 199, 0.07);
+            --grid-major: rgba(10, 105, 199, 0.16);
+            --line: #0A0A0A;
+            --line-soft: rgba(10, 10, 10, 0.35);
+        }
+        body {
+            background-color: var(--paper);
+            background-image: linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+                              linear-gradient(var(--grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+            background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+        }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--orange); }
+        .mono { font-family: var(--mono); }
+
+        /* Sheet + border with zone markers */
+        .sheet { --bg: var(--paper); position: relative; max-width: 1400px; margin: 22px auto 30px; border: 2px solid var(--line); outline: 1px solid var(--line); outline-offset: 6px; background: var(--paper); display: grid; grid-template-columns: minmax(0, 1fr) 290px; }
+        .zones { position: absolute; pointer-events: none; font: 0.7rem var(--mono); color: var(--text-dim); display: flex; justify-content: space-around; }
+        .zones.top { left: 0; right: 0; top: -22px; }
+        .zones.left { top: 0; bottom: 0; left: -22px; flex-direction: column; }
+        .draw { min-width: 0; padding: 30px 34px 30px; border-right: 2px solid var(--line); }
+
+        /* Title block (right) */
+        .tb { display: flex; flex-direction: column; font: 0.8125rem/1.35 var(--mono); }
+        .tb > * { border-bottom: 1px solid var(--line); padding: 10px 14px; }
+        .tb-label { display: block; font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+        .tb-firm { font: 400 1.5rem/1 var(--cusp-round); letter-spacing: 0.05em; color: var(--text-bright); padding: 16px 14px; }
+        .site-nav { display: grid; gap: 0; }
+        .site-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 2.6rem; text-decoration: none; color: var(--text-bright); border-bottom: 1px dashed var(--line-soft); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .site-nav a::after { content: '→'; color: var(--orange); }
+        .site-nav .pack-sticker { justify-self: start; margin: 10px 0 2px; }
+        .tb .theme-controls { flex-direction: row; flex-wrap: wrap; }
+        .tb-row { display: grid; grid-template-columns: 1fr 1fr; padding: 0 !important; }
+        .tb-row > div { padding: 10px 14px; }
+        .tb-row > div + div { border-left: 1px solid var(--line); }
+        .tb-row b { font-weight: 400; color: var(--text-bright); }
+        .tb-sheet { margin-top: auto; border-bottom: 0 !important; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; }
+        .tb-sheet strong { font: 400 2.8rem/0.9 var(--cusp-round); color: var(--text-bright); letter-spacing: 0.02em; }
+        .north { width: 54px; height: 54px; color: var(--text-bright); }
+
+        /* Cover */
+        .cover { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 30px; align-items: end; padding-bottom: 26px; border-bottom: 2px solid var(--line); margin-bottom: 26px; }
+        h1 { font: 400 clamp(3rem, 8.4vw, 8.6rem)/0.86 var(--cusp-round); letter-spacing: 0.04em; color: var(--text-bright); }
+        h1 span { color: var(--orange); }
+        .drawing-title { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+        .bubble { flex: none; width: 3.1rem; height: 3.1rem; border: 2px solid var(--line); border-radius: 50%; display: grid; grid-template-rows: 1fr 1fr; place-items: center; font: 0.75rem/1 var(--mono); color: var(--text-bright); background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+        .drawing-title .dt-text { flex: 1; border-bottom: 3px solid var(--line); padding-bottom: 4px; font: 400 1.05rem var(--cusp-round); letter-spacing: 0.08em; color: var(--text-bright); text-transform: uppercase; }
+        .drawing-title .scale { font: 0.75rem var(--mono); color: var(--text-dim); white-space: nowrap; }
+        .scalebar { display: flex; align-items: end; gap: 0; font: 0.65rem var(--mono); color: var(--text-dim); }
+        .scalebar i { width: 26px; height: 8px; border: 1px solid var(--line); }
+        .scalebar i:nth-child(odd) { background: var(--line); }
+
+        .notes { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 6px 20px; margin-bottom: 34px; }
+        .notes h2 { font: 0.75rem var(--mono); color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; padding-top: 5px; }
+        .notes ol { list-style: none; counter-reset: note; display: grid; gap: 8px; font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.55; color: var(--text-bright); }
+        .notes li { counter-increment: note; display: grid; grid-template-columns: 2rem 1fr; }
+        .notes li::before { content: counter(note) '.'; font: 0.85rem var(--mono); color: var(--orange); padding-top: 4px; }
+
+        /* Sheet index */
+        .index { margin-bottom: 40px; }
+        .index h2 { font: 0.75rem var(--mono); color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+        .index table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .index th { text-align: left; font: 0.68rem var(--mono); color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 10px; border-top: 2px solid var(--line); border-bottom: 1px solid var(--line); }
+        .index td { padding: 0 10px; border-bottom: 1px solid var(--line-soft); }
+        .index td:first-child { font: 0.85rem var(--mono); color: var(--orange); white-space: nowrap; width: 6rem; }
+        .index td:last-child { font: 0.75rem var(--mono); color: var(--text-dim); text-transform: uppercase; white-space: nowrap; }
+        .index td a { display: flex; align-items: center; min-height: 2.5rem; text-decoration: none; color: var(--text-bright); }
+        .index td a:hover { color: var(--orange); text-decoration: underline; }
+
+        /* Sections as detail callouts */
+        section { scroll-margin-top: 20px; }
+        .detail { margin-bottom: 26px; }
+        .section-collapse > summary { list-style: none; cursor: pointer; }
+        .section-collapse > summary::-webkit-details-marker { display: none; }
+        .callout { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; }
+        .callout .bubble { width: 3.6rem; height: 3.6rem; font-size: 0.85rem; }
+        .callout h2 { border-bottom: 3px solid var(--line); padding-bottom: 4px; font: 400 clamp(1.5rem, 3vw, 2.4rem)/1 var(--cusp-round); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-bright); }
+        .section-collapse > summary:hover h2 { color: var(--orange); }
+        .callout .scale { font: 0.75rem var(--mono); color: var(--text-dim); display: grid; justify-items: end; gap: 6px; }
+        .section-toggle { width: 26px; height: 26px; border: 1px solid var(--line); display: grid; place-items: center; font: 1rem/1 var(--mono); color: var(--text-bright); }
+        .section-toggle::before { content: '+'; }
+        .section-collapse[open] > summary .section-toggle::before { content: '−'; }
+        .section-collapse.is-closing > summary .section-toggle::before { content: '+'; }
+        .callout .section-meta { grid-column: 2 / -1; font-size: 0.95rem; color: var(--text-dim); line-height: 1.45; }
+        .detail .card-rail-wrap { margin: 10px 0 10px; }
+        .detail .rail-hud { font-family: var(--mono); }
+        .detail .rail-btn { border-radius: 0; border-color: var(--line); }
+
+        .keynotes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 10px 0 36px; }
+        .keynotes a { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; text-decoration: none; align-items: start; padding: 14px 0; border-top: 1px solid var(--line-soft); }
+        .hex { grid-row: span 3; width: 2.6rem; height: 2.3rem; display: grid; place-items: center; font: 0.8rem var(--mono); color: var(--text-bright); background: var(--line); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); position: relative; }
+        .hex::after { content: attr(data-n); position: absolute; inset: 2px; display: grid; place-items: center; background: var(--paper); clip-path: inherit; }
+        .keynotes span { font: 0.75rem var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+        .keynotes strong { font-size: 1.15rem; font-weight: 500; color: var(--text-bright); }
+        .keynotes a:hover strong { color: var(--orange); text-decoration: underline; }
+        .keynotes p { line-height: 1.55; }
+
+        .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.6fr); gap: 26px; padding: 18px 0 6px; }
+        .about-content { font-size: 1.05rem; line-height: 1.75; }
+        .about-content p + p { margin-top: 1em; }
+        .directory { border: 2px solid var(--line); align-self: start; }
+        .directory h3 { font: 0.68rem var(--mono); color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+        .directory .who { font: 400 1.2rem var(--cusp-round); letter-spacing: 0.05em; color: var(--text-bright); padding: 10px 12px 8px; border-bottom: 1px solid var(--line); }
+        .contact-list { list-style: none; }
+        .contact-list li { display: grid; padding: 6px 12px 2px; border-bottom: 1px solid var(--line-soft); }
+        .contact-list li:last-child { border-bottom: 0; }
+        .contact-label { font: 0.68rem var(--mono); color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; }
+        .contact-list a { min-height: 2.3rem; display: inline-flex; align-items: center; color: var(--text-bright); overflow-wrap: anywhere; }
+
+        @media (max-width: 1000px) {
+            .sheet { grid-template-columns: 1fr; margin: 30px 14px 20px; }
+            .tb { order: -1; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid var(--line); }
+            .tb > * { border-bottom: 1px solid var(--line); }
+            .tb-firm, .site-nav-wrap { grid-column: 1 / -1; }
+            .site-nav { grid-template-columns: repeat(3, auto) 1fr; gap: 0 12px; align-items: center; }
+            .site-nav a { border-bottom: 0; }
+            .site-nav a::after { display: none; }
+            .site-nav .pack-sticker { margin: 0; justify-self: end; }
+            .tb-row { grid-column: 1 / -1; }
+            .tb-sheet { grid-column: 1 / -1; border-top: 0; }
+            .tb-hide-sm { display: none !important; }
+            .draw { border-right: 0; }
+        }
+        @media (max-width: 640px) {
+            .zones { display: none; }
+            .sheet { outline-offset: 3px; margin: 10px 8px 16px; }
+            .draw { padding: 20px 14px; }
+            .site-nav { grid-template-columns: repeat(3, auto); }
+            .site-nav .pack-sticker { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+            .cover { grid-template-columns: 1fr; }
+            h1 { font-size: clamp(2.8rem, 15vw, 5rem); }
+            .notes { grid-template-columns: 1fr; }
+            .index td:last-child, .index th:last-child { display: none; }
+            .callout { grid-template-columns: auto minmax(0, 1fr) auto; }
+            .callout .bubble { width: 2.8rem; height: 2.8rem; font-size: 0.7rem; }
+            .callout .scale span { display: none; }
+            .callout .section-meta { grid-column: 1 / -1; }
+            .keynotes, .about { grid-template-columns: 1fr; }
+            .tb-sheet strong { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#projects">Skip to projects</a>
+
+    <div class="sheet">
+        <div class="zones top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+        <div class="zones left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+
+        <div class="draw">
+            <header class="cover">
+                <h1>HENRY <span>GLEESON</span></h1>
+                <div class="scalebar" aria-hidden="true"><i></i><i></i><i></i><i></i><span>&nbsp;NTS</span></div>
+                <div class="drawing-title" aria-hidden="true"><span class="bubble"><span>0</span><span>G-0</span></span><span class="dt-text">Architecture, drawings, and things to play with</span><span class="scale">SCALE: NTS</span></div>
+            </header>
+
+            <div class="notes">
+                <h2>General notes</h2>
+                <ol>
+                    <li><p class="intro-text">Architecture, drawings, and things to play with.</p></li>
+                    <li><p class="intro-text">Hello! I’m a designer (of various things). <a href="#about">More about me</a></p></li>
+                </ol>
+            </div>
+
+            <div class="index">
+                <h2 id="index-h">Sheet index</h2>
+                <table aria-labelledby="index-h"><thead><tr><th scope="col">Sheet</th><th scope="col">Title</th><th scope="col">Type</th></tr></thead><tbody id="index"></tbody></table>
+            </div>
+
+            <main>
+                <section id="projects" class="detail">
+                    <details class="section-collapse" open>
+                        <summary><div class="callout"><span class="bubble" aria-hidden="true"><span>1</span><span>A</span></span><h2>Projects</h2><span class="scale"><span>7 SHEETS</span><span class="section-toggle" aria-hidden="true"></span></span><p class="section-meta">Buildings &amp; drawings. Seven projects. Pick a card to take a closer look.</p></div></summary>
+                        <div data-rail="projects"></div>
+                    </details>
+                </section>
+
+                <aside class="keynotes" aria-label="More to explore">
+                    <a href="../../experiments/media/">
+                        <span class="hex" data-n="1" aria-hidden="true"></span>
+                        <span>Keynote · Something to play with</span>
+                        <strong>Play Tetris on a building ↗</strong>
+                        <p>The Last Archive has an interactive facade. Try Tetris, Snake, or a little music.</p>
+                    </a>
+                    <a href="../../writings/studio-album-by-war-1975/">
+                        <span class="hex" data-n="2" aria-hidden="true"></span>
+                        <span>Keynote · Something to read</span>
+                        <strong>Studio Album by War — 1975 ↗</strong>
+                        <p>“Architecture is a WEIRD space. I love it.” A few thoughts on being better friends.</p>
+                    </a>
+                </aside>
+
+                <section id="writing" class="detail">
+                    <details class="section-collapse">
+                        <summary><div class="callout"><span class="bubble" aria-hidden="true"><span>2</span><span>W</span></span><h2>Writing</h2><span class="scale"><span>1 SHEET</span><span class="section-toggle" aria-hidden="true"></span></span><p class="section-meta">Words. An essay on architecture, friendship, and paying attention.</p></div></summary>
+                        <div data-rail="writing"></div>
+                    </details>
+                </section>
+
+                <section id="experiments" class="detail">
+                    <details class="section-collapse">
+                        <summary><div class="callout"><span class="bubble" aria-hidden="true"><span>3</span><span>X</span></span><h2>Experiments</h2><span class="scale"><span>4 SHEETS</span><span class="section-toggle" aria-hidden="true"></span></span><p class="section-meta">Things to try. Buildings and cards you can mess around with.</p></div></summary>
+                        <div data-rail="experiments"></div>
+                    </details>
+                </section>
+
+                <section id="about" class="detail">
+                    <details class="section-collapse" open>
+                        <summary><div class="callout"><span class="bubble" aria-hidden="true"><span>4</span><span>G</span></span><h2>About me</h2><span class="scale"><span>DIRECTORY</span><span class="section-toggle" aria-hidden="true"></span></span><p class="section-meta">Hello. A little about the person making all this.</p></div></summary>
+                        <div class="about">
+                            <div class="about-content">
+                                <p>I’m Henry Gleeson. I grew up in Northeast Ohio, and my work brings together architecture, drawing, digital modeling, and interactive experiments.</p>
+                                <p>I like a lot of stuff, but some of my favorites are forests, playing the drums, writing, and video games. I love stories. Hearing personal anecdotes always reminds me of the possibilities of life, so let's inspire each other! My contact is below, and thanks for checking out my website!</p>
+                            </div>
+                            <div class="directory">
+                                <h3 aria-hidden="true">Project directory</h3>
+                                <p class="who" aria-hidden="true">HENRY GLEESON</p>
+                                <ul class="contact-list" aria-label="Contact">
+                                    <li><span class="contact-label">Email</span> <a href="mailto:arch.hsgleeson@gmail.com">arch.hsgleeson@gmail.com</a></li>
+                                    <li><span class="contact-label">Instagram</span> <a href="https://www.instagram.com/hsgleeson/" rel="noopener noreferrer">@hsgleeson</a></li>
+                                    <li><span class="contact-label">LinkedIn</span> <a href="https://www.linkedin.com/in/henry-gleeson-b725252b5/" rel="noopener noreferrer">Henry Gleeson</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                </section>
+            </main>
+        </div>
+
+        <aside class="tb" aria-label="Title block">
+            <div class="tb-firm">HG<br>STUDIO</div>
+            <div class="site-nav-wrap"><span class="tb-label">Navigation</span>
+                <nav class="site-nav" aria-label="Main navigation">
+                    <a href="#projects">Projects</a>
+                    <a href="../../experiments/media/">Play</a>
+                    <a href="#about">About me</a>
+                    <button type="button" class="pack-sticker" id="rip-pack" aria-haspopup="dialog" aria-controls="pack-dialog" hidden><span>RIP A PACK!!</span></button>
+                </nav>
+            </div>
+            <div><span class="tb-label">Display</span><button id="theme-toggle" type="button">MODE: <span>DARK</span></button></div>
+            <div class="tb-hide-sm"><span class="tb-label">Project</span><b>Portfolio of Henry Gleeson</b></div>
+            <div class="tb-hide-sm"><span class="tb-label">Sheet title</span>Cover sheet &amp; sheet index</div>
+            <div class="tb-row tb-hide-sm" aria-hidden="true"><div><span class="tb-label">Drawn</span><b>HG</b></div><div><span class="tb-label">Checked</span><b>HG</b></div></div>
+            <div class="tb-row tb-hide-sm" aria-hidden="true"><div><span class="tb-label">Date</span><b>2026</b></div><div><span class="tb-label">Scale</span><b>NTS</b></div></div>
+            <div class="tb-sheet" aria-hidden="true">
+                <div><span class="tb-label">Sheet</span><strong>G-000</strong></div>
+                <svg class="north" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><circle cx="27" cy="27" r="20"/><path d="M27 8 L34 34 L27 29 L20 34 Z" fill="currentColor"/><text x="27" y="52" fill="currentColor" stroke="none" font-size="9" text-anchor="middle" font-family="monospace">N</text></svg>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        Lab.mountHome();
+        (function () {
+            var S = Lab.data.sections, pair = Lab.here.layout.pair, esc = Lab.esc, rows = '';
+            [['projects', 'A', 'Project'], ['writing', 'W', 'Writing'], ['experiments', 'X', 'Experiment']].forEach(function (s) {
+                S[s[0]].cards.forEach(function (c) {
+                    var href = c.slug ? pair + '?p=' + c.slug : c.href;
+                    rows += '<tr><td>' + s[1] + '-' + c.index + '</td><td><a href="' + esc(href) + '">' + esc(c.title) + '</a></td><td>' + s[2] + '</td></tr>';
+                });
+            });
+            document.getElementById('index').innerHTML = rows;
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/pack.js"></script>
+</body>
+</html>

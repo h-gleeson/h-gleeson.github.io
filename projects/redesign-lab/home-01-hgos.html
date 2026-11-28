@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-motion-control>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>HG-OS — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/pack.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script>document.documentElement.classList.add('lazy-art');</script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── HG-OS: a 1-bit desktop ─────────────────────────────────
+           Every homepage section is a window. Its title bar is the
+           <summary>, so closing a section "window-shades" it up to the
+           bar, with the cards lifting out first as before. */
+        :root {
+            --os-ink: #B2CDE6;          /* lines, stripes, hard shadows */
+            --os-win: #0E0F10;          /* window surface */
+            --os-desk: #0A0A0A;
+            --os-desk-dot: #23272B;
+            --os-bar: #0A0A0A;
+            --os-hi: #B2CDE6;           /* highlighted text / inverse fill */
+            --os-on-hi: #0A0A0A;
+        }
+        :root.light-mode {
+            --os-ink: #0A0A0A;
+            --os-win: #FFFFFF;
+            --os-desk: #E9E9E9;
+            --os-desk-dot: #BDBDBD;
+            --os-bar: #FFFFFF;
+            --os-hi: #0A0A0A;
+            --os-on-hi: #FFFFFF;
+        }
+        body {
+            background-color: var(--os-desk);
+            /* 1px dot every 3px: the classic desktop pattern */
+            background-image: conic-gradient(at 1px 1px, transparent 75%, var(--os-desk-dot) 0);
+            background-size: 3px 3px;
+            min-height: 100vh;
+        }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--orange); }
+
+        /* Menu bar */
+        .menubar {
+            position: sticky; top: 0; z-index: 50;
+            display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap;
+            padding: 4px 14px;
+            background: var(--os-bar);
+            border-bottom: 2px solid var(--os-ink);
+            font: 700 0.95rem/1 var(--gravel);
+        }
+        .logo { display: inline-flex; align-items: center; gap: 8px; color: var(--text-bright); letter-spacing: 0.02em; white-space: nowrap; }
+        .logo i { width: 14px; height: 14px; background: var(--os-ink); transform: rotate(45deg); display: inline-block; }
+        .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 2px; }
+        .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 10px; text-decoration: none; color: var(--text-bright); }
+        .site-nav a:hover { background: var(--os-hi); color: var(--os-on-hi); }
+        .menu-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+        .clock { font: 0.8125rem var(--mono); color: var(--text-dim); letter-spacing: 0.06em; }
+        .menubar .theme-controls { flex-direction: row; gap: 6px; }
+        #theme-toggle, #motion-toggle { border: 2px solid var(--os-ink); border-radius: 0; color: var(--text-bright); font-family: var(--mono); }
+        #theme-toggle:hover, #motion-toggle:hover { background: var(--os-hi); color: var(--os-on-hi); }
+        #theme-toggle:hover span, #motion-toggle:hover span { color: inherit; }
+
+        /* Desktop */
+        .desktop { max-width: 1240px; margin: 0 auto; padding: 28px 20px 40px; display: grid; gap: 26px; }
+        .win {
+            --bg: var(--os-win);        /* the card rail's edge fades match the window */
+            background: var(--os-win);
+            border: 2px solid var(--os-ink);
+            box-shadow: 5px 5px 0 var(--os-ink);
+            min-width: 0;
+        }
+        .titlebar {
+            display: flex; align-items: center; gap: 10px;
+            min-height: 2.25rem; padding: 3px 8px;
+            border-bottom: 2px solid var(--os-ink);
+            color: var(--text-bright);
+            /* pinstripes either side of the title */
+            background: repeating-linear-gradient(to bottom, var(--os-ink) 0 1px, transparent 1px 3px) center / 100% 15px no-repeat;
+        }
+        .titlebar > * { background: var(--os-win); }
+        .titlebar .t-name { margin: 0 auto; padding: 0 12px; font: 700 1rem/1.4 var(--gravel); letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .titlebar .t-name h2 { font: inherit; display: inline; color: inherit; }
+        .closebox { flex: none; width: 18px; height: 18px; border: 2px solid var(--os-ink); position: relative; outline: 3px solid var(--os-win); }
+        .closebox::before, .closebox::after { content: ''; position: absolute; inset: 2px; background: var(--os-ink); transition: transform 0.2s steps(3); }
+        .closebox::after { display: none; }
+        .t-count { font: 0.8125rem var(--mono); color: var(--text-dim); padding: 0 6px; white-space: nowrap; }
+        .win-body { padding: 18px 20px 22px; }
+
+        /* Section windows: <summary> is the title bar */
+        .section-collapse > summary { list-style: none; cursor: pointer; }
+        .section-collapse > summary::-webkit-details-marker { display: none; }
+        .section-collapse:not([open]) > summary .closebox::before,
+        .section-collapse.is-closing > summary .closebox::before { transform: scale(0); }
+        .section-collapse > summary:hover .t-name { color: var(--orange); }
+        .section-collapse:not([open]) > summary { border-bottom: 0; }
+        .win:has(.section-collapse:not([open])) { box-shadow: 5px 5px 0 var(--os-ink); }
+        .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 10px 20px; border-bottom: 1px dashed var(--os-ink); font: 0.8125rem var(--mono); color: var(--text-dim); }
+        .toolbar b { color: var(--orange); font-weight: 400; }
+
+        /* Rail controls as 1-bit buttons. The cards themselves are untouched. */
+        .win .card-rail-wrap { margin: 10px 0 6px; }
+        .win .rail-hud { padding: 4px 20px 10px; font-family: var(--mono); color: var(--text-dim); }
+        .win .rail-btn { border: 2px solid var(--os-ink); border-radius: 6px; color: var(--text-bright); font-family: var(--gravel); font-weight: 700; letter-spacing: 0.04em; }
+        .win .rail-btn:hover:not(:disabled) { background: var(--os-hi); color: var(--os-on-hi); border-color: var(--os-ink); }
+        .win .rail-btn[aria-pressed="true"] { background: var(--os-hi); color: var(--os-on-hi); }
+        .win .rail-all { box-shadow: 0 0 0 2px var(--os-win), 0 0 0 4px var(--os-ink); }   /* the "default button" ring */
+
+        /* README window */
+        .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+        .hero h1 { font: 700 clamp(3rem, 10.5vw, 8.2rem)/0.86 var(--gravel); color: var(--text-bright); letter-spacing: -0.01em; padding: 26px 22px 24px; }
+        .hero h1 em { font-style: normal; color: var(--orange); display: block; }
+        .term { border-left: 2px solid var(--os-ink); padding: 22px; font: 1rem/1.65 var(--mono); display: grid; align-content: center; gap: 4px; }
+        .term .prompt { color: var(--orange); }
+        .term .prompt::before { content: 'HG:\\> '; color: var(--text-dim); }
+        .term p { color: var(--text-bright); font-family: var(--sans); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; margin-bottom: 8px; }
+        .term dl { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; color: var(--text); margin-bottom: 8px; }
+        .term dt { color: var(--text-dim); }
+        .cursor { display: inline-block; width: 0.6em; height: 1.05em; vertical-align: -0.15em; background: var(--orange); animation: blink 1.1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Side trips: two little alert boxes */
+        .side-trips { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+        .side-trips a { display: block; text-decoration: none; height: 100%; }
+        .side-trips .win { height: 100%; }
+        .side-trips .win-body { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start; }
+        .side-trips .icon { grid-row: span 3; width: 44px; height: 44px; border: 2px solid var(--os-ink); display: grid; place-items: center; font: 700 1.4rem var(--gravel); color: var(--orange); }
+        .side-trips span { font: 0.8125rem var(--mono); color: var(--text-dim); }
+        .side-trips strong { font: 700 1.25rem/1.2 var(--gravel); color: var(--text-bright); }
+        .side-trips p { line-height: 1.55; }
+        .side-trips a:hover strong { color: var(--orange); }
+        .side-trips a:hover .win { box-shadow: 5px 5px 0 var(--orange); }
+
+        /* About */
+        .about-content { max-width: 680px; font-size: 1.05rem; line-height: 1.75; }
+        .about-content p + p { margin-top: 1em; }
+        .contact-list { list-style: none; margin-top: 1.4em; border: 2px solid var(--os-ink); }
+        .contact-list li { display: grid; grid-template-columns: 8.5em 1fr; align-items: center; border-bottom: 1px solid var(--os-ink); }
+        .contact-list li:last-child { border-bottom: 0; }
+        .contact-label { font: 0.8125rem var(--mono); color: var(--text-dim); padding: 0 12px; border-right: 1px solid var(--os-ink); align-self: stretch; display: flex; align-items: center; }
+        .contact-list a { color: var(--text-bright); display: flex; align-items: center; min-height: 2.75rem; padding: 0 12px; overflow-wrap: anywhere; }
+        .contact-list a:hover { background: var(--os-hi); color: var(--os-on-hi); }
+
+        .statusbar { max-width: 1240px; margin: 0 auto; padding: 0 20px 30px; font: 0.8125rem var(--mono); color: var(--text-dim); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+        .statusbar b { color: var(--text-bright); font-weight: 400; }
+
+        section { scroll-margin-top: 70px; }
+        .skip-link { position: fixed; }
+
+        @media (max-width: 760px) {
+            .menubar { position: static; padding: 4px 10px; gap: 0 10px; }
+            .menu-right { margin-left: auto; }
+            .clock { display: none; }
+            .site-nav { order: 3; width: 100%; margin: 0 -10px; padding-top: 2px; border-top: 1px dashed var(--os-ink); }
+            .desktop { padding: 18px 12px 30px; gap: 20px; }
+            .win { box-shadow: 3px 3px 0 var(--os-ink); }
+            .hero { grid-template-columns: 1fr; }
+            .hero h1 { padding: 18px 16px 16px; }
+            .term { border-left: 0; border-top: 2px solid var(--os-ink); padding: 16px; }
+            .win-body { padding: 14px 14px 18px; }
+            .toolbar { padding: 8px 14px; }
+            .win .rail-hud { padding: 4px 10px 8px; }
+            .side-trips { grid-template-columns: 1fr; gap: 20px; }
+            .contact-list li { grid-template-columns: 1fr; }
+            .contact-label { border-right: 0; padding-top: 8px; }
+            .contact-list a { min-height: 2.5rem; padding-top: 0; }
+        }
+        @media (max-width: 400px) {
+            .logo span { display: none; }
+        }
+        :root.reduce-motion .cursor { animation: none; }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#projects">Skip to projects</a>
+
+    <header class="menubar">
+        <span class="logo"><i aria-hidden="true"></i><span>HG-OS</span></span>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#projects">Projects</a>
+            <a href="../../experiments/media/">Play</a>
+            <a href="#about">About me</a>
+            <button type="button" class="pack-sticker" id="rip-pack" aria-haspopup="dialog" aria-controls="pack-dialog" hidden><span>RIP A PACK!!</span></button>
+        </nav>
+        <div class="menu-right">
+            <span class="clock" aria-hidden="true" id="clock"></span>
+            <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+        </div>
+    </header>
+
+    <main class="desktop">
+
+        <header class="win hero-win">
+            <div class="titlebar"><span class="closebox" aria-hidden="true"></span><span class="t-name">README.TXT</span><span class="t-count">1 of 1</span></div>
+            <div class="hero">
+                <h1>Henry <em>Gleeson</em></h1>
+                <div class="term">
+                    <span class="prompt">intro</span>
+                    <p>Architecture, drawings, and things to play with.</p>
+                    <p>Hello! I’m a designer (of various things). <a href="#about">More about me</a></p>
+                    <span class="prompt">ls</span>
+                    <dl>
+                        <dt>projects</dt><dd>07</dd>
+                        <dt>writing</dt><dd>01</dd>
+                        <dt>experiments</dt><dd>04</dd>
+                    </dl>
+                    <span class="prompt"><span class="cursor" aria-hidden="true"></span></span>
+                </div>
+            </div>
+        </header>
+
+        <section id="projects" class="win">
+            <details class="section-collapse" open>
+                <summary class="titlebar">
+                    <span class="closebox" aria-hidden="true"></span>
+                    <h2 class="t-name">Projects<span aria-hidden="true">.DIR</span></h2>
+                    <span class="t-count">7 items</span>
+                </summary>
+                <div class="toolbar"><span><b>01</b> / Buildings &amp; drawings</span><span>Seven projects. Pick a card to take a closer look.</span></div>
+                <div data-rail="projects"></div>
+            </details>
+        </section>
+
+        <aside class="side-trips" aria-label="More to explore">
+            <a href="../../experiments/media/">
+                <div class="win">
+                    <div class="titlebar"><span class="closebox" aria-hidden="true"></span><span class="t-name">PLAY.EXE</span></div>
+                    <div class="win-body">
+                        <span class="icon" aria-hidden="true">▶</span>
+                        <span>Something to play with</span>
+                        <strong>Play Tetris on a building ↗</strong>
+                        <p>The Last Archive has an interactive facade. Try Tetris, Snake, or a little music.</p>
+                    </div>
+                </div>
+            </a>
+            <a href="../../writings/studio-album-by-war-1975/">
+                <div class="win">
+                    <div class="titlebar"><span class="closebox" aria-hidden="true"></span><span class="t-name">READ.TXT</span></div>
+                    <div class="win-body">
+                        <span class="icon" aria-hidden="true">¶</span>
+                        <span>Something to read</span>
+                        <strong>Studio Album by War — 1975 ↗</strong>
+                        <p>“Architecture is a WEIRD space. I love it.” A few thoughts on being better friends.</p>
+                    </div>
+                </div>
+            </a>
+        </aside>
+
+        <section id="writing" class="win">
+            <details class="section-collapse">
+                <summary class="titlebar">
+                    <span class="closebox" aria-hidden="true"></span>
+                    <h2 class="t-name">Writing<span aria-hidden="true">.TXT</span></h2>
+                    <span class="t-count">1 item</span>
+                </summary>
+                <div class="toolbar"><span><b>02</b> / Words</span><span>An essay on architecture, friendship, and paying attention.</span></div>
+                <div data-rail="writing"></div>
+            </details>
+        </section>
+
+        <section id="experiments" class="win">
+            <details class="section-collapse">
+                <summary class="titlebar">
+                    <span class="closebox" aria-hidden="true"></span>
+                    <h2 class="t-name">Experiments<span aria-hidden="true">.EXE</span></h2>
+                    <span class="t-count">4 items</span>
+                </summary>
+                <div class="toolbar"><span><b>03</b> / Things to try</span><span>Buildings and cards you can mess around with.</span></div>
+                <div data-rail="experiments"></div>
+            </details>
+        </section>
+
+        <section id="about" class="win">
+            <details class="section-collapse" open>
+                <summary class="titlebar">
+                    <span class="closebox" aria-hidden="true"></span>
+                    <h2 class="t-name">About me<span aria-hidden="true">.TXT</span></h2>
+                    <span class="t-count">04 / Hello</span>
+                </summary>
+                <div class="win-body">
+                    <div class="about-content">
+                        <p>I’m Henry Gleeson. I grew up in Northeast Ohio, and my work brings together architecture, drawing, digital modeling, and interactive experiments.</p>
+                        <p>I like a lot of stuff, but some of my favorites are forests, playing the drums, writing, and video games. I love stories. Hearing personal anecdotes always reminds me of the possibilities of life, so let's inspire each other! My contact is below, and thanks for checking out my website!</p>
+                        <ul class="contact-list" aria-label="Contact">
+                            <li><span class="contact-label">Email</span> <a href="mailto:arch.hsgleeson@gmail.com">arch.hsgleeson@gmail.com</a></li>
+                            <li><span class="contact-label">Instagram</span> <a href="https://www.instagram.com/hsgleeson/" rel="noopener noreferrer">@hsgleeson</a></li>
+                            <li><span class="contact-label">LinkedIn</span> <a href="https://www.linkedin.com/in/henry-gleeson-b725252b5/" rel="noopener noreferrer">Henry Gleeson</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+    </main>
+
+    <footer class="statusbar" aria-hidden="true"><span><b>12</b> cards in the deck</span><span><b>7</b> projects</span><span><b>1</b> essay</span><span><b>4</b> experiments</span><span>HG-OS v2.0</span></footer>
+
+    <script>
+        Lab.mountHome();
+        (function () {
+            var clock = document.getElementById('clock');
+            function tick() {
+                var d = new Date();
+                clock.textContent = d.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase() + ' ' +
+                    d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+            }
+            tick();
+            setInterval(tick, 15000);
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/pack.js"></script>
+</body>
+</html>

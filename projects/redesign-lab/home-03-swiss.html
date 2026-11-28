@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-motion-control>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>Swiss dither — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/pack.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script>document.documentElement.classList.add('lazy-art');</script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── Swiss dither ───────────────────────────────────────────
+           The quiet one. One giant line of P22 Cusp Square (in capitals:
+           its lowercase r reads like an s), a single dithered strip of
+           the card art, a 12-column grid and hairlines. Everything else
+           is Space Grotesk and Share Tech Mono at small sizes. */
+        :root { --gut: clamp(16px, 3vw, 40px); }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--orange); }
+        .page { max-width: 1440px; margin: 0 auto; padding: 0 var(--gut) 60px; }
+        .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); }
+
+        .site-header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; padding: 14px 0; font: 0.8125rem var(--mono); letter-spacing: 0.04em; }
+        .mark { font: 400 1rem/1 var(--cusp-square); color: var(--text-bright); letter-spacing: 0.04em; }
+        .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; }
+        .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; text-transform: uppercase; color: var(--text); }
+        .site-nav a:hover { color: var(--orange); text-decoration: underline; }
+        /* The pack trigger, set as a plain accent tag in this layout */
+        .site-nav .pack-sticker { transform: none; filter: none; margin: 0; min-height: 2.75rem; }
+        .site-nav .pack-sticker span { font: 0.8125rem/1 var(--mono); letter-spacing: 0.08em; text-shadow: none; padding: 7px 10px; background: var(--accent); color: var(--on-accent); }
+        .site-nav .pack-sticker span::before, .site-nav .pack-sticker span::after { display: none; }
+        .site-nav .pack-sticker:hover span { background: var(--text-bright); color: var(--bg); }
+        .site-header .theme-controls { margin-left: auto; flex-direction: row; }
+
+        /* The name */
+        h1 {
+            font: 400 clamp(3.2rem, 9.6vw, 11.4rem)/0.82 var(--cusp-square);
+            color: var(--text-bright); letter-spacing: 0.035em; white-space: nowrap;   /* Cusp's capitals need air at this size */
+            margin: clamp(24px, 6vw, 80px) 0 clamp(18px, 2.5vw, 34px); margin-left: -0.04em;
+        }
+        h1 span { color: var(--orange); }
+        .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 26px; }
+        .strip figure { margin: 0; aspect-ratio: 1.25; overflow: hidden; --dither-hi: var(--text-bright); --dither-lo: var(--bg); }
+        :root.light-mode .strip figure { --dither-hi: #FFFFFF; --dither-lo: #0A0A0A; }
+        .strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .intro { padding: 0 0 70px; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; align-items: start; }
+        .intro .label { grid-column: 1 / span 3; font: 0.8125rem var(--mono); color: var(--text-dim); padding-top: 4px; }
+        .intro p:nth-of-type(1) { grid-column: 4 / span 4; color: var(--text-bright); }
+        .intro p:nth-of-type(2) { grid-column: 8 / span 4; }
+
+        /* Sections: a hairline, a number, a word */
+        section { scroll-margin-top: 16px; }
+        .section-collapse { border-top: 1px solid var(--text-bright); }
+        .section-collapse > summary { list-style: none; cursor: pointer; padding: 14px 0 26px; }
+        .section-collapse > summary::-webkit-details-marker { display: none; }
+        .sum { align-items: baseline; }
+        .num { grid-column: 1 / span 3; font: 400 clamp(2rem, 4vw, 3.6rem)/0.9 var(--cusp-square); color: var(--text-bright); }
+        .sum h2 { grid-column: 4 / span 4; font: 500 clamp(1.6rem, 2.8vw, 2.5rem)/1 var(--sans); letter-spacing: -0.035em; color: var(--text-bright); }
+        .sum .section-meta { grid-column: 8 / span 4; font-size: 0.95rem; line-height: 1.45; color: var(--text-dim); }
+        .sum .section-toggle { grid-column: 12; justify-self: end; font: 300 1.8rem/1 var(--sans); color: var(--text-bright); transition: transform 0.25s ease; }
+        .section-collapse[open] > summary .section-toggle { transform: rotate(45deg); }
+        .section-collapse[open].is-closing > summary .section-toggle { transform: rotate(0deg); }
+        .section-collapse > summary:hover h2 { color: var(--orange); }
+        .section-collapse .card-rail-wrap { margin-bottom: 56px; }
+        .rail-hud { padding-left: 0; padding-right: 0; }
+        .rail-btn { border-radius: 0; border-color: var(--text-bright); }
+        .card-rail { padding-left: 0; padding-right: 0; }
+
+        .side-trips { padding: 22px 0 64px; border-top: 1px solid var(--border-mid); align-items: start; }
+        .side-trips .label { grid-column: 1 / span 3; font: 0.8125rem var(--mono); color: var(--text-dim); padding-top: 4px; }
+        .side-trips a { grid-column: span 4; text-decoration: none; display: grid; gap: 6px; }
+        .side-trips span { font: 0.8125rem var(--mono); color: var(--text-dim); }
+        .side-trips strong { font: 500 1.25rem/1.2 var(--sans); color: var(--text-bright); }
+        .side-trips a:hover strong { color: var(--orange); text-decoration: underline; }
+        .side-trips p { line-height: 1.55; }
+
+        .about { padding-bottom: 40px; align-items: start; }
+        .about-content { grid-column: 4 / span 6; font-size: 1.1rem; line-height: 1.7; }
+        .about-content p + p { margin-top: 1em; }
+        .contact-list { grid-column: 4 / span 8; list-style: none; margin-top: 36px; border-top: 1px solid var(--border-mid); }
+        .contact-list li { display: grid; grid-template-columns: 9rem 1fr; align-items: baseline; border-bottom: 1px solid var(--border-mid); }
+        .contact-label { font: 0.8125rem var(--mono); color: var(--text-dim); }
+        .contact-list a { min-height: 2.75rem; display: inline-flex; align-items: center; color: var(--text-bright); font-size: 1.05rem; overflow-wrap: anywhere; }
+
+        .colophon { border-top: 1px solid var(--text-bright); padding: 14px 0 0; font: 0.75rem var(--mono); color: var(--text-dim); }
+        .colophon span:first-child { grid-column: 1 / span 3; }
+        .colophon span:last-child { grid-column: 4 / span 9; }
+
+        @media (max-width: 860px) {
+            h1 { white-space: normal; font-size: clamp(3rem, 17.5vw, 8.5rem); line-height: 0.86; }
+            .intro .label { display: none; }
+            .intro p:nth-of-type(1), .intro p:nth-of-type(2) { grid-column: 1 / -1; }
+            .intro p + p { margin-top: 12px; }
+            .intro { padding-bottom: 44px; }
+            .num { grid-column: 1 / span 3; }
+            .sum h2 { grid-column: 4 / span 8; }
+            .sum .section-meta { grid-column: 4 / span 9; grid-row: 2; margin-top: 8px; }
+            .side-trips .label { display: none; }
+            .side-trips a { grid-column: 1 / -1; margin-bottom: 22px; }
+            .about-content, .contact-list { grid-column: 1 / -1; }
+            .colophon span:first-child, .colophon span:last-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 520px) {
+            .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .strip figure:nth-child(n+5) { display: none; }
+            .site-header .theme-controls { flex-direction: column; gap: 3px; }
+            .contact-list li { grid-template-columns: 1fr; padding-top: 8px; }
+        }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#projects">Skip to projects</a>
+
+    <div class="page">
+        <div class="site-header">
+            <span class="mark">HG</span>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#projects">Projects</a>
+                <a href="../../experiments/media/">Play</a>
+                <a href="#about">About me</a>
+                <button type="button" class="pack-sticker" id="rip-pack" aria-haspopup="dialog" aria-controls="pack-dialog" hidden><span>RIP A PACK!!</span></button>
+            </nav>
+            <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+        </div>
+
+        <header>
+            <h1>HENRY <span>GLEESON</span></h1>
+            <div class="strip" id="strip" aria-hidden="true"></div>
+            <div class="grid intro">
+                <span class="label">Architecture, drawings, play</span>
+                <p class="intro-text">Architecture, drawings, and things to play with.</p>
+                <p class="intro-text">Hello! I’m a designer (of various things). <a href="#about">More about me</a></p>
+            </div>
+        </header>
+
+        <main>
+            <section id="projects">
+                <details class="section-collapse" open>
+                    <summary><div class="grid sum"><span class="num" aria-hidden="true">01</span><h2>Projects</h2><p class="section-meta">Buildings &amp; drawings. Seven projects. Pick a card to take a closer look.</p><span class="section-toggle" aria-hidden="true">+</span></div></summary>
+                    <div data-rail="projects"></div>
+                </details>
+            </section>
+
+            <aside class="grid side-trips" aria-label="More to explore">
+                <span class="label">Also</span>
+                <a href="../../experiments/media/">
+                    <span>Something to play with</span>
+                    <strong>Play Tetris on a building ↗</strong>
+                    <p>The Last Archive has an interactive facade. Try Tetris, Snake, or a little music.</p>
+                </a>
+                <a href="../../writings/studio-album-by-war-1975/">
+                    <span>Something to read</span>
+                    <strong>Studio Album by War — 1975 ↗</strong>
+                    <p>“Architecture is a WEIRD space. I love it.” A few thoughts on being better friends.</p>
+                </a>
+            </aside>
+
+            <section id="writing">
+                <details class="section-collapse">
+                    <summary><div class="grid sum"><span class="num" aria-hidden="true">02</span><h2>Writing</h2><p class="section-meta">Words. An essay on architecture, friendship, and paying attention.</p><span class="section-toggle" aria-hidden="true">+</span></div></summary>
+                    <div data-rail="writing"></div>
+                </details>
+            </section>
+
+            <section id="experiments">
+                <details class="section-collapse">
+                    <summary><div class="grid sum"><span class="num" aria-hidden="true">03</span><h2>Experiments</h2><p class="section-meta">Things to try. Buildings and cards you can mess around with.</p><span class="section-toggle" aria-hidden="true">+</span></div></summary>
+                    <div data-rail="experiments"></div>
+                </details>
+            </section>
+
+            <section id="about">
+                <details class="section-collapse" open>
+                    <summary><div class="grid sum"><span class="num" aria-hidden="true">04</span><h2>About me</h2><p class="section-meta">Hello. A little about the person making all this.</p><span class="section-toggle" aria-hidden="true">+</span></div></summary>
+                    <div class="grid about">
+                        <div class="about-content">
+                            <p>I’m Henry Gleeson. I grew up in Northeast Ohio, and my work brings together architecture, drawing, digital modeling, and interactive experiments.</p>
+                            <p>I like a lot of stuff, but some of my favorites are forests, playing the drums, writing, and video games. I love stories. Hearing personal anecdotes always reminds me of the possibilities of life, so let's inspire each other! My contact is below, and thanks for checking out my website!</p>
+                        </div>
+                        <ul class="contact-list" aria-label="Contact">
+                            <li><span class="contact-label">Email</span> <a href="mailto:arch.hsgleeson@gmail.com">arch.hsgleeson@gmail.com</a></li>
+                            <li><span class="contact-label">Instagram</span> <a href="https://www.instagram.com/hsgleeson/" rel="noopener noreferrer">@hsgleeson</a></li>
+                            <li><span class="contact-label">LinkedIn</span> <a href="https://www.linkedin.com/in/henry-gleeson-b725252b5/" rel="noopener noreferrer">Henry Gleeson</a></li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+        </main>
+
+        <footer class="grid colophon"><span>Henry Gleeson</span><span>Set in P22 Cusp Square, Space Grotesk and Share Tech Mono. 12 cards, 1-bit.</span></footer>
+    </div>
+
+    <script>
+        Lab.mountHome();
+        (function () {
+            var strip = document.getElementById('strip');
+            strip.innerHTML = Lab.data.sections.projects.cards.map(function (c) {
+                return '<figure><img src="' + Lab.esc(c.art) + '" alt="" width="500" height="400" loading="lazy" decoding="async"></figure>';
+            }).join('');
+            strip.querySelectorAll('img').forEach(function (img) { Lab.dither(img, { mode: 'atkinson', cell: 2, contrast: 1.3, eager: true }); });
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/pack.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <title>Swiss dither — Redesign lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+    <script src="data.js"></script>
+    <script src="lab.js"></script>
+    <style>
+        /* ── Swiss dither (project) ─────────────────────────────────
+           One column on a 12-column grid. The title in P22 Cusp Square
+           capitals, specs as one horizontal table, the description as
+           headings-in-the-margin, and every image as a 1-bit print that
+           develops in place. DITHER in the header turns that off. */
+        :root { --gut: clamp(16px, 3vw, 40px); }
+        a { color: inherit; text-underline-offset: 4px; }
+        a:hover { color: var(--orange); }
+        .page { max-width: 1440px; margin: 0 auto; padding: 0 var(--gut) 60px; }
+        .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); }
+
+        .top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; padding: 14px 0; font: 0.8125rem var(--mono); position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--border); }
+        .back-btn { color: var(--text); }
+        .top-index { color: var(--text-dim); letter-spacing: 0.08em; }
+        .top-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+        .top .theme-controls { flex-direction: row; }
+        .tbtn { font: 0.75rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; background: transparent; border: 1px solid var(--border-mid); color: var(--text-dim); padding: 6px 10px; cursor: pointer; white-space: nowrap; }
+        .tbtn span { color: var(--orange); }
+        .tbtn:hover { border-color: var(--orange); color: var(--text-bright); }
+
+        .project-intro { padding: clamp(30px, 6vw, 90px) 0 clamp(26px, 4vw, 50px); }
+        .project-heading { grid-column: 1 / -1; font: 400 clamp(2.6rem, 7.4vw, 8.6rem)/0.86 var(--cusp-square); letter-spacing: 0.035em; text-transform: uppercase; color: var(--text-bright); margin-bottom: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+        .project-kicker { grid-column: 1 / span 3; font: 0.8125rem/1.5 var(--mono); color: var(--text-dim); padding-top: 6px; }
+        .project-kicker b { display: block; color: var(--orange); font-weight: 400; }
+        .project-summary { grid-column: 4 / span 7; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.35; letter-spacing: -0.01em; color: var(--text-bright); }
+
+        .specs { border-top: 1px solid var(--text-bright); border-bottom: 1px solid var(--border-mid); padding: 12px 0 16px; margin-bottom: 30px; }
+        .specs dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 12px var(--gut); }
+        .specs dt { font: 0.75rem var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+        .specs dd { color: var(--text-bright); line-height: 1.4; }
+        .specs dd a { text-decoration: underline; text-decoration-color: var(--border-mid); }
+
+        /* Figures: number in the margin, picture across the rest */
+        .fig { margin: 0 0 clamp(40px, 6vw, 80px); align-items: start; --dither-hi: var(--text-bright); --dither-lo: var(--bg); --dither-invert: auto; }
+        :root.light-mode .fig { --dither-hi: #FAFAFA; --dither-lo: #0A0A0A; --dither-invert: 0; }
+        .fig-num { grid-column: 1 / span 2; grid-row: 1 / span 2; font: 400 clamp(1.4rem, 2.4vw, 2.2rem)/1 var(--cusp-square); color: var(--text-bright); }
+        .fig-num small { display: block; font: 0.75rem var(--mono); color: var(--text-dim); margin-top: 8px; letter-spacing: 0.04em; }
+        .fig > img, .fig > figcaption { grid-column: 3 / -1; min-width: 0; }
+        .fig img { display: block; width: 100%; height: auto; }
+        .fig.portrait img { width: auto; max-width: 100%; max-height: calc(100vh - 140px); justify-self: start; }
+        .fig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-top: 10px; border-top: 1px solid var(--border-mid); margin-top: 10px; font-size: 0.95rem; line-height: 1.5; }
+        .fig figcaption a { font: 0.8125rem var(--mono); color: var(--text-bright); padding: 6px 0; }
+        .develop { font: 0.75rem var(--mono); color: var(--text-dim); }
+        .fig.is-developed .develop { color: var(--orange); }
+        :root.lab-dither-off .develop { display: none; }
+
+        /* Description: heading in the margin, text in the measure */
+        .text { padding: 10px 0 clamp(40px, 6vw, 80px); }
+        .text-row { display: contents; }
+        .desc-heading { grid-column: 1 / span 3; font: 500 1rem/1.3 var(--sans); color: var(--text-bright); padding-top: 3px; }
+        .text p { grid-column: 4 / span 6; font-size: 1.08rem; line-height: 1.7; margin-bottom: 1.1em; }
+        .text h2 { grid-column: 1 / -1; font: 0.75rem var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; border-top: 1px solid var(--text-bright); padding-top: 12px; margin-bottom: 26px; }
+
+        .next { border-top: 1px solid var(--text-bright); padding-top: 14px; align-items: start; }
+        .next .label { grid-column: 1 / span 3; font: 0.75rem var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+        .next-link { grid-column: 4 / span 6; font: 400 clamp(1.8rem, 4vw, 3.8rem)/0.95 var(--cusp-square); letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-bright); text-decoration: none; }
+        .next-link:hover { color: var(--orange); }
+        .next-link small { display: block; font: 0.8125rem var(--mono); text-transform: none; letter-spacing: 0; color: var(--text-dim); margin-top: 12px; }
+        .next .card { grid-column: 10 / span 3; justify-self: end; }
+
+        @media (max-width: 860px) {
+            .project-kicker, .project-summary { grid-column: 1 / -1; }
+            .project-kicker { margin-bottom: 14px; padding-top: 0; }
+            .fig-num { grid-column: 1 / -1; grid-row: auto; display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; }
+            .fig-num small { margin: 0; }
+            .fig > img, .fig > figcaption { grid-column: 1 / -1; }
+            .desc-heading, .text p { grid-column: 1 / -1; }
+            .desc-heading { margin-bottom: 4px; }
+            .next .label, .next-link { grid-column: 1 / -1; }
+            .next-link { margin: 8px 0 24px; }
+            .next .card { grid-column: 1 / -1; justify-self: center; }
+        }
+        @media (max-width: 520px) {
+            .top-index { display: none; }
+            .top .theme-controls { flex-direction: column; gap: 3px; }
+            .specs dl { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="page">
+        <header class="top">
+            <a class="back-btn" id="back">All projects</a>
+            <span class="top-index" id="top-index" aria-hidden="true"></span>
+            <div class="top-right">
+                <button class="tbtn" type="button" data-dither-toggle aria-pressed="true">Dither: <span data-state>ON</span></button>
+                <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+            </div>
+        </header>
+        <main id="main"></main>
+    </div>
+
+    <script>
+        (function () {
+            var p = Lab.project(), next = Lab.neighbour(p, 1), esc = Lab.esc;
+            var total = Lab.pad(Lab.projects.length, 3);
+            Lab.setTitle(p);
+            Lab.markSeen(p.slug);
+            document.getElementById('back').href = Lab.backHref();
+            document.getElementById('top-index').textContent = p.card.index + ' / ' + total + ' — ' + p.title;
+
+            function fig(f, lead) {
+                return Lab.figureHTML(f, {
+                    lead: lead,
+                    cls: 'grid fig',
+                    sizes: '(max-width: 860px) calc(100vw - 32px), 78vw',
+                    before: '<div class="fig-num" aria-hidden="true">' + Lab.pad(f.number) + '<small>' + esc(f.dims) + '</small></div>',
+                    capAfter: '<span class="develop" aria-hidden="true">Hover or tap to develop</span>'
+                }).replace('<figcaption>', '<figcaption><span class="visually-hidden">Figure ' + f.number + ': </span>');
+            }
+            var specs = p.info.map(function (b) { return '<div><dt>' + esc(b.label) + '</dt><dd>' + Lab.infoValuesHTML(b) + '</dd></div>'; }).join('');
+            var text = p.description.map(function (d) {
+                return (d.heading ? '<h3 class="desc-heading">' + esc(d.heading) + '</h3>' : '<span class="desc-heading" aria-hidden="true"></span>') + '<p>' + d.html + '</p>';
+            }).join('');
+
+            document.getElementById('main').innerHTML =
+                '<header class="grid project-intro">' +
+                    '<h1 class="project-heading">' + esc(p.title) + '</h1>' +
+                    '<p class="project-kicker"><b>' + esc(p.card.index) + ' / ' + total + '</b>' + esc(p.kicker) + '</p>' +
+                    '<p class="project-summary">' + esc(p.summary) + '</p>' +
+                '</header>' +
+                '<section class="grid specs" aria-label="Project details"><dl>' + specs + '</dl></section>' +
+                fig(p.figures[0], true) +
+                '<section class="grid text" aria-labelledby="about-h"><h2 id="about-h">About the project</h2>' + text + '</section>' +
+                '<section aria-label="Project images">' + p.figures.slice(1).map(function (f) { return fig(f, false); }).join('') + '</section>' +
+                '<nav class="grid next" aria-label="Next project"><span class="label">Next</span>' +
+                    '<a class="next-link" href="' + esc(Lab.projectHref(next)) + '">' + esc(next.title) + ' →<small>' + esc(next.card.index) + ' / ' + total + ' · ' + esc(next.kicker) + '</small></a>' +
+                    Lab.projectCardHTML(next, { href: Lab.projectHref(next), attrs: ' tabindex="-1" aria-hidden="true"' }) +
+                '</nav>';
+
+            document.querySelectorAll('.fig img').forEach(function (img, i) {
+                Lab.dither(img, { mode: 'atkinson', contrast: 1.2, lines: 0.6, eager: i === 0 });
+            });
+        })();
+    </script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script>Lab.fitCards();</script>
+</body>
+</html>
