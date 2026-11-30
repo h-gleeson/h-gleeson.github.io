@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="assets/css/cards.css">
     <script src="assets/js/theme-init.js"></script>
     <script>document.documentElement.classList.add('lazy-art');   // cards.js loads card art as it nears view</script>
-    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/binder.css">
     <link rel="stylesheet" href="assets/css/pack.css">
 </head>
 <body data-card-style="gilt">
@@ -36,41 +36,58 @@
     <div class="site-wrapper">
 
         <!-- ── Navigation ────────────────────────────── -->
+        <!-- Top bar, evenly spaced: HG, links, the pack, My collection, MODE (theme.js adds MOTION).
+             "My collection" drops the checklist down underneath (assets/js/collection.js). -->
         <div class="site-header">
-            <nav class="site-nav" aria-label="Main navigation">
+            <nav class="site-bar" aria-label="Main navigation">
+                <span class="bar-mark" aria-hidden="true">HG</span>
                 <a href="#projects">Projects</a>
                 <a href="experiments/media/">Play</a>
                 <a href="#about">About me</a>
                 <button type="button" class="pack-sticker" id="rip-pack" aria-haspopup="dialog" aria-controls="pack-dialog" hidden><span>RIP A PACK!!</span></button>
+                <button type="button" class="collection-toggle" id="collection-toggle" aria-expanded="false" aria-controls="collection-panel" hidden><span class="cm-my">My </span>collection <span class="cm-count" id="collection-count"></span></button>
+                <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
             </nav>
-            <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+            <section class="checklist collection-panel" id="collection-panel" aria-labelledby="checklist-title" hidden>
+                <header><h2 id="checklist-title">Checklist</h2><p id="checklist-count"></p></header>
+                <ol id="checklist"></ol>
+            </section>
         </div>
 
         <!-- ── Hero ─────────────────────────────────── -->
         <header class="hero">
-            <h1>Henry<br> <em>Gleeson</em></h1>
-            <div class="hero-sub">
+            <div>
+                <p class="hero-kicker">The complete collection · Set 01</p>
+                <h1>Henry <em>Gleeson</em></h1>
                 <p class="intro-text">Architecture, drawings, and things to play with.</p>
                 <p class="intro-text">Hello! I'm a designer (of various things). <a href="#about">More about me</a></p>
+                <ul class="set-line" aria-label="What's in the set">
+                    <li><b>12</b> cards</li><li><b>7</b> projects</li><li><b>1</b> essay</li><li><b>4</b> experiments</li><li>full art <b>1 in 20</b></li>
+                </ul>
             </div>
+            <aside class="collection" aria-labelledby="collection-title">
+                <h2 id="collection-title">Your collection</h2>
+                <div class="progress" id="progress" aria-hidden="true"></div>
+                <p class="progress-text" id="progress-text"></p>
+                <p>Every project you open gets checked off in this browser. Or skip the hunting and rip a pack of six.</p>
+                <button type="button" class="big-rip" data-rip hidden>Rip a pack!! <span aria-hidden="true">↗</span></button>
+            </aside>
         </header>
 
         <main>
 
             <!-- ── Projects ──────────────────────────── -->
-            <section id="projects">
+            <section id="projects" class="page">
                 <details class="section-collapse" open>
                 <summary>
-                <div class="section-divider">
-                    <span class="section-tag">01 / Buildings &amp; drawings</span>
-                    <div class="divider-line"></div>
-                    <span class="section-toggle" aria-hidden="true">+</span>
-                </div>
-                <div class="section-head">
-                    <h2>Projects</h2>
-                    <div class="section-meta">Seven projects. Pick a card to take a closer look.</div>
-                </div>
+                    <div class="tab">
+                        <span class="tab-set">SET<b>01</b></span>
+                        <h2>Projects</h2>
+                        <span class="tab-count"><span>7 cards</span><span class="section-toggle" aria-hidden="true">+</span></span>
+                        <p class="section-meta">Buildings &amp; drawings. Seven projects. Pick a card to take a closer look.</p>
+                    </div>
                 </summary>
+                <div class="sheet">
                 <div class="card-rail-wrap">
                     <div class="rail-hud">
                         <span>CARD <span class="rail-now">01</span> / 07</span>
@@ -164,35 +181,35 @@
 
                     </div>
                 </div>
+                </div>
                 </details>
             </section>
 
             <aside class="side-trips" aria-label="More to explore">
                 <a href="experiments/media/">
-                    <span>Something to play with</span>
+                    <span>Bonus insert · Something to play with</span>
                     <strong>Play Tetris on a building ↗</strong>
                     <p>The Last Archive has an interactive facade. Try Tetris, Snake, or a little music.</p>
                 </a>
                 <a href="writings/studio-album-by-war-1975/">
-                    <span>Something to read</span>
+                    <span>Bonus insert · Something to read</span>
                     <strong>Studio Album by War — 1975 ↗</strong>
                     <p>“Architecture is a WEIRD space. I love it.” A few thoughts on being better friends.</p>
                 </a>
             </aside>
+
             <!-- ── Writings ──────────────────────────── -->
-            <section id="writing">
+            <section id="writing" class="page">
                 <details class="section-collapse">
                 <summary>
-                <div class="section-divider">
-                    <span class="section-tag">02 / Words</span>
-                    <div class="divider-line"></div>
-                    <span class="section-toggle" aria-hidden="true">+</span>
-                </div>
-                <div class="section-head">
-                    <h2>Writing</h2>
-                    <div class="section-meta">An essay on architecture, friendship, and paying attention.</div>
-                </div>
+                    <div class="tab">
+                        <span class="tab-set">SET<b>02</b></span>
+                        <h2>Writing</h2>
+                        <span class="tab-count"><span>1 card</span><span class="section-toggle" aria-hidden="true">+</span></span>
+                        <p class="section-meta">Words. An essay on architecture, friendship, and paying attention.</p>
+                    </div>
                 </summary>
+                <div class="sheet">
                 <div class="card-rail-wrap">
                     <div class="rail-hud">
                         <span>CARD <span class="rail-now">01</span> / 01</span>
@@ -214,23 +231,22 @@
 
                     </div>
                 </div>
+                </div>
                 </details>
             </section>
 
             <!-- ── Experiments ──────────────────────────── -->
-            <section id="experiments">
+            <section id="experiments" class="page">
                 <details class="section-collapse">
                 <summary>
-                <div class="section-divider">
-                    <span class="section-tag">03 / Things to try</span>
-                    <div class="divider-line"></div>
-                    <span class="section-toggle" aria-hidden="true">+</span>
-                </div>
-                <div class="section-head">
-                    <h2>Experiments</h2>
-                    <div class="section-meta">Buildings and cards you can mess around with.</div>
-                </div>
+                    <div class="tab">
+                        <span class="tab-set">SET<b>03</b></span>
+                        <h2>Experiments</h2>
+                        <span class="tab-count"><span>4 cards</span><span class="section-toggle" aria-hidden="true">+</span></span>
+                        <p class="section-meta">Things to try. Buildings and cards you can mess around with.</p>
+                    </div>
                 </summary>
+                <div class="sheet">
                 <div class="card-rail-wrap">
                     <div class="rail-hud">
                         <span>CARD <span class="rail-now">01</span> / 04</span>
@@ -288,23 +304,23 @@
 
                     </div>
                 </div>
+                </div>
                 </details>
             </section>
 
             <!-- ── About ─────────────────────────────── -->
-            <section id="about">
+            <section id="about" class="page">
                 <details class="section-collapse" open>
                 <summary>
-                <div class="section-divider">
-                    <span class="section-tag">04 / Hello</span>
-                    <div class="divider-line"></div>
-                    <span class="section-toggle" aria-hidden="true">+</span>
-                </div>
-                <div class="section-head">
-                    <h2>About me</h2>
-                    <div class="section-meta">A little about the person making all this.</div>
-                </div>
+                    <div class="tab">
+                        <span class="tab-set">NO.<b>04</b></span>
+                        <h2>About me</h2>
+                        <span class="tab-count"><span>Collector</span><span class="section-toggle" aria-hidden="true">+</span></span>
+                        <p class="section-meta">Hello. A little about the person making all this.</p>
+                    </div>
                 </summary>
+                <div class="sheet profile">
+                <div class="monogram" aria-hidden="true">HG<span>COLLECTOR</span></div>
                 <div class="about-content">
                     <p>I’m Henry Gleeson. I grew up in Northeast Ohio, and my work brings together architecture, drawing, digital modeling, and interactive experiments.</p>
                     <p>I like a lot of stuff, but some of my favorites are forests, playing the drums, writing, and video games. I love stories. Hearing personal anecdotes always reminds me of the possibilities of life, so let's inspire each other! My contact is below, and thanks for checking out my website!</p>
@@ -313,6 +329,7 @@
                         <li><span class="contact-label">Instagram</span> <a href="https://www.instagram.com/hsgleeson/" rel="noopener noreferrer">@hsgleeson</a></li>
                         <li><span class="contact-label">LinkedIn</span> <a href="https://www.linkedin.com/in/henry-gleeson-b725252b5/" rel="noopener noreferrer">Henry Gleeson</a></li>
                     </ul>
+                </div>
                 </div>
                 </details>
             </section>
@@ -358,6 +375,7 @@
     <script src="assets/js/theme.js"></script>
     <script src="assets/js/cards.js"></script>
     <script src="assets/js/pack.js"></script>
+    <script src="assets/js/collection.js"></script>
 
 </body>
 </html>

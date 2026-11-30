@@ -48,35 +48,38 @@ The cards use a 5:7 portrait ratio (280 × 392px at the default text size). They
 
 Keep text on separate layers from your artwork so titles and descriptions can remain selectable, accessible HTML. Leave room for two-line titles. If you make a frame, export it with a transparent center; a matching back is optional and is not displayed yet.
 
-The existing image assets are in `assets/images/cards/`. Card styling lives in `assets/css/cards.css`; the surrounding homepage styling is in `assets/css/home.css`. The dealing, tilt, random full-art behavior, Prev / Next buttons and the "View all cards" grid are in `assets/js/cards.js`.
+The existing image assets are in `assets/images/cards/`. Card styling lives in `assets/css/cards.css`; the surrounding homepage (the collector's binder) is styled in `assets/css/binder.css`, and its checklist is built by `assets/js/collection.js`. The dealing, tilt, random full-art behavior, Prev / Next buttons and the "View all cards" grid are in `assets/js/cards.js`.
 
 Optional later additions: a few symbols drawn by you, a process image with a caption, or a short personal line on a card. These do not need to be consistent jokes or a complete icon set.
 
 ## Project galleries
 
-Gallery images are written into each project page, one `<figure>` per image, in the order shown. Nothing is guessed from filenames any more.
+Project pages are laid out as an exhibition (`assets/css/exhibition.css`, `assets/js/exhibition.js`): the title and summary at the entrance, the description as wall text beside the details, a floor plan of numbered rooms, then one image per room with a museum label. **View the card** opens the project's homepage card in a vitrine, with a Regular / Full art switch, and the next project's card waits in the gift shop at the end. When you change a project's card in `index.html`, copy the change into that project page's vitrine (`<dialog id="card-vitrine">`) and into the gift shop of the project before it.
+
+Gallery images are written into each project page, one `<figure>` (a "room") per image, in the order shown. Nothing is guessed from filenames any more.
 
 To add or replace an image:
 
 1. Put the original in `projects/<name>/images/` (any size; it is never modified).
 2. Run `powershell -ExecutionPolicy Bypass -File tools/build-web-images.ps1`. It writes 800 px and 1600 px copies to `projects/<name>/images/web/` and prints the original's `width` and `height`. Photos become JPG; drawings stay PNG so linework stays crisp. If a PNG is really a photo or render, list it under `"photo"` in `tools/web-images.json` first.
-3. Add a figure to the page:
+3. Add a room to the page, and a matching numbered link to the floor plan (`<nav class="plan">`):
 
 ```html
-<figure class="project-figure">
+<figure class="project-figure room" id="room-8">
     <img src="images/web/NAME-800.png"
          srcset="images/web/NAME-800.png 800w, images/web/NAME-1600.png 1600w"
-         sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)"
+         sizes="(max-width: 860px) calc(100vw - 28px), 70vw"
          width="5400" height="3600"
          alt="Say what the image shows, for someone who cannot see it."
          loading="lazy" decoding="async">
-    <figcaption><span>Short caption.</span> <a href="images/NAME.png">Full size<span class="visually-hidden">: Short caption</span> (5400 × 3600, 1.2 MB)</a></figcaption>
+    <figcaption><span class="maker">Henry Gleeson</span><span class="med">2024</span><span class="work">Short caption.</span> <a href="images/NAME.png">Full size<span class="visually-hidden">: Short caption</span> (5400 × 3600, 1.2 MB)</a><span class="no" aria-hidden="true">ROOM 8 / 8</span></figcaption>
 </figure>
 ```
 
 - `width` and `height` are the **original's** pixel size. They let the page hold the right space before the image arrives.
-- Add `portrait` to the class (`class="project-figure portrait"`) when the image is taller than it is wide.
-- The first figure on a page is the lead image. It has `class="project-figure project-lead"` and `fetchpriority="high"` instead of `loading="lazy"`, and it sits above the details so a phone shows it first.
+- Add `portrait` to the class (`class="project-figure portrait room"`) when the image is taller than it is wide.
+- The first room is the lead image. It has `class="project-figure project-lead room"` and `fetchpriority="high"` instead of `loading="lazy"`.
+- Update the `ROOM n / total` labels, the floor plan, and the "N rooms" count at the top when you add or remove a room.
 - If the tool says "use the original as the large size", use the original file in place of the `-1600` entry, with its real width (for example `images/NAME.png 1717w`).
 - The "Full size" link always points at your untouched original.
 

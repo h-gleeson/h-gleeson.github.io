@@ -25,81 +25,134 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
     <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/exhibition.css">
     <script src="../../assets/js/theme-init.js"></script>
 </head>
-<body>
+
+<body data-card-style="gilt">
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="page-header">
-        <a href="../../" class="back-btn">All projects</a>
-        <div class="header-project-title" aria-hidden="true">Project Name</div>
+    <header class="door">
+        <a href="../../#projects" class="back-btn">All projects</a>
+        <!-- The card's collection number, and how many rooms (images) there are. -->
+        <span class="where" aria-hidden="true">Gallery 008 · 2 rooms</span>
         <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
     </header>
 
-    <main class="project-main project-page" id="main">
+    <main id="main">
 
-        <header class="project-intro">
-            <!-- The same category and one-line description as the homepage card. -->
+        <!-- Entrance: the same category and one-line description as the homepage card. -->
+        <header class="entrance">
             <p class="project-kicker">Category — Kind</p>
             <h1 class="project-heading">Project Name</h1>
+            <p class="dates">City, Country · YYYY</p>
             <p class="project-summary">One-sentence description of the project.</p>
+            <button type="button" class="see-card" aria-haspopup="dialog" aria-controls="card-vitrine" hidden><span class="see-card-icon" aria-hidden="true"></span>View the card <span class="no" aria-hidden="true">008 / 008</span></button>
         </header>
 
-        <!-- Lead image: shown before the details on a phone, loaded first.
+        <!-- Wall text (the description) and credits (the details). -->
+        <section class="wall-text" aria-label="About the project">
+            <div class="wall-copy">
+                <h2 class="desc-heading">Overview</h2>
+                <p>Project description goes here. Describe the concept, design process, and key features.</p>
+            </div>
+            <div>
+            <dl class="credits" aria-label="Project details">
+                <div><dt>Location</dt><dd>City, Country</dd></div>
+                <div><dt>Year</dt><dd>YYYY</dd></div>
+                <div><dt>Instructor</dt><dd>Name</dd></div>
+                <div><dt>Software</dt><dd>Tool 1<br>Tool 2</dd></div>
+            </dl>
+            </div>
+        </section>
+
+        <!-- One link per room. -->
+        <nav class="plan" aria-label="Rooms">
+            <span>Floor plan</span>
+            <ol>
+                <li><a href="#room-1" aria-label="Room 1: Short caption">1</a></li>
+                <li><a href="#room-2" aria-label="Room 2: Short caption">2</a></li>
+            </ol>
+        </nav>
+
+        <!-- Room 1 is the lead image (loaded first).
              width/height are the ORIGINAL image's pixel size (the build tool prints them). -->
-        <figure class="project-figure project-lead">
-            <img src="images/web/template_1-800.jpg" srcset="images/web/template_1-800.jpg 800w, images/web/template_1-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1600" height="1000" alt="Describe what the image shows." fetchpriority="high">
-            <figcaption><span>Short caption.</span> <a href="images/template_1.jpg">Full size<span class="visually-hidden">: Short caption</span></a></figcaption>
+        <figure class="project-figure project-lead room" id="room-1">
+            <img src="images/web/template_1-800.jpg" srcset="images/web/template_1-800.jpg 800w, images/web/template_1-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1600" height="1000" alt="Describe what the image shows." fetchpriority="high">
+            <figcaption><span class="maker">Henry Gleeson</span><span class="med">YYYY</span><span class="work">Short caption.</span> <a href="images/template_1.jpg">Full size<span class="visually-hidden">: Short caption</span></a><span class="no" aria-hidden="true">ROOM 1 / 2</span></figcaption>
         </figure>
 
-        <aside class="info-sidebar" aria-label="Project details">
-
-            <div class="info-block">
-                <span class="info-label">Location</span>
-                <span class="info-value">City, Country</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Year</span>
-                <span class="info-value">YYYY</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Instructor</span>
-                <span class="info-value">Name</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Software</span>
-                <span class="info-value">Tool 1</span>
-                <span class="info-value">Tool 2</span>
-            </div>
-
-            <div class="info-block desc">
-                <span class="info-label">Description</span>
-                <div class="info-value">
-                    <strong>Overview</strong>
-                    Project description goes here. Describe the concept, design process, and key features.
-                </div>
-            </div>
-
-        </aside>
-
-        <!-- Gallery: one <figure> per image, in the order you want them shown.
+        <!-- The other rooms: one <figure> per image, in the order you want them shown.
              Add class "portrait" to a figure whose image is taller than it is wide. -->
-        <section class="gallery-content" aria-label="Project images">
-            <figure class="project-figure">
-                <img src="images/web/template_2-800.png" srcset="images/web/template_2-800.png 800w, images/web/template_2-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1600" height="1000" alt="Describe what the image shows." loading="lazy" decoding="async">
-                <figcaption><span>Short caption.</span> <a href="images/template_2.png">Full size<span class="visually-hidden">: Short caption</span></a></figcaption>
+        <section aria-label="Project images">
+            <figure class="project-figure room" id="room-2">
+                <img src="images/web/template_2-800.png" srcset="images/web/template_2-800.png 800w, images/web/template_2-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1600" height="1000" alt="Describe what the image shows." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">YYYY</span><span class="work">Short caption.</span> <a href="images/template_2.png">Full size<span class="visually-hidden">: Short caption</span></a><span class="no" aria-hidden="true">ROOM 2 / 2</span></figcaption>
             </figure>
         </section>
 
+        <!-- Gift shop: copy the NEXT project's homepage card here (art paths start ../../, href ../next-slug/). -->
+        <nav class="shop" aria-label="Next project">
+            <div class="stand">
+                <a href="../palace/" class="card" data-variant="regular" tabindex="-1" aria-hidden="true">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/palace_reg.jpg'); --art-full: url('../../assets/images/cards/palace_full.jpg')"></div>
+                    <div class="card-head">
+                        <h3 class="card-title">The Palace of All Trades</h3>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Building - Mechanical Tower</span><span class="card-index">001</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A building designed to celebrate the labor of construction and the people who perform it.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </a>
+            </div>
+            <div>
+                <span class="label">Gift shop · next exhibition</span>
+                <h2>The Palace of All Trades</h2>
+                <p>A building designed to celebrate the labor of construction and the people who perform it.</p>
+                <a class="next-link" href="../palace/">Visit the next gallery →</a>
+            </div>
+        </nav>
+
     </main>
 
+    <!-- The vitrine: copy THIS project's homepage card here, as a <div> with data-variant="regular"
+         and a <p class="card-title"> (art paths start ../../). -->
+    <dialog class="vitrine" id="card-vitrine" aria-label="The card for Project Name">
+        <div class="vitrine-case">
+            <button type="button" class="vitrine-close" aria-label="Close">×</button>
+            <div class="vitrine-stage">
+                <div class="card" data-variant="regular">
+                    <div class="card-art" style="--art: url('images/web/template_1-800.jpg')"></div>
+                    <div class="card-head">
+                        <p class="card-title">Project Name</p>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Category - Kind</span><span class="card-index">008</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">One-sentence description of the project.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </div>
+            </div>
+            <div class="vitrine-label">
+                <p class="no">Object 008 / 008 · Set 01</p>
+                <h2>Project Name</h2>
+                <p class="type">Category - Kind</p>
+                <div class="variant" role="group" aria-label="Card variant">
+                    <button type="button" aria-pressed="true" data-v="regular">Regular</button><button type="button" aria-pressed="false" data-v="full">Full art</button>
+                </div>
+                <p class="note">The card this project has on the homepage. About one in twenty turns up there as full art.</p>
+            </div>
+        </div>
+    </dialog>
+
     <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/exhibition.js"></script>
 </body>
 </html>

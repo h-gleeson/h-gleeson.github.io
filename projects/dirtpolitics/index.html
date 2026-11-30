@@ -21,118 +21,162 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
     <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/exhibition.css">
     <script src="../../assets/js/theme-init.js"></script>
 </head>
-<body>
+<body data-card-style="gilt">
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="page-header">
-        <a href="../../" class="back-btn">All projects</a>
-        <div class="header-project-title" aria-hidden="true">Dirt Politics</div>
+    <header class="door">
+        <a href="../../#projects" class="back-btn">All projects</a>
+        <span class="where" aria-hidden="true">Gallery 005 · 7 rooms</span>
         <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
     </header>
 
-    <main class="project-main project-page" id="main">
+    <main id="main">
 
-        <header class="project-intro">
+        <!-- Entrance: kicker, title, place and year, summary, and the card. -->
+        <header class="entrance">
             <p class="project-kicker">Sculpture — Scan &amp; 3D print</p>
             <h1 class="project-heading">Dirt Politics</h1>
+            <p class="dates">Los Angeles, CA · 2025</p>
             <p class="project-summary">A houseplant, a 3D scan, and a strange new creature. Keeping the plant alive was part of the grade.</p>
+            <button type="button" class="see-card" aria-haspopup="dialog" aria-controls="card-vitrine" hidden><span class="see-card-icon" aria-hidden="true"></span>View the card <span class="no" aria-hidden="true">005 / 007</span></button>
         </header>
 
-        <!-- Lead image: shown before the details on a phone, loaded first. -->
-        <figure class="project-figure project-lead">
-            <img src="images/web/dirtpolitics_1-800.jpg" srcset="images/web/dirtpolitics_1-800.jpg 800w, images/web/dirtpolitics_1-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="6000" height="3375" alt="The houseplant: long, speckled green leaves in a dark green plastic pot." fetchpriority="high">
-            <figcaption><span>The houseplant.</span> <a href="images/dirtpolitics_1.png">Full size<span class="visually-hidden">: The houseplant</span> (6000 × 3375, 2.8 MB)</a></figcaption>
+        <!-- Wall text (the description) and credits (the details). -->
+        <section class="wall-text" aria-label="About the project">
+            <div class="wall-copy">
+                <h2 class="desc-heading">Overview</h2>
+                <p>Developed for the SCI-Arc Visual Studies core curriculum, this project explores the concept of "entanglement" by treating a living houseplant as a collaborator rather than a passive subject. The process involved a semester-long cycle of biological care and radical digital mutation, resulting in a "post-natural" organism that blurs the line between the organic and the synthetic.</p>
+                <p>In an exercise where the plant's survival directly impacted the final grade, I am proud to report my collaborator is still very much alive and thriving.</p>
+                <h2 class="desc-heading">Observation &amp; Capture</h2>
+                <p>The project began with the physical care and digital 3D scanning of a real houseplant. This scan provided the base geometry—the "skeletal" framework for the coming transformation.</p>
+                <h2 class="desc-heading">AI Hybridization</h2>
+                <p>Using Midjourney, I generated speculative appendages by hybridizing the plant's natural structures with the anatomy of a snake, crab, and centipede. This created a series of "monstrous" leaf clusters and limbs that maintained a strange biological logic while feeling decidedly alien.</p>
+                <h2 class="desc-heading">Mesh Generation &amp; Sculpting</h2>
+                <p>I translated these AI-generated images into 3D meshes using HitEm3D. These disparate parts were then brought into ZBrush, where I "grafted" and stitched them onto the original plant scan. The goal was to create a single, coherent organism where the transition from plant to animal felt seamless and intentional.</p>
+                <h2 class="desc-heading">Physical Manifestation</h2>
+                <p>The final digital sculpture was 3D printed. I spent significant time post-processing the model—sanding and finishing the surface to move it away from the "stepped" look of a print and toward the high-fidelity finish of a gallery object.</p>
+            </div>
+            <div>
+            <dl class="credits" aria-label="Project details">
+                <div><dt>Location</dt><dd>Los Angeles, CA</dd></div>
+                <div><dt>Year</dt><dd>2025</dd></div>
+                <div><dt>Instructor</dt><dd><a href="https://www.sciarc.edu/people/faculty/william-virgil" target="_blank" rel="noopener noreferrer">William Virgil</a></dd></div>
+                <div><dt>Software</dt><dd>Midjourney<br>HitEm3D<br>Zbrush</dd></div>
+            </dl>
+            </div>
+        </section>
+
+        <nav class="plan" aria-label="Rooms">
+            <span>Floor plan</span>
+            <ol>
+                <li><a href="#room-1" aria-label="Room 1: The houseplant">1</a></li>
+                <li><a href="#room-2" aria-label="Room 2: The 3D scan in ZBrush">2</a></li>
+                <li><a href="#room-3" aria-label="Room 3: Leaves separated from the scan">3</a></li>
+                <li><a href="#room-4" aria-label="Room 4: The hybrid and the sources for its parts">4</a></li>
+                <li><a href="#room-5" aria-label="Room 5: Sculpting the hybrid in ZBrush">5</a></li>
+                <li><a href="#room-6" aria-label="Room 6: The sculpt with its parts coloured separately">6</a></li>
+                <li><a href="#room-7" aria-label="Room 7: AI-generated image of the hybrid as blue-and-white porcelain">7</a></li>
+            </ol>
+        </nav>
+
+        <!-- Room 1 is the lead image (loaded first). One <figure class="project-figure room"> per image. -->
+        <figure class="project-figure project-lead room" id="room-1">
+            <img src="images/web/dirtpolitics_1-800.jpg" srcset="images/web/dirtpolitics_1-800.jpg 800w, images/web/dirtpolitics_1-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="6000" height="3375" alt="The houseplant: long, speckled green leaves in a dark green plastic pot." fetchpriority="high">
+            <figcaption><span class="maker">Henry Gleeson</span><span class="med">2025</span><span class="work">The houseplant.</span> <a href="images/dirtpolitics_1.png">Full size<span class="visually-hidden">: The houseplant</span> (6000 × 3375, 2.8 MB)</a><span class="no" aria-hidden="true">ROOM 1 / 7</span></figcaption>
         </figure>
 
-        <aside class="info-sidebar" aria-label="Project details">
-
-            <div class="info-block">
-                <span class="info-label">Location</span>
-                <span class="info-value">Los Angeles, CA</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Year</span>
-                <span class="info-value">2025</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Instructor</span>
-                <span class="info-value"><a href="https://www.sciarc.edu/people/faculty/william-virgil" target="_blank" rel="noopener noreferrer">William Virgil</a></span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Software</span>
-                <span class="info-value">Midjourney</span>
-                <span class="info-value">HitEm3D</span>
-                <span class="info-value">Zbrush</span>
-            </div>
-
-            <div class="info-block desc">
-                <span class="info-label">Description</span>
-                <div class="info-value">
-                    <strong>Overview</strong>
-                    Developed for the SCI-Arc Visual Studies core curriculum, this project explores the concept of "entanglement" by treating a living houseplant as a collaborator rather than a passive subject. The process involved a semester-long cycle of biological care and radical digital mutation, resulting in a "post-natural" organism that blurs the line between the organic and the synthetic.
-                </div>
-                <div class="info-value">
-                    In an exercise where the plant's survival directly impacted the final grade, I am proud to report my collaborator is still very much alive and thriving.
-                </div>
-                <div class="info-value">
-                    <strong>Observation &amp; Capture</strong>
-                    The project began with the physical care and digital 3D scanning of a real houseplant. This scan provided the base geometry—the "skeletal" framework for the coming transformation.
-                </div>
-                <div class="info-value">
-                    <strong>AI Hybridization</strong>
-                    Using Midjourney, I generated speculative appendages by hybridizing the plant's natural structures with the anatomy of a snake, crab, and centipede. This created a series of "monstrous" leaf clusters and limbs that maintained a strange biological logic while feeling decidedly alien.
-                </div>
-                <div class="info-value">
-                    <strong>Mesh Generation &amp; Sculpting</strong>
-                    I translated these AI-generated images into 3D meshes using HitEm3D. These disparate parts were then brought into ZBrush, where I "grafted" and stitched them onto the original plant scan. The goal was to create a single, coherent organism where the transition from plant to animal felt seamless and intentional.
-                </div>
-                <div class="info-value">
-                    <strong>Physical Manifestation</strong>
-                    The final digital sculpture was 3D printed. I spent significant time post-processing the model—sanding and finishing the surface to move it away from the "stepped" look of a print and toward the high-fidelity finish of a gallery object.
-                </div>
-            </div>
-
-        </aside>
-
-        <!-- Gallery: one <figure> per image. See PERSONALIZE.md to add more. -->
-        <section class="gallery-content" aria-label="Project images">
-            <figure class="project-figure">
-                <img src="images/web/dirtpolitics_2-800.jpg" srcset="images/web/dirtpolitics_2-800.jpg 800w, images/web/dirtpolitics_2-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="3833" height="2153" alt="ZBrush screenshot showing the 3D scan of the potted plant in red." loading="lazy" decoding="async">
-                <figcaption><span>The 3D scan in ZBrush.</span> <a href="images/dirtpolitics_2.png">Full size<span class="visually-hidden">: The 3D scan in ZBrush</span> (3833 × 2153, 1.5 MB)</a></figcaption>
+        <section aria-label="Project images">
+            <figure class="project-figure room" id="room-2">
+                <img src="images/web/dirtpolitics_2-800.jpg" srcset="images/web/dirtpolitics_2-800.jpg 800w, images/web/dirtpolitics_2-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3833" height="2153" alt="ZBrush screenshot showing the 3D scan of the potted plant in red." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2025</span><span class="work">The 3D scan in ZBrush.</span> <a href="images/dirtpolitics_2.png">Full size<span class="visually-hidden">: The 3D scan in ZBrush</span> (3833 × 2153, 1.5 MB)</a><span class="no" aria-hidden="true">ROOM 2 / 7</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/dirtpolitics_3-800.jpg" srcset="images/web/dirtpolitics_3-800.jpg 800w, images/web/dirtpolitics_3-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="3833" height="2155" alt="ZBrush screenshot showing a few separated leaves and stems of the scan, coloured pink, purple, and red." loading="lazy" decoding="async">
-                <figcaption><span>Leaves separated from the scan.</span> <a href="images/dirtpolitics_3.png">Full size<span class="visually-hidden">: Leaves separated from the scan</span> (3833 × 2155, 1.1 MB)</a></figcaption>
+            <figure class="project-figure room" id="room-3">
+                <img src="images/web/dirtpolitics_3-800.jpg" srcset="images/web/dirtpolitics_3-800.jpg 800w, images/web/dirtpolitics_3-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3833" height="2155" alt="ZBrush screenshot showing a few separated leaves and stems of the scan, coloured pink, purple, and red." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2025</span><span class="work">Leaves separated from the scan.</span> <a href="images/dirtpolitics_3.png">Full size<span class="visually-hidden">: Leaves separated from the scan</span> (3833 × 2155, 1.1 MB)</a><span class="no" aria-hidden="true">ROOM 3 / 7</span></figcaption>
             </figure>
-            <figure class="project-figure portrait">
-                <img src="images/web/dirtpolitics_4-800.jpg" srcset="images/web/dirtpolitics_4-800.jpg 800w, images/web/dirtpolitics_4-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1750" height="1778" alt="A white sculpted hybrid of leaves, a snake&#39;s head and tail, a centipede, and a crab claw. Green lines link each part to a reference image of a snake, the plant, a centipede, and a crab." loading="lazy" decoding="async">
-                <figcaption><span>The hybrid and the sources for its parts.</span> <a href="images/dirtpolitics_4.png">Full size<span class="visually-hidden">: The hybrid and the sources for its parts</span> (1750 × 1778, 2.2 MB)</a></figcaption>
+            <figure class="project-figure portrait room" id="room-4">
+                <img src="images/web/dirtpolitics_4-800.jpg" srcset="images/web/dirtpolitics_4-800.jpg 800w, images/web/dirtpolitics_4-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1750" height="1778" alt="A white sculpted hybrid of leaves, a snake's head and tail, a centipede, and a crab claw. Green lines link each part to a reference image of a snake, the plant, a centipede, and a crab." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2025</span><span class="work">The hybrid and the sources for its parts.</span> <a href="images/dirtpolitics_4.png">Full size<span class="visually-hidden">: The hybrid and the sources for its parts</span> (1750 × 1778, 2.2 MB)</a><span class="no" aria-hidden="true">ROOM 4 / 7</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/dirtpolitics_5-800.jpg" srcset="images/web/dirtpolitics_5-800.jpg 800w, images/web/dirtpolitics_5-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="3835" height="2150" alt="ZBrush screenshot of the grey sculpt: a scaled snake with open jaws coiled through the plant&#39;s leaves." loading="lazy" decoding="async">
-                <figcaption><span>Sculpting the hybrid in ZBrush.</span> <a href="images/dirtpolitics_5.png">Full size<span class="visually-hidden">: Sculpting the hybrid in ZBrush</span> (3835 × 2150, 1.7 MB)</a></figcaption>
+            <figure class="project-figure room" id="room-5">
+                <img src="images/web/dirtpolitics_5-800.jpg" srcset="images/web/dirtpolitics_5-800.jpg 800w, images/web/dirtpolitics_5-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3835" height="2150" alt="ZBrush screenshot of the grey sculpt: a scaled snake with open jaws coiled through the plant's leaves." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2025</span><span class="work">Sculpting the hybrid in ZBrush.</span> <a href="images/dirtpolitics_5.png">Full size<span class="visually-hidden">: Sculpting the hybrid in ZBrush</span> (3835 × 2150, 1.7 MB)</a><span class="no" aria-hidden="true">ROOM 5 / 7</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/dirtpolitics_6-800.jpg" srcset="images/web/dirtpolitics_6-800.jpg 800w, images/web/dirtpolitics_6-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="3837" height="2151" alt="The same sculpt in ZBrush with its parts in different colours: a green snake body with red, blue, purple, and tan leaves." loading="lazy" decoding="async">
-                <figcaption><span>The sculpt with its parts coloured separately.</span> <a href="images/dirtpolitics_6.png">Full size<span class="visually-hidden">: The sculpt with its parts coloured separately</span> (3837 × 2151, 1.9 MB)</a></figcaption>
+            <figure class="project-figure room" id="room-6">
+                <img src="images/web/dirtpolitics_6-800.jpg" srcset="images/web/dirtpolitics_6-800.jpg 800w, images/web/dirtpolitics_6-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3837" height="2151" alt="The same sculpt in ZBrush with its parts in different colours: a green snake body with red, blue, purple, and tan leaves." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2025</span><span class="work">The sculpt with its parts coloured separately.</span> <a href="images/dirtpolitics_6.png">Full size<span class="visually-hidden">: The sculpt with its parts coloured separately</span> (3837 × 2151, 1.9 MB)</a><span class="no" aria-hidden="true">ROOM 6 / 7</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/dirtpolitics_7-800.jpg" srcset="images/web/dirtpolitics_7-800.jpg 800w, images/web/dirtpolitics_7-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="9600" height="9600" alt="AI-generated image of the hybrid as glossy blue-and-white porcelain with gold seams: a snake rearing out of leaf-like blades in a plain white pot." loading="lazy" decoding="async">
-                <figcaption><span>AI-generated image of the hybrid as blue-and-white porcelain.</span> <a href="images/dirtpolitics_7.png">Full size<span class="visually-hidden">: AI-generated image of the hybrid as blue-and-white porcelain</span> (9600 × 9600, 5.4 MB)</a></figcaption>
+            <figure class="project-figure room" id="room-7">
+                <img src="images/web/dirtpolitics_7-800.jpg" srcset="images/web/dirtpolitics_7-800.jpg 800w, images/web/dirtpolitics_7-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="9600" height="9600" alt="AI-generated image of the hybrid as glossy blue-and-white porcelain with gold seams: a snake rearing out of leaf-like blades in a plain white pot." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2025</span><span class="work">AI-generated image of the hybrid as blue-and-white porcelain.</span> <a href="images/dirtpolitics_7.png">Full size<span class="visually-hidden">: AI-generated image of the hybrid as blue-and-white porcelain</span> (9600 × 9600, 5.4 MB)</a><span class="no" aria-hidden="true">ROOM 7 / 7</span></figcaption>
             </figure>
         </section>
 
+        <!-- Gift shop: the next project's card. -->
+        <nav class="shop" aria-label="Next project">
+            <div class="stand">
+                <a href="../landscape/" class="card" data-variant="regular" tabindex="-1" aria-hidden="true">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/landscape_reg.jpg'); --art-full: url('../../assets/images/cards/landscape_full.jpg')"></div>
+                    <div class="card-head">
+                        <h3 class="card-title">Landscape Drawings</h3>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Artifact - Drawing Set</span><span class="card-index">006</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">Planting plans and construction details from a summer at DTDesign in Northeast Ohio.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </a>
+            </div>
+            <div>
+                <span class="label">Gift shop · next exhibition</span>
+                <h2>Landscape Drawings</h2>
+                <p>Planting plans and construction details from a summer at DTDesign in Northeast Ohio.</p>
+                <a class="next-link" href="../landscape/">Visit the next gallery →</a>
+            </div>
+        </nav>
+
     </main>
 
+    <!-- The vitrine: this project's homepage card, opened by "View the card". -->
+    <dialog class="vitrine" id="card-vitrine" aria-label="The card for Dirt Politics">
+        <div class="vitrine-case">
+            <button type="button" class="vitrine-close" aria-label="Close">×</button>
+            <div class="vitrine-stage">
+                <div class="card" data-variant="regular">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/dirtpolitics_reg.jpg'); --art-full: url('../../assets/images/cards/dirtpolitics_full.jpg')"></div>
+                    <div class="card-head">
+                        <p class="card-title">Dirt Politics</p>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Creature - Snake Plant Hybrid</span><span class="card-index">005</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A houseplant, a 3D scan, and a strange new creature. Keeping the plant alive was part of the grade.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </div>
+            </div>
+            <div class="vitrine-label">
+                <p class="no">Object 005 / 007 · Set 01</p>
+                <h2>Dirt Politics</h2>
+                <p class="type">Creature - Snake Plant Hybrid</p>
+                <div class="variant" role="group" aria-label="Card variant">
+                    <button type="button" aria-pressed="true" data-v="regular">Regular</button><button type="button" aria-pressed="false" data-v="full">Full art</button>
+                </div>
+                <p class="note">The card this project has on the homepage. About one in twenty turns up there as full art.</p>
+            </div>
+        </div>
+    </dialog>
+
     <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/exhibition.js"></script>
+    <script src="../../assets/js/collection.js"></script>
 </body>
 </html>

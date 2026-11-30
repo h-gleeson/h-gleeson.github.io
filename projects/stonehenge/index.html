@@ -21,103 +21,146 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
     <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/exhibition.css">
     <script src="../../assets/js/theme-init.js"></script>
 </head>
-<body>
+<body data-card-style="gilt">
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="page-header">
-        <a href="../../" class="back-btn">All projects</a>
-        <div class="header-project-title" aria-hidden="true">Stonehenge Nighttime Studies</div>
+    <header class="door">
+        <a href="../../#projects" class="back-btn">All projects</a>
+        <span class="where" aria-hidden="true">Gallery 003 · 4 rooms</span>
         <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
     </header>
 
-    <main class="project-main project-page" id="main">
+    <main id="main">
 
-        <header class="project-intro">
+        <!-- Entrance: kicker, title, place and year, summary, and the card. -->
+        <header class="entrance">
             <p class="project-kicker">Drawing — Research study</p>
             <h1 class="project-heading">Stonehenge Nighttime Studies</h1>
+            <p class="dates">Salisbury, UK · 2024</p>
             <p class="project-summary">Nighttime drawings of Stonehenge and its changing meanings.</p>
+            <button type="button" class="see-card" aria-haspopup="dialog" aria-controls="card-vitrine" hidden><span class="see-card-icon" aria-hidden="true"></span>View the card <span class="no" aria-hidden="true">003 / 007</span></button>
         </header>
 
-        <!-- Lead image: shown before the details on a phone, loaded first. -->
-        <figure class="project-figure portrait project-lead">
-            <img src="images/web/stonehenge_1-800.jpg" srcset="images/web/stonehenge_1-800.jpg 800w, images/web/stonehenge_1-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="5148" height="6864" alt="Poster titled Summer Solstice, Salisbury, UK. Constellations such as Ursa Major, Draco, and Hercules are drawn in white over a grey map of Britain, with yellow satellites and a bar chart of satellites by country along the edges." fetchpriority="high">
-            <figcaption><span>Drawing 1 — Militarization of The Sky.</span> <a href="images/stonehenge_1.png">Full size<span class="visually-hidden">: Drawing 1 — Militarization of The Sky</span> (5148 × 6864, 13.2 MB)</a></figcaption>
+        <!-- Wall text (the description) and credits (the details). -->
+        <section class="wall-text" aria-label="About the project">
+            <div class="wall-copy">
+                <h2 class="desc-heading">Introduction</h2>
+                <p>A critical study of Stonehenge not as a monument, but as a shifting cultural tool. This project traces the transformation of the site from a communal space of "hidden labor" and celestial harmony to a gentrified destination optimized for profit. By examining themes of militarization, commodification, and circadian rhythms, the research highlights the disconnect between ancient craftsmanship and modern industrialized production, urging a reconnection with the natural cycles that once defined human culture.</p>
+                <h2 class="desc-heading">Drawing 1 — Militarization of The Sky</h2>
+                <p>This drawing contrasts the untouched night sky of Stonehenge's ancient era with the cluttered expanse visible today. When Stonehenge was built, the night sky served as an unmediated canvas, a vital tool for navigation, rituals, and understanding seasonal cycles. In that era, the stars were constant, unmarred by human interference. Today, the sky is overwhelmed by human-made elements—aircraft, drones, satellites, and light pollution—which obscure our view of constellations and sever our connection to the celestial bodies we once worshipped.</p>
+                <h2 class="desc-heading">Drawing 2 — Gentrification</h2>
+                <p>Stonehenge, once a sacred gathering place for rituals and community connection, now stands as a symbol of cultural commodification. The site's evolution from a place of spiritual significance to a curated tourist destination illustrates the gentrification of heritage. Visitor centers, gift shops, and ticketed experiences have transformed the night around Stonehenge from one of cultural introspection to commercial activity.</p>
+                <h2 class="desc-heading">Drawing 3 — Sleep</h2>
+                <p>This timeline weaves together key historical moments for Stonehenge with global changes in sleep patterns, revealing their intertwined narratives. Stonehenge, a monument to celestial alignment, likely played a role in harmonizing human activity with natural rhythms. Before industrialization, sleep followed segmented patterns aligned with cycles of light and dark—a rhythm Stonehenge itself may have symbolized.</p>
+                <h2 class="desc-heading">Drawing 4 — Materials</h2>
+                <p>This drawing examines the origins of Stonehenge's megaliths and compares them to the materials used in its modern visitor center, highlighting the transformation of labor practices over time. The construction of Stonehenge required immense collective effort, with stones transported over vast distances through methods that remain partially mysterious. In contrast, the visitor center represents modern labor systems defined by industrialization and global supply chains.</p>
+            </div>
+            <div>
+            <dl class="credits" aria-label="Project details">
+                <div><dt>Location</dt><dd>Salisbury, UK</dd></div>
+                <div><dt>Year</dt><dd>2024</dd></div>
+                <div><dt>Instructor</dt><dd><a href="https://www.night-rise.org/about" target="_blank" rel="noopener noreferrer">Mohamad Nahleh</a></dd></div>
+                <div><dt>Software</dt><dd>Rhino 8<br>Adobe Illustrator<br>Adobe Photoshop</dd></div>
+            </dl>
+            </div>
+        </section>
+
+        <nav class="plan" aria-label="Rooms">
+            <span>Floor plan</span>
+            <ol>
+                <li><a href="#room-1" aria-label="Room 1: Drawing 1 — Militarization of The Sky">1</a></li>
+                <li><a href="#room-2" aria-label="Room 2: Drawing 2 — Gentrification">2</a></li>
+                <li><a href="#room-3" aria-label="Room 3: Drawing 3 — Sleep">3</a></li>
+                <li><a href="#room-4" aria-label="Room 4: Drawing 4 — Materials">4</a></li>
+            </ol>
+        </nav>
+
+        <!-- Room 1 is the lead image (loaded first). One <figure class="project-figure room"> per image. -->
+        <figure class="project-figure portrait project-lead room" id="room-1">
+            <img src="images/web/stonehenge_1-800.jpg" srcset="images/web/stonehenge_1-800.jpg 800w, images/web/stonehenge_1-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="5148" height="6864" alt="Poster titled Summer Solstice, Salisbury, UK. Constellations such as Ursa Major, Draco, and Hercules are drawn in white over a grey map of Britain, with yellow satellites and a bar chart of satellites by country along the edges." fetchpriority="high">
+            <figcaption><span class="maker">Henry Gleeson</span><span class="med">2024</span><span class="work">Drawing 1 — Militarization of The Sky.</span> <a href="images/stonehenge_1.png">Full size<span class="visually-hidden">: Drawing 1 — Militarization of The Sky</span> (5148 × 6864, 13.2 MB)</a><span class="no" aria-hidden="true">ROOM 1 / 4</span></figcaption>
         </figure>
 
-        <aside class="info-sidebar" aria-label="Project details">
-
-            <div class="info-block">
-                <span class="info-label">Location</span>
-                <span class="info-value">Salisbury, UK</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Year</span>
-                <span class="info-value">2024</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Instructor</span>
-                <span class="info-value"><a href="https://www.night-rise.org/about" target="_blank" rel="noopener noreferrer">Mohamad Nahleh</a></span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Software</span>
-                <span class="info-value">Rhino 8</span>
-                <span class="info-value">Adobe Illustrator</span>
-                <span class="info-value">Adobe Photoshop</span>
-            </div>
-
-            <div class="info-block desc">
-                <span class="info-label">Description</span>
-                <div class="info-value">
-                    <strong>Introduction</strong>
-                    A critical study of Stonehenge not as a monument, but as a shifting cultural tool. This project traces the transformation of the site from a communal space of "hidden labor" and celestial harmony to a gentrified destination optimized for profit. By examining themes of militarization, commodification, and circadian rhythms, the research highlights the disconnect between ancient craftsmanship and modern industrialized production, urging a reconnection with the natural cycles that once defined human culture.
-                </div>
-                <div class="info-value">
-                    <strong>Drawing 1 — Militarization of The Sky</strong>
-                    This drawing contrasts the untouched night sky of Stonehenge's ancient era with the cluttered expanse visible today. When Stonehenge was built, the night sky served as an unmediated canvas, a vital tool for navigation, rituals, and understanding seasonal cycles. In that era, the stars were constant, unmarred by human interference. Today, the sky is overwhelmed by human-made elements—aircraft, drones, satellites, and light pollution—which obscure our view of constellations and sever our connection to the celestial bodies we once worshipped.
-                </div>
-                <div class="info-value">
-                    <strong>Drawing 2 — Gentrification</strong>
-                    Stonehenge, once a sacred gathering place for rituals and community connection, now stands as a symbol of cultural commodification. The site's evolution from a place of spiritual significance to a curated tourist destination illustrates the gentrification of heritage. Visitor centers, gift shops, and ticketed experiences have transformed the night around Stonehenge from one of cultural introspection to commercial activity.
-                </div>
-                <div class="info-value">
-                    <strong>Drawing 3 — Sleep</strong>
-                    This timeline weaves together key historical moments for Stonehenge with global changes in sleep patterns, revealing their intertwined narratives. Stonehenge, a monument to celestial alignment, likely played a role in harmonizing human activity with natural rhythms. Before industrialization, sleep followed segmented patterns aligned with cycles of light and dark—a rhythm Stonehenge itself may have symbolized.
-                </div>
-                <div class="info-value">
-                    <strong>Drawing 4 — Materials</strong>
-                    This drawing examines the origins of Stonehenge's megaliths and compares them to the materials used in its modern visitor center, highlighting the transformation of labor practices over time. The construction of Stonehenge required immense collective effort, with stones transported over vast distances through methods that remain partially mysterious. In contrast, the visitor center represents modern labor systems defined by industrialization and global supply chains.
-                </div>
-            </div>
-
-        </aside>
-
-        <!-- Gallery: one <figure> per image. See PERSONALIZE.md to add more. -->
-        <section class="gallery-content" aria-label="Project images">
-            <figure class="project-figure portrait">
-                <img src="images/web/stonehenge_2-800.jpg" srcset="images/web/stonehenge_2-800.jpg 800w, images/web/stonehenge_2-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="5400" height="7200" alt="Poster on a dark aerial view of the site. A dashed path links the Stonehenge visitor center to the stone circle. Below, a line graph shows tourists rising from 1.01 million in 2010 to 1.60 million in 2019, above an elevation of the stones with visitors." loading="lazy" decoding="async">
-                <figcaption><span>Drawing 2 — Gentrification.</span> <a href="images/stonehenge_2.png">Full size<span class="visually-hidden">: Drawing 2 — Gentrification</span> (5400 × 7200, 2.9 MB)</a></figcaption>
+        <section aria-label="Project images">
+            <figure class="project-figure portrait room" id="room-2">
+                <img src="images/web/stonehenge_2-800.jpg" srcset="images/web/stonehenge_2-800.jpg 800w, images/web/stonehenge_2-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="5400" height="7200" alt="Poster on a dark aerial view of the site. A dashed path links the Stonehenge visitor center to the stone circle. Below, a line graph shows tourists rising from 1.01 million in 2010 to 1.60 million in 2019, above an elevation of the stones with visitors." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2024</span><span class="work">Drawing 2 — Gentrification.</span> <a href="images/stonehenge_2.png">Full size<span class="visually-hidden">: Drawing 2 — Gentrification</span> (5400 × 7200, 2.9 MB)</a><span class="no" aria-hidden="true">ROOM 2 / 4</span></figcaption>
             </figure>
-            <figure class="project-figure portrait">
-                <img src="images/web/stonehenge_3-800.jpg" srcset="images/web/stonehenge_3-800.jpg 800w, images/web/stonehenge_3-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="3600" height="4800" alt="Vertical timeline from 3000 BCE to 2024 CE. Events in Stonehenge&#39;s history sit between a chart of sleep patterns on the left and small elevations on the right that show the stones, then street lamps, then the visitor center." loading="lazy" decoding="async">
-                <figcaption><span>Drawing 3 — Sleep.</span> <a href="images/stonehenge_3.png">Full size<span class="visually-hidden">: Drawing 3 — Sleep</span> (3600 × 4800, 264 KB)</a></figcaption>
+            <figure class="project-figure portrait room" id="room-3">
+                <img src="images/web/stonehenge_3-800.jpg" srcset="images/web/stonehenge_3-800.jpg 800w, images/web/stonehenge_3-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3600" height="4800" alt="Vertical timeline from 3000 BCE to 2024 CE. Events in Stonehenge's history sit between a chart of sleep patterns on the left and small elevations on the right that show the stones, then street lamps, then the visitor center." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2024</span><span class="work">Drawing 3 — Sleep.</span> <a href="images/stonehenge_3.png">Full size<span class="visually-hidden">: Drawing 3 — Sleep</span> (3600 × 4800, 264 KB)</a><span class="no" aria-hidden="true">ROOM 3 / 4</span></figcaption>
             </figure>
-            <figure class="project-figure portrait">
-                <img src="images/web/stonehenge_4-800.jpg" srcset="images/web/stonehenge_4-800.jpg 800w, images/web/stonehenge_4-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="3600" height="4800" alt="Poster comparing materials. Above, the visitor center is drawn in yellow over dashed outlines of the stones, with decay curves for steel, conifer wood, hardwood, and glass. Below, a map traces the bluestones from the Preseli Hills in Wales and the sarsen stones from the Marlborough Downs." loading="lazy" decoding="async">
-                <figcaption><span>Drawing 4 — Materials.</span> <a href="images/stonehenge_4.png">Full size<span class="visually-hidden">: Drawing 4 — Materials</span> (3600 × 4800, 2.1 MB)</a></figcaption>
+            <figure class="project-figure portrait room" id="room-4">
+                <img src="images/web/stonehenge_4-800.jpg" srcset="images/web/stonehenge_4-800.jpg 800w, images/web/stonehenge_4-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3600" height="4800" alt="Poster comparing materials. Above, the visitor center is drawn in yellow over dashed outlines of the stones, with decay curves for steel, conifer wood, hardwood, and glass. Below, a map traces the bluestones from the Preseli Hills in Wales and the sarsen stones from the Marlborough Downs." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2024</span><span class="work">Drawing 4 — Materials.</span> <a href="images/stonehenge_4.png">Full size<span class="visually-hidden">: Drawing 4 — Materials</span> (3600 × 4800, 2.1 MB)</a><span class="no" aria-hidden="true">ROOM 4 / 4</span></figcaption>
             </figure>
         </section>
 
+        <!-- Gift shop: the next project's card. -->
+        <nav class="shop" aria-label="Next project">
+            <div class="stand">
+                <a href="../vertical_village/" class="card" data-variant="regular" tabindex="-1" aria-hidden="true">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/vertical_village_reg.jpg'); --art-full: url('../../assets/images/cards/vertical_village_full.jpg')"></div>
+                    <div class="card-head">
+                        <h3 class="card-title">Vertical Village</h3>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Building — Community Center</span><span class="card-index">004</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A community center with an emphasis on its makerspace and public programs.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </a>
+            </div>
+            <div>
+                <span class="label">Gift shop · next exhibition</span>
+                <h2>Vertical Village</h2>
+                <p>A community center with an emphasis on its makerspace and public programs.</p>
+                <a class="next-link" href="../vertical_village/">Visit the next gallery →</a>
+            </div>
+        </nav>
+
     </main>
 
+    <!-- The vitrine: this project's homepage card, opened by "View the card". -->
+    <dialog class="vitrine" id="card-vitrine" aria-label="The card for Stonehenge Nighttime Studies">
+        <div class="vitrine-case">
+            <button type="button" class="vitrine-close" aria-label="Close">×</button>
+            <div class="vitrine-stage">
+                <div class="card" data-variant="regular">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/stonehenge_reg.jpg'); --art-full: url('../../assets/images/cards/stonehenge_full.jpg')"></div>
+                    <div class="card-head">
+                        <p class="card-title">Stonehenge Nighttime Studies</p>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Landscape - Stonehenge</span><span class="card-index">003</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">Nighttime drawings of Stonehenge and its changing meanings.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </div>
+            </div>
+            <div class="vitrine-label">
+                <p class="no">Object 003 / 007 · Set 01</p>
+                <h2>Stonehenge Nighttime Studies</h2>
+                <p class="type">Landscape - Stonehenge</p>
+                <div class="variant" role="group" aria-label="Card variant">
+                    <button type="button" aria-pressed="true" data-v="regular">Regular</button><button type="button" aria-pressed="false" data-v="full">Full art</button>
+                </div>
+                <p class="note">The card this project has on the homepage. About one in twenty turns up there as full art.</p>
+            </div>
+        </div>
+    </dialog>
+
     <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/exhibition.js"></script>
+    <script src="../../assets/js/collection.js"></script>
 </body>
 </html>

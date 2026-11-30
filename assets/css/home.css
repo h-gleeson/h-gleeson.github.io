@@ -1,4 +1,5 @@
-/* Homepage (and Card workshop) layout. Card styling lives in cards.css.
+/* Card workshop layout (experiments/cards/). The homepage itself now uses
+   binder.css. Card styling lives in cards.css.
    Colour: the Swiss Pale Blue palette, the same values as the "Colour"
    block in assets/css/theme.css (keep the two in step). --accent is the
    Powder blue itself; --orange is the blue as readable text. */

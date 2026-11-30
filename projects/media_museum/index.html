@@ -21,108 +21,151 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
     <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/exhibition.css">
     <script src="../../assets/js/theme-init.js"></script>
 </head>
-<body>
+<body data-card-style="gilt">
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="page-header">
-        <a href="../../" class="back-btn">All projects</a>
-        <div class="header-project-title" aria-hidden="true">The Last Archive — Media Museum</div>
+    <header class="door">
+        <a href="../../#projects" class="back-btn">All projects</a>
+        <span class="where" aria-hidden="true">Gallery 007 · 6 rooms</span>
         <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
     </header>
 
-    <main class="project-main project-page" id="main">
+    <main id="main">
 
-        <header class="project-intro">
+        <!-- Entrance: kicker, title, place and year, summary, and the card. -->
+        <header class="entrance">
             <p class="project-kicker">Building — Archive &amp; park</p>
             <h1 class="project-heading">The Last Archive — Media Museum</h1>
+            <p class="dates">New York City, NY · 2026</p>
             <p class="project-summary">A New York media archive and public park with a responsive algae facade.</p>
+            <button type="button" class="see-card" aria-haspopup="dialog" aria-controls="card-vitrine" hidden><span class="see-card-icon" aria-hidden="true"></span>View the card <span class="no" aria-hidden="true">007 / 007</span></button>
         </header>
 
-        <!-- Lead image: shown before the details on a phone, loaded first. -->
-        <figure class="project-figure project-lead">
-            <img src="images/web/MediaMuseum_1-800.jpg" srcset="images/web/MediaMuseum_1-800.jpg 800w, images/web/MediaMuseum_1-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="3138" height="2092" alt="White site model of city towers with the project in the middle: a red tower wrapped by a white ribbon that spirals down to the ground." fetchpriority="high">
-            <figcaption><span>Site model.</span> <a href="images/MediaMuseum_1.jpg">Full size<span class="visually-hidden">: Site model</span> (3138 × 2092, 679 KB)</a></figcaption>
+        <!-- Wall text (the description) and credits (the details). -->
+        <section class="wall-text" aria-label="About the project">
+            <div class="wall-copy">
+                <h2 class="desc-heading">Overview</h2>
+                <p>This project started with the prompt of a "Media Museum". We wanted to have a public gathering space, so we integrated the High Line into our project to create two levels of public park: one at ground level and one connected to the High Line. However, my partners and I decided to explore the idea of a museum whose main function is media storage as opposed to media display. We also wanted to explore how that media would be stored, and the resources needed to maintain the archive.</p>
+                <p>The main massing is a rectangular prism filled with data towers, where the digital media is stored. We propose a cooling system that would draw water from the Hudson, circulate it through the cooling infrastructure, and filter it through algae tanks on the facade before returning it to the river. The cooling and filtration sequence is a design proposal. The algae is bioluminescent and glows when it is moved around in water, so we explored timed air bursts in the tanks as a possible secondary display. Air pumped into the tanks at varying intervals would be used to create patterns, images, and text on the facade as a secondary method of display.</p>
+            </div>
+            <div>
+            <dl class="credits" aria-label="Project details">
+                <div><dt>Location</dt><dd>New York City, NY</dd></div>
+                <div><dt>Year</dt><dd>2026</dd></div>
+                <div><dt>Instructor</dt><dd><a href="https://www.sciarc.edu/people/faculty/jackilin-hah-bloom" target="_blank" rel="noopener noreferrer">Jackilin Hah Bloom</a><br><a href="https://www.sciarc.edu/people/faculty/damjan-jovanovic" target="_blank" rel="noopener noreferrer">Damjan Jovanovic</a><br><a href="https://www.sciarc.edu/people/faculty/elena-manferdini" target="_blank" rel="noopener noreferrer">Elena Manferdini</a></dd></div>
+                <div><dt>Partners</dt><dd><a href="https://www.instagram.com/hyunggu_han/?hl=en" target="_blank" rel="noopener noreferrer">Hyung Gu (Andy) Han</a><br><a href="https://jsm3073.github.io/Portfolio_2026/" target="_blank" rel="noopener noreferrer">Sungmin Jung</a></dd></div>
+                <div><dt>Software</dt><dd>Rhino 8<br>Unreal Engine<br>Claude Code</dd></div>
+            </dl>
+            <p class="wall-link"><a class="project-link" href="../../experiments/media/">Explore the interactive diagram →</a></p>
+            </div>
+        </section>
+
+        <nav class="plan" aria-label="Rooms">
+            <span>Floor plan</span>
+            <ol>
+                <li><a href="#room-1" aria-label="Room 1: Site model">1</a></li>
+                <li><a href="#room-2" aria-label="Room 2: Placing the tower in the site model">2</a></li>
+                <li><a href="#room-3" aria-label="Room 3: Section">3</a></li>
+                <li><a href="#room-4" aria-label="Room 4: Plan">4</a></li>
+                <li><a href="#room-5" aria-label="Room 5: Plan with the looping ribbons above">5</a></li>
+                <li><a href="#room-6" aria-label="Room 6: Axonometric diagram of the building's parts">6</a></li>
+            </ol>
+        </nav>
+
+        <!-- Room 1 is the lead image (loaded first). One <figure class="project-figure room"> per image. -->
+        <figure class="project-figure project-lead room" id="room-1">
+            <img src="images/web/MediaMuseum_1-800.jpg" srcset="images/web/MediaMuseum_1-800.jpg 800w, images/web/MediaMuseum_1-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3138" height="2092" alt="White site model of city towers with the project in the middle: a red tower wrapped by a white ribbon that spirals down to the ground." fetchpriority="high">
+            <figcaption><span class="maker">Henry Gleeson with Hyung Gu (Andy) Han, Sungmin Jung</span><span class="med">2026</span><span class="work">Site model.</span> <a href="images/MediaMuseum_1.jpg">Full size<span class="visually-hidden">: Site model</span> (3138 × 2092, 679 KB)</a><span class="no" aria-hidden="true">ROOM 1 / 6</span></figcaption>
         </figure>
 
-        <aside class="info-sidebar" aria-label="Project details">
-
-            <div class="info-block">
-                <span class="info-label">Location</span>
-                <span class="info-value">New York City, NY</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Year</span>
-                <span class="info-value">2026</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Instructor</span>
-                <span class="info-value"><a href="https://www.sciarc.edu/people/faculty/jackilin-hah-bloom" target="_blank" rel="noopener noreferrer">Jackilin Hah Bloom</a></span>
-                <span class="info-value"><a href="https://www.sciarc.edu/people/faculty/damjan-jovanovic" target="_blank" rel="noopener noreferrer">Damjan Jovanovic</a></span>
-                <span class="info-value"><a href="https://www.sciarc.edu/people/faculty/elena-manferdini" target="_blank" rel="noopener noreferrer">Elena Manferdini</a></span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Partners</span>
-                <span class="info-value"><a href="https://www.instagram.com/hyunggu_han/?hl=en" target="_blank" rel="noopener noreferrer">Hyung Gu (Andy) Han</a></span>
-                <span class="info-value"><a href="https://jsm3073.github.io/Portfolio_2026/" target="_blank" rel="noopener noreferrer">Sungmin Jung</a></span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Software</span>
-                <span class="info-value">Rhino 8</span>
-                <span class="info-value">Unreal Engine</span>
-                <span class="info-value">Claude Code</span>
-            </div>
-
-            <div class="info-block desc">
-                <span class="info-label">Description</span>
-                <div class="info-value">
-                    <strong>Overview</strong>
-                    This project started with the prompt of a "Media Museum". We wanted to have a public gathering space, so we integrated the High Line into our project to create two levels of public park: one at ground level and one connected to the High Line. However, my partners and I decided to explore the idea of a museum whose main function is media storage as opposed to media display. We also wanted to explore how that media would be stored, and the resources needed to maintain the archive.
-                </div>
-                <div class="info-value">
-                    The main massing is a rectangular prism filled with data towers, where the digital media is stored. We propose a cooling system that would draw water from the Hudson, circulate it through the cooling infrastructure, and filter it through algae tanks on the facade before returning it to the river. The cooling and filtration sequence is a design proposal. The algae is bioluminescent and glows when it is moved around in water, so we explored timed air bursts in the tanks as a possible secondary display. Air pumped into the tanks at varying intervals would be used to create patterns, images, and text on the facade as a secondary method of display.
-                </div>
-            </div>
-
-            <p><a class="project-link" href="../../experiments/media/">Explore the interactive diagram →</a></p>
-
-        </aside>
-
-        <!-- Gallery: one <figure> per image. See PERSONALIZE.md to add more. -->
-        <section class="gallery-content" aria-label="Project images">
-            <figure class="project-figure portrait">
-                <img src="images/web/MediaMuseum_2-800.jpg" srcset="images/web/MediaMuseum_2-800.jpg 800w, images/web/MediaMuseum_2-1600.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="2304" height="3456" alt="A person leans over the white site model, setting the red-and-white tower into place." loading="lazy" decoding="async">
-                <figcaption><span>Placing the tower in the site model.</span> <a href="images/MediaMuseum_2.jpg">Full size<span class="visually-hidden">: Placing the tower in the site model</span> (2304 × 3456, 1.3 MB)</a></figcaption>
+        <section aria-label="Project images">
+            <figure class="project-figure portrait room" id="room-2">
+                <img src="images/web/MediaMuseum_2-800.jpg" srcset="images/web/MediaMuseum_2-800.jpg 800w, images/web/MediaMuseum_2-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="2304" height="3456" alt="A person leans over the white site model, setting the red-and-white tower into place." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Hyung Gu (Andy) Han, Sungmin Jung</span><span class="med">2026</span><span class="work">Placing the tower in the site model.</span> <a href="images/MediaMuseum_2.jpg">Full size<span class="visually-hidden">: Placing the tower in the site model</span> (2304 × 3456, 1.3 MB)</a><span class="no" aria-hidden="true">ROOM 2 / 6</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/MediaMuseum_3-800.png" srcset="images/web/MediaMuseum_3-800.png 800w, images/web/MediaMuseum_3-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="5334" height="3000" alt="Section drawing: the tall tower rises from curved park structures, with a mechanical room below ground and a dashed water intake and exhaust line running toward the river." loading="lazy" decoding="async">
-                <figcaption><span>Section.</span> <a href="images/MediaMuseum_3.png">Full size<span class="visually-hidden">: Section</span> (5334 × 3000, 850 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-3">
+                <img src="images/web/MediaMuseum_3-800.png" srcset="images/web/MediaMuseum_3-800.png 800w, images/web/MediaMuseum_3-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="5334" height="3000" alt="Section drawing: the tall tower rises from curved park structures, with a mechanical room below ground and a dashed water intake and exhaust line running toward the river." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Hyung Gu (Andy) Han, Sungmin Jung</span><span class="med">2026</span><span class="work">Section.</span> <a href="images/MediaMuseum_3.png">Full size<span class="visually-hidden">: Section</span> (5334 × 3000, 850 KB)</a><span class="no" aria-hidden="true">ROOM 3 / 6</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/MediaMuseum_4-800.png" srcset="images/web/MediaMuseum_4-800.png 800w, images/web/MediaMuseum_4-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="5334" height="3000" alt="Plan with the square tower at the centre, two round structures, parking, and blue areas of water." loading="lazy" decoding="async">
-                <figcaption><span>Plan.</span> <a href="images/MediaMuseum_4.png">Full size<span class="visually-hidden">: Plan</span> (5334 × 3000, 804 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-4">
+                <img src="images/web/MediaMuseum_4-800.png" srcset="images/web/MediaMuseum_4-800.png 800w, images/web/MediaMuseum_4-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="5334" height="3000" alt="Plan with the square tower at the centre, two round structures, parking, and blue areas of water." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Hyung Gu (Andy) Han, Sungmin Jung</span><span class="med">2026</span><span class="work">Plan.</span> <a href="images/MediaMuseum_4.png">Full size<span class="visually-hidden">: Plan</span> (5334 × 3000, 804 KB)</a><span class="no" aria-hidden="true">ROOM 4 / 6</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/MediaMuseum_5-800.png" srcset="images/web/MediaMuseum_5-800.png 800w, images/web/MediaMuseum_5-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="5334" height="3000" alt="Plan in which wide ribbons loop around the tower and the two round structures." loading="lazy" decoding="async">
-                <figcaption><span>Plan with the looping ribbons above.</span> <a href="images/MediaMuseum_5.png">Full size<span class="visually-hidden">: Plan with the looping ribbons above</span> (5334 × 3000, 2.2 MB)</a></figcaption>
+            <figure class="project-figure room" id="room-5">
+                <img src="images/web/MediaMuseum_5-800.png" srcset="images/web/MediaMuseum_5-800.png 800w, images/web/MediaMuseum_5-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="5334" height="3000" alt="Plan in which wide ribbons loop around the tower and the two round structures." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Hyung Gu (Andy) Han, Sungmin Jung</span><span class="med">2026</span><span class="work">Plan with the looping ribbons above.</span> <a href="images/MediaMuseum_5.png">Full size<span class="visually-hidden">: Plan with the looping ribbons above</span> (5334 × 3000, 2.2 MB)</a><span class="no" aria-hidden="true">ROOM 5 / 6</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/MediaMuseum_6-800.png" srcset="images/web/MediaMuseum_6-800.png 800w, images/web/MediaMuseum_6-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="3000" height="1688" alt="Labelled axonometric diagram. A black tower with an observation deck and data server core stands beside a long elevated walkway. A bridge loops to a lobby and storage level, above a base holding a rain room, subway entrance, and infrastructure." loading="lazy" decoding="async">
-                <figcaption><span>Axonometric diagram of the building&#39;s parts.</span> <a href="images/MediaMuseum_6.png">Full size<span class="visually-hidden">: Axonometric diagram of the building&#39;s parts</span> (3000 × 1688, 2.0 MB)</a></figcaption>
+            <figure class="project-figure room" id="room-6">
+                <img src="images/web/MediaMuseum_6-800.png" srcset="images/web/MediaMuseum_6-800.png 800w, images/web/MediaMuseum_6-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3000" height="1688" alt="Labelled axonometric diagram. A black tower with an observation deck and data server core stands beside a long elevated walkway. A bridge loops to a lobby and storage level, above a base holding a rain room, subway entrance, and infrastructure." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Hyung Gu (Andy) Han, Sungmin Jung</span><span class="med">2026</span><span class="work">Axonometric diagram of the building's parts.</span> <a href="images/MediaMuseum_6.png">Full size<span class="visually-hidden">: Axonometric diagram of the building's parts</span> (3000 × 1688, 2.0 MB)</a><span class="no" aria-hidden="true">ROOM 6 / 6</span></figcaption>
             </figure>
         </section>
 
+        <!-- Gift shop: the next project's card. -->
+        <nav class="shop" aria-label="Next project">
+            <div class="stand">
+                <a href="../palace/" class="card" data-variant="regular" tabindex="-1" aria-hidden="true">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/palace_reg.jpg'); --art-full: url('../../assets/images/cards/palace_full.jpg')"></div>
+                    <div class="card-head">
+                        <h3 class="card-title">The Palace of All Trades</h3>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Building - Mechanical Tower</span><span class="card-index">001</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A building designed to celebrate the labor of construction and the people who perform it.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </a>
+            </div>
+            <div>
+                <span class="label">Gift shop · next exhibition</span>
+                <h2>The Palace of All Trades</h2>
+                <p>A building designed to celebrate the labor of construction and the people who perform it.</p>
+                <a class="next-link" href="../palace/">Visit the next gallery →</a>
+            </div>
+        </nav>
+
     </main>
 
+    <!-- The vitrine: this project's homepage card, opened by "View the card". -->
+    <dialog class="vitrine" id="card-vitrine" aria-label="The card for The Last Archive">
+        <div class="vitrine-case">
+            <button type="button" class="vitrine-close" aria-label="Close">×</button>
+            <div class="vitrine-stage">
+                <div class="card" data-variant="regular">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/media_museum_reg.jpg'); --art-full: url('../../assets/images/cards/media_museum_full.jpg')"></div>
+                    <div class="card-head">
+                        <p class="card-title">The Last Archive</p>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Building — Archive Park</span><span class="card-index">007</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A New York media archive and public park with a responsive algae facade.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </div>
+            </div>
+            <div class="vitrine-label">
+                <p class="no">Object 007 / 007 · Set 01</p>
+                <h2>The Last Archive</h2>
+                <p class="type">Building — Archive Park</p>
+                <div class="variant" role="group" aria-label="Card variant">
+                    <button type="button" aria-pressed="true" data-v="regular">Regular</button><button type="button" aria-pressed="false" data-v="full">Full art</button>
+                </div>
+                <p class="note">The card this project has on the homepage. About one in twenty turns up there as full art.</p>
+            </div>
+        </div>
+    </dialog>
+
     <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/exhibition.js"></script>
+    <script src="../../assets/js/collection.js"></script>
 </body>
 </html>

@@ -21,117 +21,174 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
     <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/exhibition.css">
     <script src="../../assets/js/theme-init.js"></script>
 </head>
-<body>
+<body data-card-style="gilt">
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="page-header">
-        <a href="../../" class="back-btn">All projects</a>
-        <div class="header-project-title" aria-hidden="true">Vertical Village</div>
+    <header class="door">
+        <a href="../../#projects" class="back-btn">All projects</a>
+        <span class="where" aria-hidden="true">Gallery 004 · 11 rooms</span>
         <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
     </header>
 
-    <main class="project-main project-page" id="main">
+    <main id="main">
 
-        <header class="project-intro">
+        <!-- Entrance: kicker, title, place and year, summary, and the card. -->
+        <header class="entrance">
             <p class="project-kicker">Building — Community center</p>
             <h1 class="project-heading">Vertical Village</h1>
+            <p class="dates">Columbus, OH · 2023</p>
             <p class="project-summary">A community center with an emphasis on its makerspace and public programs.</p>
+            <button type="button" class="see-card" aria-haspopup="dialog" aria-controls="card-vitrine" hidden><span class="see-card-icon" aria-hidden="true"></span>View the card <span class="no" aria-hidden="true">004 / 007</span></button>
         </header>
 
-        <!-- Lead image: shown before the details on a phone, loaded first. -->
-        <figure class="project-figure project-lead">
-            <img src="images/web/VerticalVillage_1-800.png" srcset="images/web/VerticalVillage_1-800.png 800w, images/web/VerticalVillage_1-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="5334" height="3000" alt="Two rows of red-and-white massing diagrams. House-shaped volumes and long bars are rotated, stacked, and merged step by step into one clustered mass." fetchpriority="high">
-            <figcaption><span>Massing diagrams.</span> <a href="images/VerticalVillage_1.png">Full size<span class="visually-hidden">: Massing diagrams</span> (5334 × 3000, 125 KB)</a></figcaption>
+        <!-- Wall text (the description) and credits (the details). -->
+        <section class="wall-text" aria-label="About the project">
+            <div class="wall-copy">
+                <h2 class="desc-heading">Overview</h2>
+                <p>Located in the Franklinton neighborhood of Columbus, OH, Vertical Village is a community-driven hub designed as a "second home" for local makers and learners. The building's massing utilizes the familiar geometry of a home—iconic "monopoly house" shapes—rotated and merged into a singular, cohesive mass. This intentional use of domestic symbolism aims to lower the barrier to entry for technical education, creating a space that feels welcoming and communal.</p>
+                <p>Centered around a massive industrial cargo elevator, the building challenges traditional floorplate limitations by housing a vehicle workshop on the second level. The program includes a comprehensive suite of fabrication spaces, including wood and metal shops, a demonstration kitchen, and various studios. To accommodate large-scale builds, the project features integrated indoor and outdoor project spaces, providing both covered and open-air environments for year-round community production.</p>
+            </div>
+            <div>
+            <dl class="credits" aria-label="Project details">
+                <div><dt>Location</dt><dd>Columbus, OH</dd></div>
+                <div><dt>Year</dt><dd>2023</dd></div>
+                <div><dt>Instructor</dt><dd><a href="https://knowlton.osu.edu/people/gannon.14" target="_blank" rel="noopener noreferrer">Todd Gannon</a></dd></div>
+                <div><dt>Software</dt><dd>Rhino 8<br>Adobe Illustrator</dd></div>
+            </dl>
+            </div>
+        </section>
+
+        <nav class="plan" aria-label="Rooms">
+            <span>Floor plan</span>
+            <ol>
+                <li><a href="#room-1" aria-label="Room 1: Massing diagrams">1</a></li>
+                <li><a href="#room-2" aria-label="Room 2: Section 1">2</a></li>
+                <li><a href="#room-3" aria-label="Room 3: Section 2">3</a></li>
+                <li><a href="#room-4" aria-label="Room 4: Program diagram">4</a></li>
+                <li><a href="#room-5" aria-label="Room 5: 1st floor plan">5</a></li>
+                <li><a href="#room-6" aria-label="Room 6: 2nd floor plan">6</a></li>
+                <li><a href="#room-7" aria-label="Room 7: 3rd floor plan">7</a></li>
+                <li><a href="#room-8" aria-label="Room 8: 4th floor plan">8</a></li>
+                <li><a href="#room-9" aria-label="Room 9: 5th floor plan">9</a></li>
+                <li><a href="#room-10" aria-label="Room 10: 6th floor plan">10</a></li>
+                <li><a href="#room-11" aria-label="Room 11: 7th floor plan">11</a></li>
+            </ol>
+        </nav>
+
+        <!-- Room 1 is the lead image (loaded first). One <figure class="project-figure room"> per image. -->
+        <figure class="project-figure project-lead room" id="room-1">
+            <img src="images/web/VerticalVillage_1-800.png" srcset="images/web/VerticalVillage_1-800.png 800w, images/web/VerticalVillage_1-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="5334" height="3000" alt="Two rows of red-and-white massing diagrams. House-shaped volumes and long bars are rotated, stacked, and merged step by step into one clustered mass." fetchpriority="high">
+            <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">Massing diagrams.</span> <a href="images/VerticalVillage_1.png">Full size<span class="visually-hidden">: Massing diagrams</span> (5334 × 3000, 125 KB)</a><span class="no" aria-hidden="true">ROOM 1 / 11</span></figcaption>
         </figure>
 
-        <aside class="info-sidebar" aria-label="Project details">
-
-            <div class="info-block">
-                <span class="info-label">Location</span>
-                <span class="info-value">Columbus, OH</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Year</span>
-                <span class="info-value">2023</span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Instructor</span>
-                <span class="info-value"><a href="https://knowlton.osu.edu/people/gannon.14" target="_blank" rel="noopener noreferrer">Todd Gannon</a></span>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Software</span>
-                <span class="info-value">Rhino 8</span>
-                <span class="info-value">Adobe Illustrator</span>
-            </div>
-
-            <div class="info-block desc">
-                <span class="info-label">Description</span>
-                <div class="info-value">
-                    <strong>Overview</strong>
-                    Located in the Franklinton neighborhood of Columbus, OH, Vertical Village is a community-driven hub designed as a "second home" for local makers and learners. The building's massing utilizes the familiar geometry of a home—iconic "monopoly house" shapes—rotated and merged into a singular, cohesive mass. This intentional use of domestic symbolism aims to lower the barrier to entry for technical education, creating a space that feels welcoming and communal.
-                </div>
-                <div class="info-value">
-                    Centered around a massive industrial cargo elevator, the building challenges traditional floorplate limitations by housing a vehicle workshop on the second level. The program includes a comprehensive suite of fabrication spaces, including wood and metal shops, a demonstration kitchen, and various studios. To accommodate large-scale builds, the project features integrated indoor and outdoor project spaces, providing both covered and open-air environments for year-round community production.
-                </div>
-            </div>
-
-        </aside>
-
-        <!-- Gallery: one <figure> per image. See PERSONALIZE.md to add more. -->
-        <section class="gallery-content" aria-label="Project images">
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_2-800.png" srcset="images/web/VerticalVillage_2-800.png 800w, images/web/VerticalVillage_2-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="2312" height="1496" alt="Section 1: a cutaway of the building in red tones, showing house-shaped rooms stacked and rotated, with furniture and figures inside." loading="lazy" decoding="async">
-                <figcaption><span>Section 1.</span> <a href="images/VerticalVillage_2.png">Full size<span class="visually-hidden">: Section 1</span> (2312 × 1496, 576 KB)</a></figcaption>
+        <section aria-label="Project images">
+            <figure class="project-figure room" id="room-2">
+                <img src="images/web/VerticalVillage_2-800.png" srcset="images/web/VerticalVillage_2-800.png 800w, images/web/VerticalVillage_2-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="2312" height="1496" alt="Section 1: a cutaway of the building in red tones, showing house-shaped rooms stacked and rotated, with furniture and figures inside." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">Section 1.</span> <a href="images/VerticalVillage_2.png">Full size<span class="visually-hidden">: Section 1</span> (2312 × 1496, 576 KB)</a><span class="no" aria-hidden="true">ROOM 2 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_3-800.png" srcset="images/web/VerticalVillage_3-800.png 800w, images/web/VerticalVillage_3-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="2329" height="1507" alt="Section 2: a cutaway in red tones with a tall central elevator shaft, workshop floors on either side, and a large angled volume on top." loading="lazy" decoding="async">
-                <figcaption><span>Section 2.</span> <a href="images/VerticalVillage_3.png">Full size<span class="visually-hidden">: Section 2</span> (2329 × 1507, 976 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-3">
+                <img src="images/web/VerticalVillage_3-800.png" srcset="images/web/VerticalVillage_3-800.png 800w, images/web/VerticalVillage_3-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="2329" height="1507" alt="Section 2: a cutaway in red tones with a tall central elevator shaft, workshop floors on either side, and a large angled volume on top." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">Section 2.</span> <a href="images/VerticalVillage_3.png">Full size<span class="visually-hidden">: Section 2</span> (2329 × 1507, 976 KB)</a><span class="no" aria-hidden="true">ROOM 3 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_4-800.png" srcset="images/web/VerticalVillage_4-800.png 800w, images/web/VerticalVillage_4-1600.png 1600w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="5334" height="3000" alt="Program diagram in section. Labels around the central shaft read Event Space, Demo Kitchen, Metal Shop, Wood Shop, Repair Cafe, Digital Workshop, Hot Desks, and indoor and outdoor project spaces." loading="lazy" decoding="async">
-                <figcaption><span>Program diagram.</span> <a href="images/VerticalVillage_4.png">Full size<span class="visually-hidden">: Program diagram</span> (5334 × 3000, 74 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-4">
+                <img src="images/web/VerticalVillage_4-800.png" srcset="images/web/VerticalVillage_4-800.png 800w, images/web/VerticalVillage_4-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="5334" height="3000" alt="Program diagram in section. Labels around the central shaft read Event Space, Demo Kitchen, Metal Shop, Wood Shop, Repair Cafe, Digital Workshop, Hot Desks, and indoor and outdoor project spaces." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">Program diagram.</span> <a href="images/VerticalVillage_4.png">Full size<span class="visually-hidden">: Program diagram</span> (5334 × 3000, 74 KB)</a><span class="no" aria-hidden="true">ROOM 4 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_5-800.png" srcset="images/web/VerticalVillage_5-800.png 800w, images/VerticalVillage_5.png 1836w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1836" height="1188" alt="1st floor plan at Broad St and May Ave: gallery, lobby, tool library, admin, a classroom, and two outdoor project spaces." loading="lazy" decoding="async">
-                <figcaption><span>1st floor plan.</span> <a href="images/VerticalVillage_5.png">Full size<span class="visually-hidden">: 1st floor plan</span> (1836 × 1188, 539 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-5">
+                <img src="images/web/VerticalVillage_5-800.png" srcset="images/web/VerticalVillage_5-800.png 800w, images/VerticalVillage_5.png 1836w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1836" height="1188" alt="1st floor plan at Broad St and May Ave: gallery, lobby, tool library, admin, a classroom, and two outdoor project spaces." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">1st floor plan.</span> <a href="images/VerticalVillage_5.png">Full size<span class="visually-hidden">: 1st floor plan</span> (1836 × 1188, 539 KB)</a><span class="no" aria-hidden="true">ROOM 5 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_6-800.png" srcset="images/web/VerticalVillage_6-800.png 800w, images/VerticalVillage_6.png 1836w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1836" height="1188" alt="2nd floor plan: digital workshop, classroom, indoor project space, and a repair cafe with two cars." loading="lazy" decoding="async">
-                <figcaption><span>2nd floor plan.</span> <a href="images/VerticalVillage_6.png">Full size<span class="visually-hidden">: 2nd floor plan</span> (1836 × 1188, 530 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-6">
+                <img src="images/web/VerticalVillage_6-800.png" srcset="images/web/VerticalVillage_6-800.png 800w, images/VerticalVillage_6.png 1836w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1836" height="1188" alt="2nd floor plan: digital workshop, classroom, indoor project space, and a repair cafe with two cars." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">2nd floor plan.</span> <a href="images/VerticalVillage_6.png">Full size<span class="visually-hidden">: 2nd floor plan</span> (1836 × 1188, 530 KB)</a><span class="no" aria-hidden="true">ROOM 6 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_7-800.png" srcset="images/web/VerticalVillage_7-800.png 800w, images/VerticalVillage_7.png 1717w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1717" height="1111" alt="3rd floor plan: wood shop and indoor project space." loading="lazy" decoding="async">
-                <figcaption><span>3rd floor plan.</span> <a href="images/VerticalVillage_7.png">Full size<span class="visually-hidden">: 3rd floor plan</span> (1717 × 1111, 504 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-7">
+                <img src="images/web/VerticalVillage_7-800.png" srcset="images/web/VerticalVillage_7-800.png 800w, images/VerticalVillage_7.png 1717w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1717" height="1111" alt="3rd floor plan: wood shop and indoor project space." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">3rd floor plan.</span> <a href="images/VerticalVillage_7.png">Full size<span class="visually-hidden">: 3rd floor plan</span> (1717 × 1111, 504 KB)</a><span class="no" aria-hidden="true">ROOM 7 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_8-800.png" srcset="images/web/VerticalVillage_8-800.png 800w, images/VerticalVillage_8.png 1717w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1717" height="1111" alt="4th floor plan: metal shop, hot desks, a studio, and a terrace." loading="lazy" decoding="async">
-                <figcaption><span>4th floor plan.</span> <a href="images/VerticalVillage_8.png">Full size<span class="visually-hidden">: 4th floor plan</span> (1717 × 1111, 544 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-8">
+                <img src="images/web/VerticalVillage_8-800.png" srcset="images/web/VerticalVillage_8-800.png 800w, images/VerticalVillage_8.png 1717w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1717" height="1111" alt="4th floor plan: metal shop, hot desks, a studio, and a terrace." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">4th floor plan.</span> <a href="images/VerticalVillage_8.png">Full size<span class="visually-hidden">: 4th floor plan</span> (1717 × 1111, 544 KB)</a><span class="no" aria-hidden="true">ROOM 8 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_9-800.png" srcset="images/web/VerticalVillage_9-800.png 800w, images/VerticalVillage_9.png 1717w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1717" height="1111" alt="5th floor plan: studios, hot desks, and indoor project space." loading="lazy" decoding="async">
-                <figcaption><span>5th floor plan.</span> <a href="images/VerticalVillage_9.png">Full size<span class="visually-hidden">: 5th floor plan</span> (1717 × 1111, 594 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-9">
+                <img src="images/web/VerticalVillage_9-800.png" srcset="images/web/VerticalVillage_9-800.png 800w, images/VerticalVillage_9.png 1717w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1717" height="1111" alt="5th floor plan: studios, hot desks, and indoor project space." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">5th floor plan.</span> <a href="images/VerticalVillage_9.png">Full size<span class="visually-hidden">: 5th floor plan</span> (1717 × 1111, 594 KB)</a><span class="no" aria-hidden="true">ROOM 9 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_10-800.png" srcset="images/web/VerticalVillage_10-800.png 800w, images/VerticalVillage_10.png 1717w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1717" height="1111" alt="6th floor plan: demo kitchen, classrooms, and a covered outdoor project space." loading="lazy" decoding="async">
-                <figcaption><span>6th floor plan.</span> <a href="images/VerticalVillage_10.png">Full size<span class="visually-hidden">: 6th floor plan</span> (1717 × 1111, 596 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-10">
+                <img src="images/web/VerticalVillage_10-800.png" srcset="images/web/VerticalVillage_10-800.png 800w, images/VerticalVillage_10.png 1717w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1717" height="1111" alt="6th floor plan: demo kitchen, classrooms, and a covered outdoor project space." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">6th floor plan.</span> <a href="images/VerticalVillage_10.png">Full size<span class="visually-hidden">: 6th floor plan</span> (1717 × 1111, 596 KB)</a><span class="no" aria-hidden="true">ROOM 10 / 11</span></figcaption>
             </figure>
-            <figure class="project-figure">
-                <img src="images/web/VerticalVillage_11-800.png" srcset="images/web/VerticalVillage_11-800.png 800w, images/VerticalVillage_11.png 1717w" sizes="(max-width: 900px) calc(100vw - 40px), calc(100vw - 26rem)" width="1717" height="1111" alt="7th floor plan: event space, a classroom, and a covered indoor project space." loading="lazy" decoding="async">
-                <figcaption><span>7th floor plan.</span> <a href="images/VerticalVillage_11.png">Full size<span class="visually-hidden">: 7th floor plan</span> (1717 × 1111, 625 KB)</a></figcaption>
+            <figure class="project-figure room" id="room-11">
+                <img src="images/web/VerticalVillage_11-800.png" srcset="images/web/VerticalVillage_11-800.png 800w, images/VerticalVillage_11.png 1717w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1717" height="1111" alt="7th floor plan: event space, a classroom, and a covered indoor project space." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">2023</span><span class="work">7th floor plan.</span> <a href="images/VerticalVillage_11.png">Full size<span class="visually-hidden">: 7th floor plan</span> (1717 × 1111, 625 KB)</a><span class="no" aria-hidden="true">ROOM 11 / 11</span></figcaption>
             </figure>
         </section>
 
+        <!-- Gift shop: the next project's card. -->
+        <nav class="shop" aria-label="Next project">
+            <div class="stand">
+                <a href="../dirtpolitics/" class="card" data-variant="regular" tabindex="-1" aria-hidden="true">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/dirtpolitics_reg.jpg'); --art-full: url('../../assets/images/cards/dirtpolitics_full.jpg')"></div>
+                    <div class="card-head">
+                        <h3 class="card-title">Dirt Politics</h3>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Creature - Snake Plant Hybrid</span><span class="card-index">005</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A houseplant, a 3D scan, and a strange new creature. Keeping the plant alive was part of the grade.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </a>
+            </div>
+            <div>
+                <span class="label">Gift shop · next exhibition</span>
+                <h2>Dirt Politics</h2>
+                <p>A houseplant, a 3D scan, and a strange new creature. Keeping the plant alive was part of the grade.</p>
+                <a class="next-link" href="../dirtpolitics/">Visit the next gallery →</a>
+            </div>
+        </nav>
+
     </main>
 
+    <!-- The vitrine: this project's homepage card, opened by "View the card". -->
+    <dialog class="vitrine" id="card-vitrine" aria-label="The card for Vertical Village">
+        <div class="vitrine-case">
+            <button type="button" class="vitrine-close" aria-label="Close">×</button>
+            <div class="vitrine-stage">
+                <div class="card" data-variant="regular">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/vertical_village_reg.jpg'); --art-full: url('../../assets/images/cards/vertical_village_full.jpg')"></div>
+                    <div class="card-head">
+                        <p class="card-title">Vertical Village</p>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Building — Community Center</span><span class="card-index">004</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A community center with an emphasis on its makerspace and public programs.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </div>
+            </div>
+            <div class="vitrine-label">
+                <p class="no">Object 004 / 007 · Set 01</p>
+                <h2>Vertical Village</h2>
+                <p class="type">Building — Community Center</p>
+                <div class="variant" role="group" aria-label="Card variant">
+                    <button type="button" aria-pressed="true" data-v="regular">Regular</button><button type="button" aria-pressed="false" data-v="full">Full art</button>
+                </div>
+                <p class="note">The card this project has on the homepage. About one in twenty turns up there as full art.</p>
+            </div>
+        </div>
+    </dialog>
+
     <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/exhibition.js"></script>
+    <script src="../../assets/js/collection.js"></script>
 </body>
 </html>
