@@ -38,9 +38,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="door">
-        <a href="../../#projects" class="back-btn">All projects</a>
-        <!-- The card's collection number, and how many rooms (images) there are. -->
-        <span class="where" aria-hidden="true">Gallery 008 · 2 rooms</span>
+        <a href="../../" class="home-link">Home</a>
         <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
     </header>
 
@@ -87,12 +85,12 @@
             </div>
         </section>
 
-        <!-- One link per room. -->
-        <nav class="plan" aria-label="Rooms">
-            <span>Floor plan</span>
+        <!-- One numbered link per image. It sticks to the top of the screen while you scroll the images, and lights up the one you are on. -->
+        <div class="halls">
+        <nav class="plan" aria-label="Images">
             <ol>
-                <li><a href="#room-1" aria-label="Room 1: Short caption">1</a></li>
-                <li><a href="#room-2" aria-label="Room 2: Short caption">2</a></li>
+                <li><a href="#room-1" aria-label="Image 1: Short caption">1</a></li>
+                <li><a href="#room-2" aria-label="Image 2: Short caption">2</a></li>
             </ol>
         </nav>
 
@@ -100,7 +98,7 @@
              width/height are the ORIGINAL image's pixel size (the build tool prints them). -->
         <figure class="project-figure project-lead room" id="room-1">
             <img src="images/web/template_1-800.jpg" srcset="images/web/template_1-800.jpg 800w, images/web/template_1-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1600" height="1000" alt="Describe what the image shows." fetchpriority="high">
-            <figcaption><span class="maker">Henry Gleeson</span><span class="med">YYYY</span><span class="work">Short caption.</span> <a href="images/template_1.jpg">Full size<span class="visually-hidden">: Short caption</span></a><span class="no" aria-hidden="true">ROOM 1 / 2</span></figcaption>
+            <figcaption><span class="maker">Henry Gleeson</span><span class="med">YYYY</span><span class="work">Short caption.</span> <a href="images/template_1.jpg">Full size<span class="visually-hidden">: Short caption</span></a><span class="no" aria-hidden="true">1 / 2</span></figcaption>
         </figure>
 
         <!-- The other rooms: one <figure> per image, in the order you want them shown.
@@ -108,31 +106,18 @@
         <section aria-label="Project images">
             <figure class="project-figure room" id="room-2">
                 <img src="images/web/template_2-800.png" srcset="images/web/template_2-800.png 800w, images/web/template_2-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1600" height="1000" alt="Describe what the image shows." loading="lazy" decoding="async">
-                <figcaption><span class="maker">Henry Gleeson</span><span class="med">YYYY</span><span class="work">Short caption.</span> <a href="images/template_2.png">Full size<span class="visually-hidden">: Short caption</span></a><span class="no" aria-hidden="true">ROOM 2 / 2</span></figcaption>
+                <figcaption><span class="maker">Henry Gleeson</span><span class="med">YYYY</span><span class="work">Short caption.</span> <a href="images/template_2.png">Full size<span class="visually-hidden">: Short caption</span></a><span class="no" aria-hidden="true">2 / 2</span></figcaption>
             </figure>
         </section>
 
-        <!-- Gift shop: copy the NEXT project's homepage card here (art paths start ../../, href ../next-slug/). -->
-        <nav class="shop" aria-label="Next project">
-            <div class="stand">
-                <a href="../palace/" class="card" data-variant="regular" tabindex="-1" aria-hidden="true">
-                    <div class="card-art" style="--art: url('../../assets/images/cards/palace_reg.jpg'); --art-full: url('../../assets/images/cards/palace_full.jpg')"></div>
-                    <div class="card-head">
-                        <h3 class="card-title">The Palace of All Trades</h3>
-                        </div>
-                    <div class="card-type"><span class="card-type-label">Building - Mechanical Tower</span><span class="card-index">001</span></div>
-                    <div class="card-body">
-                        <p class="card-desc">A building designed to celebrate the labor of construction and the people who perform it.</p>
-                    </div>
-                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
-                </a>
-            </div>
-            <div>
-                <span class="label">Gift shop · next exhibition</span>
-                <h2>The Palace of All Trades</h2>
-                <p>A building designed to celebrate the labor of construction and the people who perform it.</p>
-                <a class="next-link" href="../palace/">Visit the next gallery →</a>
-            </div>
+        </div>
+
+        <!-- More projects: every other project's card, copied in from the homepage by
+             exhibition.js (so card changes only need making in index.html), then the way home. -->
+        <nav class="more" aria-labelledby="more-title">
+            <h2 id="more-title">More projects</h2>
+            <div class="more-cards" hidden></div>
+            <a class="home-return" href="../../#projects">Back home</a>
         </nav>
 
     </main>

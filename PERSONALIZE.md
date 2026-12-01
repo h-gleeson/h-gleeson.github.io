@@ -56,15 +56,15 @@ Optional later additions: a few symbols drawn by you, a process image with a cap
 
 ## Project galleries
 
-Project pages are laid out as an exhibition (`assets/css/exhibition.css`, `assets/js/exhibition.js`): the title and summary at the entrance, the description as wall text beside the details, a floor plan of numbered rooms, then one image per room with a museum label. The project's homepage card hangs half off the right edge beside the title (`.edge-card` at the top of `<main>`); hover or focus slides it in, and clicking it opens the card in a vitrine with a Regular / Full art switch. The next project's card waits in the gift shop at the end. When you change a project's card in `index.html`, copy the change into that project page's edge card and vitrine (`<dialog id="card-vitrine">`), and into the gift shop of the project before it.
+Project pages are laid out as an exhibition (`assets/css/exhibition.css`, `assets/js/exhibition.js`): the title and summary at the entrance, the description as wall text beside the details, a column of image numbers that stays on the left side of the screen while you scroll the images (a row along the top on phones; the one in view is filled in), then each image on its own with a label. The project's homepage card hangs half off the right edge beside the title (`.edge-card` at the top of `<main>`); hover or focus slides it in, and clicking it opens the card in a vitrine with a Regular / Full art switch. At the end, "More projects" shows every other project's card, copied in from the homepage when the page loads, and a link back home. When you change a project's card in `index.html`, copy the change into that project page's edge card and vitrine (`<dialog id="card-vitrine">`).
 
-Gallery images are written into each project page, one `<figure>` (a "room") per image, in the order shown. Nothing is guessed from filenames any more.
+Gallery images are written into each project page, one `<figure class="room">` per image, in the order shown. Nothing is guessed from filenames any more.
 
 To add or replace an image:
 
 1. Put the original in `projects/<name>/images/` (any size; it is never modified).
 2. Run `powershell -ExecutionPolicy Bypass -File tools/build-web-images.ps1`. It writes 800 px and 1600 px copies to `projects/<name>/images/web/` and prints the original's `width` and `height`. Photos become JPG; drawings stay PNG so linework stays crisp. If a PNG is really a photo or render, list it under `"photo"` in `tools/web-images.json` first.
-3. Add a room to the page, and a matching numbered link to the floor plan (`<nav class="plan">`):
+3. Add a `<figure>` inside `<div class="halls">`, and a matching numbered link to the image numbers (`<nav class="plan">`):
 
 ```html
 <figure class="project-figure room" id="room-8">
@@ -74,14 +74,14 @@ To add or replace an image:
          width="5400" height="3600"
          alt="Say what the image shows, for someone who cannot see it."
          loading="lazy" decoding="async">
-    <figcaption><span class="maker">Henry Gleeson</span><span class="med">2024</span><span class="work">Short caption.</span> <a href="images/NAME.png">Full size<span class="visually-hidden">: Short caption</span> (5400 × 3600, 1.2 MB)</a><span class="no" aria-hidden="true">ROOM 8 / 8</span></figcaption>
+    <figcaption><span class="maker">Henry Gleeson</span><span class="med">2024</span><span class="work">Short caption.</span> <a href="images/NAME.png">Full size<span class="visually-hidden">: Short caption</span> (5400 × 3600, 1.2 MB)</a><span class="no" aria-hidden="true">8 / 8</span></figcaption>
 </figure>
 ```
 
 - `width` and `height` are the **original's** pixel size. They let the page hold the right space before the image arrives.
 - Add `portrait` to the class (`class="project-figure portrait room"`) when the image is taller than it is wide.
-- The first room is the lead image. It has `class="project-figure project-lead room"` and `fetchpriority="high"` instead of `loading="lazy"`.
-- Update the `ROOM n / total` labels, the floor plan, and the "N rooms" count at the top when you add or remove a room.
+- The first image is the lead image. It has `class="project-figure project-lead room"` and `fetchpriority="high"` instead of `loading="lazy"`.
+- Update the `n / total` labels and the image numbers when you add or remove an image.
 - If the tool says "use the original as the large size", use the original file in place of the `-1600` entry, with its real width (for example `images/NAME.png 1717w`).
 - The "Full size" link always points at your untouched original.
 

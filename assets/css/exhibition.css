@@ -3,10 +3,10 @@
    (writing and experiment pages keep theme.css alone).
 
    The calm one. An exhibition wall (Narly for the show title, the only
-   loud thing), wall text and credits, a small floor plan that jumps
-   between rooms, then each image hung alone with a museum label. The
+   loud thing), wall text and credits, a row of image numbers that
+   follows you down the page, then each image hung alone with a label. The
    project's card hangs off the edge beside the title and opens a vitrine,
-   and the next project's card is in the gift shop at the end. Dark mode
+   and every other project's card waits at the end. Dark mode
    is the gallery after hours.
 
    The cards themselves come from cards.css, unchanged. */
@@ -17,10 +17,25 @@ body { background: var(--wall); }
 a { color: inherit; text-underline-offset: 4px; }
 a:hover { color: var(--orange); }
 
-/* ── The door (top strip) ───────────────────────────────── */
-.door { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding: 16px clamp(16px, 4vw, 48px); font: 0.8125rem var(--mono); color: var(--text-dim); }
-.door .where { letter-spacing: 0.08em; text-transform: uppercase; }
-.door .theme-controls { margin-left: auto; flex-direction: row; }
+/* ── The door (top strip) ───────────────────────────────────
+   Home on the left, MODE / MOTION on the right, set like the links in
+   the homepage's top bar (binder.css .site-bar): Narly, no capitals,
+   underline on hover. theme.js injects its own button styles, hence
+   the .door prefix on the toggles. */
+.door { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; padding: 10px clamp(16px, 4vw, 48px); }
+.door .theme-controls { margin-left: auto; flex-direction: row; align-items: center; gap: 0 6px; }
+.home-link,
+.door #theme-toggle,
+.door #motion-toggle {
+    display: inline-flex; align-items: center; gap: 0.3em; min-height: 2.75rem; padding: 0 6px;
+    font: 700 1rem/1 var(--narly); letter-spacing: 0.02em; text-transform: none;
+    color: var(--text); background: none; border: 0; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.home-link { margin-left: -6px; }
+.home-link:hover,
+.door #theme-toggle:hover,
+.door #motion-toggle:hover { color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
+.door #theme-toggle span, .door #motion-toggle span { color: var(--orange); }
 
 /* ── Entrance ───────────────────────────────────────────── */
 .entrance { max-width: 1100px; margin: 0 auto; padding: clamp(40px, 10vw, 140px) clamp(16px, 4vw, 48px) clamp(40px, 7vw, 90px); text-align: center; display: grid; justify-items: center; gap: 22px; }
@@ -33,7 +48,7 @@ a:hover { color: var(--orange); }
    Hangs half off the right edge of the page beside the title, tilted.
    Hover or focus slides it in; a click opens the vitrine. It scrolls away
    with the entrance, so the rooms stay clear. */
-html { overflow-x: clip; }   /* the card hangs off the page without a sideways scroll */
+html, body { overflow-x: clip; }   /* the card hangs off the page without a sideways scroll (html alone still let phones widen the page to fit it; clip, not hidden, keeps the sticky image numbers working) */
 main { position: relative; }   /* on wider screens the card is placed against <main>, so it reaches the page edge */
 .edge-card { position: absolute; right: 0; top: clamp(60px, 13vw, 170px); z-index: 2; }
 .card-spot {
@@ -62,12 +77,37 @@ main { position: relative; }   /* on wider screens the card is placed against <m
 .credits dd a { text-decoration: underline; text-decoration-color: var(--border-mid); }
 .wall-link { margin-top: 14px; }
 
-/* ── Floor plan ─────────────────────────────────────────── */
-.plan { max-width: 1100px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font: 0.75rem var(--mono); color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
-.plan ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--text-dim); }
-.plan a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; text-decoration: none; color: var(--text); border-right: 1px solid var(--text-dim); font-size: 0.8rem; }
-.plan li:last-child a { border-right: 0; }
-.plan a:hover, .plan a.is-here { background: var(--text-bright); color: var(--wall); }
+/* ── Image numbers ──────────────────────────────────────────
+   One square per image; the one you're looking at is filled in
+   (exhibition.js). A column down the left side of the page, held
+   halfway down the screen while the images go by, so any image is one
+   click away. .halls is two columns: the numbers, then the images; the
+   numbers let go after the last image. exhibition.js sets --n (how many
+   squares) so the column can centre itself; a column taller than the
+   screen scrolls. On a phone it turns into a row stuck to the top that
+   scrolls sideways (see Smaller screens). */
+.halls { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.halls > :not(.plan) { grid-column: 2; }
+.plan {
+    grid-column: 1; grid-row: 1 / span 2; align-self: start;
+    position: sticky; top: max(16px, calc(50vh - (var(--n, 0) * 2.75rem + 2px) / 2)); z-index: 3;
+    padding-left: clamp(16px, 4vw, 48px); pointer-events: none;
+}
+.plan ol {
+    pointer-events: auto; position: relative; list-style: none; display: flex; flex-direction: column;
+    max-height: calc(100vh - 32px); overflow: auto; scrollbar-width: none; overscroll-behavior: contain;
+    border: 1px solid var(--text-dim); background: var(--wall); font: 0.8rem var(--mono);
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.5);
+}
+.plan ol::-webkit-scrollbar { display: none; }
+.plan li { flex: none; }
+.plan a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; text-decoration: none; color: var(--text); border-bottom: 1px solid var(--text-dim); transition: background-color 0.25s ease, color 0.25s ease; }
+.plan li:last-child a { border-bottom: 0; }
+.plan a:hover { color: var(--orange); }
+.plan a.is-here { background: var(--text-bright); color: var(--wall); }
+.plan a:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; }
+:root.reduce-motion .plan a { transition: none; }
+@media (prefers-reduced-motion: reduce) { .plan a { transition: none; } }
 
 /* ── Rooms: one work each ───────────────────────────────── */
 .room { min-height: 92vh; display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 40px; align-items: center; max-width: 1400px; margin: 0 auto; padding: clamp(40px, 8vh, 90px) clamp(16px, 4vw, 48px); scroll-margin-top: 0; }
@@ -79,14 +119,21 @@ main { position: relative; }   /* on wider screens the card is placed against <m
 .room figcaption .no { font: 0.72rem var(--mono); letter-spacing: 0.1em; color: var(--text-dim); margin-top: 8px; }
 .room figcaption a { font: 0.8125rem var(--mono); color: var(--text-bright); padding: 6px 0; }
 
-/* ── Gift shop (next project) ───────────────────────────── */
-.shop { max-width: 1100px; margin: 20px auto 0; padding: 50px clamp(16px, 4vw, 48px) 60px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 30px 50px; align-items: center; }
-.shop .label { font: 0.75rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
-.shop h2 { font: 700 clamp(1.6rem, 3vw, 2.4rem)/1 var(--narly); color: var(--text-bright); margin: 8px 0 12px; }
-.shop p { line-height: 1.6; max-width: 32rem; }
-.shop .next-link { display: inline-flex; margin-top: 14px; min-height: 2.75rem; align-items: center; font-size: 1.1rem; color: var(--text-bright); }
-.stand { display: grid; justify-items: center; gap: 0; }
-.stand::after { content: ''; width: 70%; height: 10px; background: var(--rule); border-radius: 2px; margin-top: -2px; }
+/* ── More projects (end of the page) ────────────────────────
+   Every other project's card in one row, small, copied in from the
+   homepage by exhibition.js, then the way home. Without the cards (no
+   script, or the homepage didn't load) it's just the heading and Home. */
+.more { max-width: 1100px; margin: 20px auto 0; padding: 50px clamp(16px, 4vw, 48px) 70px; border-top: 1px solid var(--rule); display: grid; justify-items: center; gap: 28px; text-align: center; }
+.more h2 { font: 700 clamp(1.6rem, 3vw, 2.4rem)/1 var(--narly); color: var(--text-bright); }
+.more-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.more-cards[hidden] { display: none; }
+.more-cards .card { zoom: 0.52; transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease; }
+.more-cards .card:hover, .more-cards .card:focus-visible { translate: 0 -12px; }
+:root.reduce-motion .more-cards .card { transition: none; }
+@media (prefers-reduced-motion: reduce) { .more-cards .card { transition: none; } }
+.home-return { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; padding: 0 6px; font: 700 1.1rem/1 var(--narly); letter-spacing: 0.02em; color: var(--text); text-decoration: none; }
+.home-return::before { content: '←'; color: var(--orange); font-family: var(--sans); }
+.home-return:hover { color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── Vitrine: the project's card, up close ──────────────── */
 .vitrine {
@@ -131,17 +178,24 @@ html:has(.vitrine[open]) { overflow: hidden; }
     .card-spot:hover, .card-spot:focus-visible { transform: translateX(-8%) rotate(-3deg); }
     .entrance .project-summary { padding: 0 40px; }
     .wall-text { grid-template-columns: 1fr; }
-    .room { grid-template-columns: 1fr; min-height: 0; gap: 16px; padding: 34px 14px; }
+    /* The image numbers: a row stuck to the top, scrolling sideways */
+    .halls { display: block; }
+    .plan { top: 0; padding: 8px 16px 0; }
+    .plan ol { display: inline-flex; flex-direction: row; max-width: 100%; max-height: none; }
+    .plan a { border-bottom: 0; border-right: 1px solid var(--text-dim); }
+    .plan li:last-child a { border-right: 0; }
+    .room { grid-template-columns: 1fr; min-height: 0; gap: 16px; padding: 34px 14px; scroll-margin-top: 30px; }   /* clears the image numbers */
     .project-figure.room > img { max-height: none; width: 100%; }
     .project-figure.room.portrait > img { max-height: 85vh; width: auto; }
     .room figcaption { align-self: start; }
-    .shop { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .more-cards { gap: 14px; }
+    .more-cards .card { zoom: 0.45; }
 }
 @media (max-width: 700px) {
     .vitrine-case { grid-template-columns: 1fr; justify-items: center; gap: 18px; padding: 52px 16px 18px; }
     .vitrine-label { width: 100%; }
 }
-@media (max-width: 520px) {
-    .door .where { display: none; }
-    .door .theme-controls { flex-direction: column; gap: 3px; }
+@media (max-width: 380px) {
+    .door .theme-controls { gap: 0; }
+    .door #theme-toggle, .door #motion-toggle { font-size: 0.9rem; padding: 0 4px; }
 }
