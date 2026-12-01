@@ -139,7 +139,9 @@
     transform: translateY(0) scale(0.9);
     transform-origin: bottom center;
     opacity: 1;
-    transition: transform 0.38s cubic-bezier(.2,.7,.25,1),
+    /* a little overshoot, so a card pops up when it's picked */
+    transition: transform 0.46s cubic-bezier(.34,1.45,.55,1),
+                translate 0.3s cubic-bezier(.34,1.45,.55,1),
                 opacity 0.38s ease,
                 border-color 0.3s ease,
                 box-shadow 0.38s ease;
@@ -450,47 +452,129 @@
 }
 .card.full-art .card-rarity { display: block; }
 
+/* ── Card back ─────────────────────────────────────────────────────
+   cards.js puts the back (.card-back, an inline SVG) inside every card.
+   It sits over the face, hidden, and only shows while the card is turned
+   over. A turn is the standalone `rotate: y` property, so it stacks on the
+   card's own transform (raised, tilted) instead of fighting it. Each turn
+   passes edge-on at 90°, jumps to -90° (invisible, edge-on) and comes
+   round, so the back never shows mirrored; the back switches on or off at
+   that same edge-on moment. */
+
+.card-back {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    background: #0B0B0B;
+}
+.card-back svg { display: block; width: 100%; height: 100%; }
+
+/* back on until the card turns edge-on, then off */
+@keyframes back-then-face { 0%, 55% { opacity: 1; } 55.01%, 100% { opacity: 0; } }
+
+/* Face down → face up (the pack, the vitrine). cards.js: SiteCards.reveal() */
+.card.is-revealing { animation: card-reveal 0.7s both; }
+.card.is-revealing .card-back { animation: back-then-face 0.7s both; }
+@keyframes card-reveal {
+    0%     { rotate: y 0deg; animation-timing-function: linear; }
+    25%    { rotate: y 0deg; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    55%    { rotate: y 90deg; animation-timing-function: step-end; }
+    55.01% { rotate: y -90deg; animation-timing-function: cubic-bezier(.2, .9, .3, 1.25); }
+    100%   { rotate: y 0deg; }
+}
+
+/* A full turn, over to the back and round again. SiteCards.turn() */
+.card.is-turning { animation: card-turn 0.82s both; }
+.card.is-turning .card-back { animation: back-midway 0.82s both; }
+@keyframes card-turn {
+    0%     { rotate: y 0deg; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    25%    { rotate: y 90deg; animation-timing-function: step-end; }
+    25.01% { rotate: y -90deg; animation-timing-function: cubic-bezier(.1, .6, .4, 1); }
+    50%    { rotate: y 0deg; scale: 1.04; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    75%    { rotate: y 90deg; scale: 1; animation-timing-function: step-end; }
+    75.01% { rotate: y -90deg; animation-timing-function: cubic-bezier(.2, .9, .3, 1.25); }
+    100%   { rotate: y 0deg; }
+}
+@keyframes back-midway { 0%, 25% { opacity: 0; } 25.01%, 75% { opacity: 1; } 75.01%, 100% { opacity: 0; } }
+
+/* ── Glare: a soft light that follows the pointer on the raised card ─ */
+
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 20%),
+        rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 30%, transparent 55%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+.card.is-active:hover::after,
+.vitrine-stage:hover .card::after { opacity: 1; }
+
+/* ── Idle float: the raised card bobs gently while it waits ─────────── */
+
+/* Only with motion on, and never while the rail is dealing or collapsing
+   (those animations own the card then). */
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .card-rail:not(.is-grid):not(.is-dealing):not(.is-collapsing) .card.is-active {
+        animation: card-float 4.2s ease-in-out 0.4s infinite;
+    }
+    /* Not picked yet: a small lift on hover, an invitation to pick it. */
+    :root:not(.reduce-motion) .card-rail:not(.is-grid) .card:not(.is-active):hover { translate: 0 -6px; }
+}
+@keyframes card-float { 50% { translate: 0 -5px; } }
+
 /* ── Deal-in animation ─────────────────────────────────────────────
-   Runs when a section opens. Only a `from` keyframe, so each card
-   settles into whatever state it already has (raised if active,
-   dimmed otherwise). Uses the standalone translate/rotate properties
-   so it stacks on top of the card's own transform instead of fighting it. */
+   Runs when a section opens: each card drops in face down, lands, then
+   turns face up with a small wobble. No end state, so each card settles
+   into whatever it already is (raised if active, dimmed otherwise).
+   Uses the standalone translate/rotate properties so it stacks on top of
+   the card's own transform. Duration is DEAL_DURATION in cards.js. */
 
 .card-rail.is-dealing .card {
-    animation: card-drop 0.62s cubic-bezier(.3, 1.35, .55, 1) backwards;
+    animation: card-deal 1.05s both;
+    animation-delay: var(--deal-delay, 0ms);
+}
+.card-rail.is-dealing .card .card-back {
+    animation: back-then-face 1.05s both;
     animation-delay: var(--deal-delay, 0ms);
 }
 
-@keyframes card-drop {
-    from {
-        translate: 0 -150px;
-        rotate: -5deg;
-        opacity: 0;
-    }
+@keyframes card-deal {
+    0%     { translate: 0 -150px; opacity: 0; rotate: y 0deg; animation-timing-function: cubic-bezier(.3, 1.35, .55, 1); }
+    38%    { translate: 0 0; opacity: 1; rotate: y 0deg; animation-timing-function: linear; }
+    44%    { rotate: y 0deg; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    55%    { rotate: y 90deg; animation-timing-function: step-end; }
+    55.01% { rotate: y -90deg; animation-timing-function: cubic-bezier(.2, .9, .3, 1.3); }
+    100%   { translate: 0 0; opacity: 1; rotate: y 0deg; }
 }
 
-/* Collapse: the reverse. Only a `to` keyframe, and `forwards` holds the
-   cards out of sight until the section actually closes. */
+/* Collapse: the reverse. Each card turns face down, then lifts away;
+   `forwards` holds it out of sight until the section actually closes.
+   Duration is COLLAPSE_DURATION in cards.js. */
 .card-rail.is-collapsing .card {
-    animation: card-lift 0.46s cubic-bezier(.4, 0, 1, 1) forwards;
+    animation: card-lift 0.72s forwards;
     animation-delay: var(--deal-delay, 0ms);
     pointer-events: none;
 }
+.card-rail.is-collapsing .card .card-back {
+    animation: face-then-back 0.72s forwards;
+    animation-delay: var(--deal-delay, 0ms);
+}
+@keyframes face-then-back { 0%, 22% { opacity: 0; } 22.01%, 100% { opacity: 1; } }
 
 @keyframes card-lift {
-    0% {
-        translate: 0 0;
-        rotate: 0deg;
-        opacity: 1;
-    }
-    45% {
-        opacity: 1;
-    }
-    100% {
-        translate: 0 -150px;
-        rotate: 5deg;
-        opacity: 0;
-    }
+    0%     { translate: 0 0; rotate: y 0deg; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    22%    { rotate: y 90deg; animation-timing-function: step-end; }
+    22.01% { rotate: y -90deg; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+    45%    { translate: 0 0; rotate: y 0deg; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+    100%   { translate: 0 -150px; rotate: y 0deg; opacity: 0; }
 }
 
 /* ── Rail HUD (counter, title, controls) ───────────────────────────── */
@@ -569,14 +653,20 @@
 
 @media (prefers-reduced-motion: reduce) {
     .card, .card-rail { transition: none; scroll-behavior: auto; }
-    .card-rail.is-dealing .card,
-    .card-rail.is-collapsing .card { animation: none; }
+    .card, .card-rail .card, .card .card-back,
+    .card-rail.is-dealing .card, .card-rail.is-dealing .card .card-back,
+    .card-rail.is-collapsing .card, .card-rail.is-collapsing .card .card-back { animation: none; }
     .card.full-art .holo { animation: none; }
 }
 :root.reduce-motion .card,
 :root.reduce-motion .card-rail { transition: none; scroll-behavior: auto; }
+:root.reduce-motion .card,
+:root.reduce-motion .card-rail .card,
+:root.reduce-motion .card .card-back,
 :root.reduce-motion .card-rail.is-dealing .card,
-:root.reduce-motion .card-rail.is-collapsing .card { animation: none; }
+:root.reduce-motion .card-rail.is-dealing .card .card-back,
+:root.reduce-motion .card-rail.is-collapsing .card,
+:root.reduce-motion .card-rail.is-collapsing .card .card-back { animation: none; }
 :root.reduce-motion .card.full-art .holo { animation: none; }
 
 /* ── Light mode tweaks ─────────────────────────────────────────────── */

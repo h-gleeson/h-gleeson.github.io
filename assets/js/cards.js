@@ -26,6 +26,74 @@
             window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     }
 
+    /* ── Card back ─────────────────────────────────────────────────────
+       One back for the whole set: the HG index corners, a giant cropped G,
+       the name beside it and what's in the deck. Drawn at 250 × 350 (the
+       cards' 5:7) and inlined so it can use the page's fonts. Every card
+       gets a copy (.card-back, hidden); it only shows while the card is
+       turned over, in the animations below and in cards.css. */
+    var BACK_SVG = (function () {
+        var INK = '#0B0B0B', CREAM = '#F4F1EA';
+        var SANS = 'font-family="\'Space Grotesk\', sans-serif"';
+        var CUSP = 'font-family="p22-cusp-round, \'Space Grotesk\', sans-serif"';
+        var idx = '<text x="16" y="39" ' + CUSP + ' font-size="24" fill="' + CREAM + '">HG</text>';
+        var words = ['architecture', 'drawings', 'models', 'maps', 'experiments'].map(function (w, i) {
+            return '<text x="16" y="' + (290 + i * 8.4).toFixed(1) + '" ' + SANS + ' font-size="6.8" fill="#6F6F6F">' + w + '</text>';
+        }).join('');
+        return '<svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" focusable="false">' +
+            '<rect width="250" height="350" fill="' + INK + '"/>' +
+            '<text x="34" y="262" ' + SANS + ' font-weight="700" font-size="380" letter-spacing="-10" fill="' + CREAM + '">G</text>' +
+            '<text transform="translate(44 142) rotate(-90)" text-anchor="middle" ' + SANS + ' font-size="13" font-weight="600" letter-spacing="0.3" fill="' + CREAM + '">Henry Gleeson</text>' +
+            idx + '<g transform="rotate(180 125 175)">' + idx + '</g>' + words +
+            '<path d="M16 334H180" stroke="#4A4A4A" stroke-width="0.8"/><circle cx="98" cy="334" r="2" fill="' + CREAM + '"/>' +
+            '</svg>';
+    })();
+
+    function addBack(card) {
+        if (card.querySelector(':scope > .card-back')) return;
+        var back = document.createElement('div');
+        back.className = 'card-back';
+        back.setAttribute('aria-hidden', 'true');
+        back.innerHTML = BACK_SVG;
+        card.appendChild(back);
+    }
+
+    /* Restart a one-shot animation class, removing it once it has run. */
+    function play(card, cls, ms) {
+        card.classList.remove(cls);
+        void card.offsetWidth;
+        card.classList.add(cls);
+        clearTimeout(card['_t' + cls]);
+        card['_t' + cls] = setTimeout(function () { card.classList.remove(cls); }, ms + 60);
+    }
+
+    /* Keep in step with the durations in cards.css (.is-revealing, .is-turning). */
+    var REVEAL_MS = 700, TURN_MS = 820;
+
+    /* Face down → face up: the card shows its back, then turns over. */
+    function reveal(card) {
+        if (motionOff()) return;
+        addBack(card);
+        play(card, 'is-revealing', REVEAL_MS);
+    }
+
+    /* A full turn: over to the back and round to the front again.
+       `change` runs while the back is showing, so a swap (like Regular →
+       Full art) happens out of sight. */
+    function turn(card, change) {
+        if (motionOff()) { if (change) change(); return; }
+        addBack(card);
+        play(card, 'is-turning', TURN_MS);
+        if (change) setTimeout(change, TURN_MS / 2);
+    }
+
+    /* Pointer position for the glare (--gx / --gy, in % of the card). */
+    function glare(card, e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        card.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }
+
     /* ── Rarity roll ───────────────────────────────────────────────── */
 
     function makeFullArt(card) {
@@ -200,6 +268,7 @@
             card.addEventListener('pointermove', function (e) {
                 if (e.pointerType === 'touch' || grid || motionOff()) return;
                 if (!card.classList.contains('is-active')) return;
+                glare(card, e);
                 var r = card.getBoundingClientRect();
                 var px = (e.clientX - r.left) / r.width - 0.5;
                 var py = (e.clientY - r.top) / r.height - 0.5;
@@ -277,9 +346,11 @@
             hud.appendChild(live);
         }
 
-        /* ── Deal: cards drop in one by one when the rail is revealed.
-           The active card lands first, the rest follow left to right. */
+        /* ── Deal: cards drop in face down one by one when the rail is
+           revealed, then each turns face up. The active card lands first,
+           the rest follow left to right. */
         var DEAL_STAGGER = 75;   // ms between cards
+        var DEAL_DURATION = 1050;   // keep in step with card-deal in cards.css
         var dealTimer = null;
 
         function deal() {
@@ -297,14 +368,14 @@
             clearTimeout(dealTimer);
             dealTimer = setTimeout(function () {
                 rail.classList.remove('is-dealing');
-            }, order.length * DEAL_STAGGER + 800);
+            }, order.length * DEAL_STAGGER + DEAL_DURATION + 50);
         }
 
-        /* ── Collapse: the reverse of the deal. Cards lift back up into
-           the tab right to left, the active card leaving last, and only
-           then does the <details> actually close. */
+        /* ── Collapse: the reverse of the deal. Cards turn face down and
+           lift back up into the tab right to left, the active card leaving
+           last, and only then does the <details> actually close. */
         var COLLAPSE_STAGGER = 45;
-        var COLLAPSE_DURATION = 460;
+        var COLLAPSE_DURATION = 720;   // keep in step with card-lift in cards.css
         var WRAP_LEAD = 160;   // ms the cards get moving before the tab starts closing
         var collapsing = false;
 
@@ -474,9 +545,13 @@
     }
 
     // shared with the card workshop (experiments/cards/)
-    window.SiteCards = { fitScale: fitScale, FIT_MIN: FIT_MIN, makeFullArt: makeFullArt };
+    window.SiteCards = {
+        fitScale: fitScale, FIT_MIN: FIT_MIN, makeFullArt: makeFullArt,
+        addBack: addBack, reveal: reveal, turn: turn, glare: glare
+    };
 
     document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.card').forEach(addBack);
         resolveArt();
         fitText();
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);

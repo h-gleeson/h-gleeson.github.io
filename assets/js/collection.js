@@ -1,17 +1,14 @@
 /* ── Your collection ──────────────────────────────────────────────────
    Remembers, in this browser only (localStorage "seen-cards"), which
-   cards' pages a visitor has opened, so the homepage binder can tick
-   them off.
+   cards' pages a visitor has opened, so the checklist under
+   "My collection" in the top bar can tick them off.
 
    • Any page that loads this script counts as opened (project pages do).
    • On the homepage it also:
        – builds the checklist (#checklist) from the cards in the rails, so
          adding a card to index.html adds it to the checklist too;
-       – fills the progress bar (#progress, #progress-text) for #projects;
        – ticks a card off when its card, checklist line or any other link
-         to it is clicked;
-       – makes every [data-rip] button open the pack, by pressing the real
-         #rip-pack trigger (and shows them only when pack.js shows it).
+         to it is clicked.
    Pages are keyed by their path from the site root, e.g. "projects/palace". */
 
 (function () {
@@ -60,8 +57,7 @@
                     href: card.getAttribute('href'),
                     num: s[1] + (index ? index.textContent.trim() : ''),
                     title: title ? title.textContent.trim() : '',
-                    kind: s[2],
-                    project: s[0] === 'projects'
+                    kind: s[2]
                 });
             });
         });
@@ -77,17 +73,12 @@
                     '<span class="cl-kind">' + esc(r.kind) + '</span></a></li>';
             }).join('');
 
-            var projects = rows.filter(function (r) { return r.project; });
             var opened = rows.filter(has).length;
             var count = document.getElementById('checklist-count');
             if (count) count.textContent = opened + ' / ' + rows.length + ' opened';
             var badge = document.getElementById('collection-count');
             if (badge) badge.innerHTML = '<span aria-hidden="true">' + opened + '/' + rows.length + '</span>' +
                 '<span class="visually-hidden">, ' + opened + ' of ' + rows.length + ' opened</span>';
-            var bar = document.getElementById('progress');
-            if (bar) bar.innerHTML = projects.map(function (r) { return '<i' + (has(r) ? ' class="on"' : '') + '></i>'; }).join('');
-            var text = document.getElementById('progress-text');
-            if (text) text.innerHTML = '<b>' + projects.filter(has).length + '</b> of ' + projects.length + ' projects opened';
         }
         render();
         // Coming back with the browser's Back button shows the page from
@@ -100,18 +91,6 @@
             var k = keyOf(a.getAttribute('href'));
             if (rows.some(function (r) { return r.key === k; })) mark(k);
         });
-    }
-
-    function initRip() {
-        var trigger = document.getElementById('rip-pack');
-        var extras = document.querySelectorAll('[data-rip]');
-        if (!trigger || !extras.length) return;
-        extras.forEach(function (b) {
-            b.addEventListener('click', function () { if (!trigger.hidden) trigger.click(); });
-        });
-        var sync = function () { extras.forEach(function (b) { b.hidden = trigger.hidden; }); };
-        sync();
-        if (window.MutationObserver) new MutationObserver(sync).observe(trigger, { attributes: true, attributeFilter: ['hidden'] });
     }
 
     /* "My collection" in the top bar: shows / hides the checklist panel.
@@ -138,7 +117,7 @@
         window.addEventListener('pageshow', function (e) { if (e.persisted) set(false); });
     }
 
-    function init() { initHome(); initDropdown(); initRip(); }
+    function init() { initHome(); initDropdown(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();

@@ -46,7 +46,9 @@ Open `experiments/cards/index.html` (also linked under Experiments on the homepa
 
 The cards use a 5:7 portrait ratio (280 × 392px at the default text size). They are sized in `rem`, so they grow when a visitor enlarges text, and a card gets taller rather than cutting off its description. A 1000 × 1400 design is a convenient starting size. Regular cards hold the title, an image window, one ruled line with the category and collection number, a short description, and a footer. Full-art variants place the title on a dark plate and the text on one dark panel over a full-bleed image, so the words stay readable over any artwork in both colour modes.
 
-Keep text on separate layers from your artwork so titles and descriptions can remain selectable, accessible HTML. Leave room for two-line titles. If you make a frame, export it with a transparent center; a matching back is optional and is not displayed yet.
+Keep text on separate layers from your artwork so titles and descriptions can remain selectable, accessible HTML. Leave room for two-line titles. If you make a frame, export it with a transparent center.
+
+Every card shares one back: black, a giant cropped G, your name beside it, HG index corners and a short list (architecture, drawings, models, maps, experiments). It is drawn in `assets/js/cards.js` (`BACK_SVG`) and only shows while a card is turning over: when a section deals its cards, when a section closes, when a pack card is revealed, and in a project page's vitrine (opening it, and switching Regular / Full art). The animations are in `assets/css/cards.css` under "Card back", "Glare", "Idle float" and "Deal-in animation", and they all stop with MOTION: OFF.
 
 The existing image assets are in `assets/images/cards/`. Card styling lives in `assets/css/cards.css`; the surrounding homepage (the collector's binder) is styled in `assets/css/binder.css`, and its checklist is built by `assets/js/collection.js`. The dealing, tilt, random full-art behavior, Prev / Next buttons and the "View all cards" grid are in `assets/js/cards.js`.
 
@@ -54,7 +56,7 @@ Optional later additions: a few symbols drawn by you, a process image with a cap
 
 ## Project galleries
 
-Project pages are laid out as an exhibition (`assets/css/exhibition.css`, `assets/js/exhibition.js`): the title and summary at the entrance, the description as wall text beside the details, a floor plan of numbered rooms, then one image per room with a museum label. **View the card** opens the project's homepage card in a vitrine, with a Regular / Full art switch, and the next project's card waits in the gift shop at the end. When you change a project's card in `index.html`, copy the change into that project page's vitrine (`<dialog id="card-vitrine">`) and into the gift shop of the project before it.
+Project pages are laid out as an exhibition (`assets/css/exhibition.css`, `assets/js/exhibition.js`): the title and summary at the entrance, the description as wall text beside the details, a floor plan of numbered rooms, then one image per room with a museum label. The project's homepage card hangs half off the right edge beside the title (`.edge-card` at the top of `<main>`); hover or focus slides it in, and clicking it opens the card in a vitrine with a Regular / Full art switch. The next project's card waits in the gift shop at the end. When you change a project's card in `index.html`, copy the change into that project page's edge card and vitrine (`<dialog id="card-vitrine">`), and into the gift shop of the project before it.
 
 Gallery images are written into each project page, one `<figure>` (a "room") per image, in the order shown. Nothing is guessed from filenames any more.
 

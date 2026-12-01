@@ -110,47 +110,15 @@ section { scroll-margin-top: 20px; }
 }
 .collection-panel[hidden] { display: none; }
 /* ── Set header ─────────────────────────────────────────── */
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 36px; padding: 48px 0 44px; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); align-items: end; gap: 20px 48px; padding: 48px 0 44px; }
 .hero-kicker { font: 700 0.85rem/1.2 var(--gravel); letter-spacing: 0.08em; color: var(--orange); margin-bottom: 16px; }
 /* The name: Space Grotesk, tight and heavy, with a light Gleeson (quiet, so the cards stay loud) */
-.hero h1 { font: 600 clamp(3.2rem, 9.4vw, 8rem)/0.9 var(--sans); color: var(--text-bright); letter-spacing: -0.065em; margin-bottom: 26px; }
+.hero h1 { font: 600 clamp(3.2rem, 9.4vw, 8rem)/0.9 var(--sans); color: var(--text-bright); letter-spacing: -0.065em; }
 .hero h1 em { font: 300 1em/0.9 var(--sans); font-style: normal; display: block; color: var(--orange); letter-spacing: -0.06em; }
+/* The intro sits beside the name, level with the foot of "Gleeson", behind a foil rule */
+.hero-intro { padding: 0 0 0.4em 20px; border-left: 2px solid var(--foil-a); }
 .intro-text { font-size: clamp(1.05rem, 1.5vw, 1.2rem); max-width: 34rem; line-height: 1.6; }
 .intro-text + .intro-text { margin-top: 10px; }
-.set-line { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
-.set-line li { font: 0.8125rem var(--mono); color: var(--text-dim); border: 1px solid var(--border-mid); padding: 5px 9px; border-radius: 999px; }
-.set-line b { color: var(--text-bright); font-weight: 400; }
-
-/* Collection box (right of the set header) */
-.collection {
-    align-self: center; position: relative; overflow: hidden;
-    border: 2px solid var(--foil-a); border-radius: 14px; padding: 22px 22px 24px;
-    background: var(--page);
-    display: grid; gap: 14px;
-}
-/* foil sweep, printed as a dither so it stays "techy" */
-.collection::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.22;
-    background: linear-gradient(115deg, transparent 15%, var(--foil-a) 35%, var(--foil-b) 50%, transparent 70%);
-    -webkit-mask: conic-gradient(at 1px 1px, transparent 75%, #000 0) 0 0 / 3px 3px;
-            mask: conic-gradient(at 1px 1px, transparent 75%, #000 0) 0 0 / 3px 3px;
-}
-.collection > * { position: relative; }
-.collection h2 { font: 700 1.5rem/1 var(--narly); color: var(--text-bright); }
-.collection p { font-size: 0.95rem; line-height: 1.5; }
-.progress { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-.progress i { height: 18px; border: 2px solid var(--foil-a); border-radius: 3px; }
-.progress i.on { background: var(--foil-a); }
-.progress-text { font: 700 0.95rem var(--gravel); color: var(--text-bright); }
-.progress-text b { color: var(--orange); }
-.big-rip {
-    justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
-    padding: 10px 18px; border: 2px solid var(--text-bright); border-radius: 999px; cursor: pointer;
-    background: var(--accent); color: var(--on-accent); font: 400 1.3rem/1 var(--cusp-round-slant); letter-spacing: 0.07em; text-transform: uppercase;
-    box-shadow: 3px 3px 0 var(--text-bright);
-}
-.big-rip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--text-bright); }
-.big-rip[hidden] { display: none; }
 
 /* ── Binder pages ───────────────────────────────────────── */
 .page { position: relative; margin-bottom: 30px; }
@@ -226,7 +194,8 @@ section { scroll-margin-top: 20px; }
 
 /* ── Smaller screens ────────────────────────────────────── */
 @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding: 30px 0 30px; gap: 26px; }
+    .hero { grid-template-columns: 1fr; padding: 30px 0 30px; gap: 22px; }
+    .hero-intro { padding-bottom: 0; }
 }
 @media (max-width: 1180px) {
     /* Not enough room for one row: HG, the pack (centred) and MODE / MOTION

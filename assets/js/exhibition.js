@@ -2,10 +2,10 @@
    Load after cards.js. Three small jobs:
 
    1. Floor plan: highlights the room you're standing in.
-   2. Vitrine: "View the card" opens the project's own card in a dialog,
-      with a Regular / Full art switch and the same pointer tilt the
-      homepage gives its raised card. Closes with ×, Esc or a click
-      outside; focus goes back to the button.
+   2. Vitrine: the card hanging off the page edge (.card-spot) opens the
+      project's own card in a dialog, with a Regular / Full art switch and
+      the same pointer tilt the homepage gives its raised card. Closes
+      with ×, Esc or a click outside; focus goes back to the edge card.
    3. Card text: the homepage shrinks the text on every card by the same
       amount so the longest one fits (cards.js). To match it exactly,
       this reads the homepage's cards and runs the same measurement
@@ -39,31 +39,45 @@
 
     /* 2 ── Vitrine */
     function initVitrine() {
-        var open = document.querySelector('.see-card');
+        var open = document.querySelector('.card-spot');
         var dialog = document.getElementById('card-vitrine');
         if (!open || !dialog || typeof dialog.showModal !== 'function') return;
         var card = dialog.querySelector('.card');
         var stage = dialog.querySelector('.vitrine-stage');
         open.hidden = false;
 
-        open.addEventListener('click', function () { dialog.showModal(); });
+        // The card arrives face down and turns over.
+        open.addEventListener('click', function () {
+            dialog.showModal();
+            if (window.SiteCards) window.SiteCards.reveal(card);
+        });
+        // The edge card is a <div role="button">: Enter and Space press it too.
+        open.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open.click(); }
+        });
         dialog.querySelector('.vitrine-close').addEventListener('click', function () { dialog.close(); });
         // A click on the backdrop lands on the <dialog> itself.
         dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
-        dialog.addEventListener('close', function () { card.style.transform = ''; open.focus(); });
+        dialog.addEventListener('close', function () { card.style.transform = ''; open.focus({ preventScroll: true }); });
 
         var buttons = dialog.querySelectorAll('.variant button');
         buttons.forEach(function (b) {
             b.addEventListener('click', function () {
                 var full = b.getAttribute('data-v') === 'full';
-                if (full && window.SiteCards) window.SiteCards.makeFullArt(card);
-                else card.classList.remove('full-art');
+                if (full === card.classList.contains('full-art')) return;
                 buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+                // The card turns all the way round; the variant swaps while its back is showing.
+                var swap = function () {
+                    if (full && window.SiteCards) window.SiteCards.makeFullArt(card);
+                    else card.classList.remove('full-art');
+                };
+                if (window.SiteCards) window.SiteCards.turn(card, swap); else swap();
             });
         });
 
         stage.addEventListener('pointermove', function (e) {
             if (e.pointerType === 'touch' || motionOff()) return;
+            if (window.SiteCards) window.SiteCards.glare(card, e);
             var r = card.getBoundingClientRect();
             var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
             card.style.transform = 'rotateY(' + (px * 9).toFixed(2) + 'deg) rotateX(' + (-py * 9).toFixed(2) + 'deg)';

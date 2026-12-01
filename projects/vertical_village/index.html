@@ -40,13 +40,29 @@
 
     <main id="main">
 
-        <!-- Entrance: kicker, title, place and year, summary, and the card. -->
+        <!-- Entrance: kicker, title, place and year, and summary. -->
         <header class="entrance">
             <p class="project-kicker">Building — Community center</p>
             <h1 class="project-heading">Vertical Village</h1>
             <p class="dates">Columbus, OH · 2023</p>
             <p class="project-summary">A community center with an emphasis on its makerspace and public programs.</p>
-            <button type="button" class="see-card" aria-haspopup="dialog" aria-controls="card-vitrine" hidden><span class="see-card-icon" aria-hidden="true"></span>View the card <span class="no" aria-hidden="true">004 / 007</span></button>
+            <!-- The card: hangs off the right edge of the page and slides in on hover;
+                 it opens the vitrine below. Shown by exhibition.js. -->
+            <div class="edge-card">
+                <div class="card-spot" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="card-vitrine" aria-label="View the card for Vertical Village, card 004 of 007" hidden>
+                    <div class="card" data-variant="regular" aria-hidden="true">
+                        <div class="card-art" style="--art: url('../../assets/images/cards/vertical_village_reg.jpg'); --art-full: url('../../assets/images/cards/vertical_village_full.jpg')"></div>
+                        <div class="card-head">
+                            <p class="card-title">Vertical Village</p>
+                            </div>
+                        <div class="card-type"><span class="card-type-label">Building — Community Center</span><span class="card-index">004</span></div>
+                        <div class="card-body">
+                            <p class="card-desc">A community center with an emphasis on its makerspace and public programs.</p>
+                        </div>
+                        <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                    </div>
+                </div>
+            </div>
         </header>
 
         <!-- Wall text (the description) and credits (the details). -->
@@ -157,7 +173,7 @@
 
     </main>
 
-    <!-- The vitrine: this project's homepage card, opened by "View the card". -->
+    <!-- The vitrine: this project's homepage card, opened by the card at the edge. -->
     <dialog class="vitrine" id="card-vitrine" aria-label="The card for Vertical Village">
         <div class="vitrine-case">
             <button type="button" class="vitrine-close" aria-label="Close">×</button>

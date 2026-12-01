@@ -51,7 +51,7 @@ Checked in headless Edge on 2026-11-28: every homepage and project layout, in da
 
 ## Fonts (kit `ywv5zti`)
 
-`card-backs.html` has eight card-back designs (flip them, deal them on a table, download print SVGs). `name-options.html` has the homepage name options.
+`name-options.html` has the homepage name options.
 
 `fonts.html` shows all nine. Notes from building with them:
 

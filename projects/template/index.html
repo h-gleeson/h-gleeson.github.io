@@ -52,7 +52,23 @@
             <h1 class="project-heading">Project Name</h1>
             <p class="dates">City, Country · YYYY</p>
             <p class="project-summary">One-sentence description of the project.</p>
-            <button type="button" class="see-card" aria-haspopup="dialog" aria-controls="card-vitrine" hidden><span class="see-card-icon" aria-hidden="true"></span>View the card <span class="no" aria-hidden="true">008 / 008</span></button>
+            <!-- The card: hangs off the right edge of the page and slides in on hover;
+                 it opens the vitrine below. Shown by exhibition.js. -->
+            <div class="edge-card">
+                <div class="card-spot" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="card-vitrine" aria-label="View the card for Project Name, card 008 of 008" hidden>
+                    <div class="card" data-variant="regular" aria-hidden="true">
+                        <div class="card-art" style="--art: url('images/web/template_1-800.jpg')"></div>
+                        <div class="card-head">
+                            <p class="card-title">Project Name</p>
+                            </div>
+                        <div class="card-type"><span class="card-type-label">Category - Kind</span><span class="card-index">008</span></div>
+                        <div class="card-body">
+                            <p class="card-desc">One-sentence description of the project.</p>
+                        </div>
+                        <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                    </div>
+                </div>
+            </div>
         </header>
 
         <!-- Wall text (the description) and credits (the details). -->

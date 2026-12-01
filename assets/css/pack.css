@@ -190,7 +190,7 @@ html:has(.pack-dialog[open]) { overflow: hidden; }
     position: absolute; width: 16px; height: 22px; opacity: 0;
     background: var(--orange);
     clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 59%, 50% 100%, 39% 62%, 0 50%, 39% 40%);
-    animation: full-art-glint .94s ease-out var(--delay) both;
+    animation: full-art-glint .94s ease-out calc(var(--delay) + .4s) both;   /* after the card turns face up */
 }
 .pack-sparkles i:nth-child(3n) { width: 10px; height: 14px; background: var(--text-bright); }
 .pack-sparkles i::after { content: ""; position: absolute; inset: 32%; background: white; border-radius: 50%; }
@@ -206,8 +206,16 @@ html:has(.pack-dialog[open]) { overflow: hidden; }
 }
 .pack-advance { display: block; position: absolute; inset: 0; width: 100%; z-index: 2; border-radius: var(--card-radius); background: transparent; border: 0; color: transparent; }
 .pack-face .card-cta { opacity: 1; }
-.pack-face .card { animation: turn-card .24s ease-out; }
-@keyframes turn-card { from { opacity: .35; transform: translateX(12px) rotate(3deg); } }
+/* Each card slides off the stack face down, then turns over (SiteCards.reveal
+   in pack.js; the timing and the back come from cards.css). */
+.pack-face .card.is-revealing { animation-name: pack-reveal; }
+@keyframes pack-reveal {
+    0%     { translate: 18px 10px; rotate: y 0deg; opacity: 0; animation-timing-function: ease-out; }
+    25%    { translate: 0 0; rotate: y 0deg; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    55%    { rotate: y 90deg; animation-timing-function: step-end; }
+    55.01% { rotate: y -90deg; animation-timing-function: cubic-bezier(.2, .9, .3, 1.25); }
+    100%   { translate: 0 0; rotate: y 0deg; opacity: 1; }
+}
 .pack-list { width: 100%; display: grid; gap: 4px; list-style: none; }
 .pack-collection { max-width: 27rem; margin: auto; }
 .pack-collection h3 { justify-self: start; margin-bottom: 16px; font-size: 1.65rem; letter-spacing: -.05em; }

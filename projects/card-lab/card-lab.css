@@ -1,0 +1,114 @@
+/* ── Card placement lab ───────────────────────────────────────────────
+   Loaded after exhibition.css on projects/card-lab/ only. The page is a
+   copy of the Palace page; <body data-v="…"> picks a variation and
+   card-lab.js moves the one .card-spot into that variation's slot.
+   Clicking the card still opens the vitrine (Regular / Full art).
+
+   now  The current button, for comparison
+   a    Beside the title
+   b    On the credits rail
+   c    Corner pocket
+   d    Edge peek
+   e    In the door strip                                                */
+
+html { overflow-x: clip; }   /* the edge peek hangs off the page */
+body { padding-bottom: 120px; }   /* room for the lab bar */
+main { position: relative; }
+
+/* ── The card, wherever it is ─────────────────────────────────────── */
+.card-spot { display: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+body:not([data-v="now"]) .card-spot { display: grid; justify-items: center; }
+body:not([data-v="now"]) .see-card { display: none; }
+.card-spot .card { zoom: var(--s, 1); pointer-events: none; transition: box-shadow 0.3s ease, border-color 0.3s ease; }
+.card-spot:hover .card, .card-spot:focus-visible .card { border-color: var(--orange); }
+.card-spot:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; }
+.spot-caption { display: none; gap: 14px; justify-content: center; margin-top: 14px; font: 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+.spot-hint { transition: color 0.2s; }
+.card-spot:hover .spot-hint, .card-spot:focus-visible .spot-hint { color: var(--orange); }
+.slot:empty { display: none; }
+:root.reduce-motion .card-spot { transition: none; }
+
+/* ── A · Beside the title ─────────────────────────────────────────────
+   The entrance turns left-aligned with the card standing to its right,
+   leaning a little, like the first object you see on the way in. */
+body[data-v="a"] .card-spot { --s: 0.9; transform: rotate(3deg); }
+body[data-v="a"] .card-spot:hover, body[data-v="a"] .card-spot:focus-visible { transform: rotate(0deg) translateY(-6px); }
+body[data-v="a"] .spot-caption { display: flex; }
+@media (min-width: 861px) {
+    body[data-v="a"] .entrance { grid-template-columns: minmax(0, 1fr) auto; justify-items: start; align-items: center; text-align: left; column-gap: clamp(40px, 7vw, 110px); row-gap: 22px; }
+    body[data-v="a"] .entrance > :not(.card-spot) { grid-column: 1; }
+    body[data-v="a"] .entrance .card-spot { grid-column: 2; grid-row: 1 / span 5; }
+}
+@media (max-width: 860px) {
+    body[data-v="a"] .card-spot { --s: 0.72; margin-top: 10px; }
+}
+
+/* ── B · On the credits rail ──────────────────────────────────────────
+   The entrance stays as it is (minus the button). The card is the first
+   thing in the details column, set flat like an object on a label shelf. */
+body[data-v="b"] .slot[data-slot="credits"] { margin-bottom: 26px; }
+body[data-v="b"] .card-spot { --s: 0.92; }
+body[data-v="b"] .card-spot:hover, body[data-v="b"] .card-spot:focus-visible { transform: translateY(-5px); }
+body[data-v="b"] .spot-caption { display: flex; width: 100%; justify-content: space-between; padding-top: 10px; margin-top: 16px; border-top: 1px solid var(--rule); }
+@media (max-width: 860px) {
+    body[data-v="b"] .card-spot { --s: 0.78; }
+    body[data-v="b"] .spot-caption { width: calc(280px * 0.78); }
+}
+
+/* ── C · Corner pocket ────────────────────────────────────────────────
+   A small card tucked into the bottom-right corner, mostly out of view,
+   for the whole visit. It rises on hover / focus. */
+body[data-v="c"] .slot[data-slot="pocket"] { position: fixed; right: clamp(14px, 3vw, 40px); bottom: 0; z-index: 40; }
+body[data-v="c"] .card-spot { --s: 0.5; transform: translateY(62%) rotate(6deg); filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45)); }
+body[data-v="c"] .card-spot:hover, body[data-v="c"] .card-spot:focus-visible { transform: translateY(-14px) rotate(2deg); }
+html:has(.vitrine[open]) body[data-v="c"] .card-spot { visibility: hidden; }
+@media (max-width: 700px) {
+    body[data-v="c"] .card-spot { --s: 0.36; transform: translateY(58%) rotate(6deg); }
+}
+
+/* ── D · Edge peek ────────────────────────────────────────────────────
+   The card hangs off the right edge of the page beside the title, half
+   out of frame; hover / focus slides it in. The entrance stays centred. */
+body[data-v="d"] .slot[data-slot="edge"] { position: absolute; right: 0; top: clamp(60px, 13vw, 170px); z-index: 2; }
+body[data-v="d"] .card-spot { --s: 0.85; transform: translateX(52%) rotate(-10deg); filter: drop-shadow(-10px 20px 26px rgba(0, 0, 0, 0.4)); }
+body[data-v="d"] .card-spot:hover, body[data-v="d"] .card-spot:focus-visible { transform: translateX(-12%) rotate(-3deg); }
+@media (max-width: 860px) {
+    /* Smaller, and the entrance keeps clear of the strip it peeks into */
+    body[data-v="d"] .entrance { padding-right: 52px; padding-left: 52px; }
+    body[data-v="d"] .slot[data-slot="edge"] { top: 10px; }
+    body[data-v="d"] .card-spot { --s: 0.36; transform: translateX(60%) rotate(-10deg); }
+    body[data-v="d"] .card-spot:hover, body[data-v="d"] .card-spot:focus-visible { transform: translateX(-8%) rotate(-3deg); }
+}
+
+/* ── E · In the door strip ────────────────────────────────────────────
+   A thumbnail of the card sits in the top strip beside "Gallery 001",
+   like a ticket stub. The page below is exactly the gallery, no card. */
+body[data-v="e"] .card-spot { --s: 0.15; display: flex; align-items: center; gap: 10px; }
+body[data-v="e"] .card-spot .card { border-radius: 4px; }
+body[data-v="e"] .card-spot:hover .card, body[data-v="e"] .card-spot:focus-visible .card { transform: rotate(-6deg) scale(1.15); }
+body[data-v="e"] .card-spot .card { transition: transform 0.3s ease, border-color 0.3s ease; }
+body[data-v="e"] .spot-caption { display: flex; margin: 0; gap: 10px; }
+body[data-v="e"] .spot-caption > :first-child { display: none; }
+@media (max-width: 520px) {
+    body[data-v="e"] .spot-caption { display: none; }
+}
+
+/* ── Lab bar ──────────────────────────────────────────────────────── */
+.lab-bar {
+    position: fixed; left: 10px; bottom: 10px; z-index: 60;
+    width: min(28rem, calc(100% - 20px));
+    display: grid; gap: 8px; padding: 10px 12px 12px;
+    background: var(--label); color: var(--text); border: 1px solid var(--border-mid);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+    font: 0.78rem/1.45 var(--mono);
+}
+body[data-v="c"] .lab-bar { width: min(28rem, calc(100% - 140px)); }
+.lab-bar .lab-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.lab-bar .lab-name { color: var(--orange); letter-spacing: 0.12em; margin-right: 8px; }
+.lab-bar button { min-width: 2.5rem; min-height: 2.5rem; padding: 0 8px; background: none; color: var(--text-bright); border: 1px solid var(--border-mid); font: inherit; cursor: pointer; }
+.lab-bar button:hover { border-color: var(--orange); }
+.lab-bar button[aria-pressed="true"] { background: var(--text-bright); color: var(--wall); border-color: var(--text-bright); }
+.lab-bar .lab-note strong { color: var(--text-bright); font-weight: 400; display: block; }
+.lab-bar .lab-fold { margin-left: auto; min-width: 2.5rem; }
+.lab-bar.is-folded .lab-note { display: none; }
+@media (max-width: 520px) { .lab-bar { font-size: 0.72rem; } .lab-bar button { min-width: 2.25rem; } }

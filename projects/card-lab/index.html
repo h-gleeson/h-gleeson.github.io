@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <title>Card placement lab — Henry Gleeson</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="A building designed to celebrate the labor of construction and the people who perform it.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Newsreader:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/cards.css">
+    <link rel="stylesheet" href="../../assets/css/exhibition.css">
+    <link rel="stylesheet" href="card-lab.css">
+    <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body data-card-style="gilt">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="door">
+        <a href="../../#projects" class="back-btn">All projects</a>
+        <span class="where" aria-hidden="true">Gallery 001 · 7 rooms</span>
+        <div class="slot" data-slot="door"></div>
+        <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+    </header>
+
+    <main id="main">
+
+        <div class="slot" data-slot="edge"></div>
+
+        <!-- Card placement lab: a copy of the Palace page (projects/palace/) with the
+             card placed several ways. See README.md in this folder. -->
+        <!-- Entrance: kicker, title, place and year, summary, and the card. -->
+        <header class="entrance slot" data-slot="entrance">
+            <p class="project-kicker">Building — Trades &amp; learning</p>
+            <h1 class="project-heading">The Palace of All Trades</h1>
+            <p class="dates">Chicago, IL · 2024</p>
+            <p class="project-summary">A building designed to celebrate the labor of construction and the people who perform it.</p>
+            <button type="button" class="see-card" aria-haspopup="dialog" aria-controls="card-vitrine" hidden><span class="see-card-icon" aria-hidden="true"></span>View the card <span class="no" aria-hidden="true">001 / 007</span></button>
+            <div class="card-spot" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="card-vitrine" aria-label="View the card for The Palace of All Trades, card 001 of 007">
+                <div class="card" data-variant="regular" aria-hidden="true">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/palace_reg.jpg'); --art-full: url('../../assets/images/cards/palace_full.jpg')"></div>
+                    <div class="card-head">
+                        <p class="card-title">The Palace of All Trades</p>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Building - Mechanical Tower</span><span class="card-index">001</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A building designed to celebrate the labor of construction and the people who perform it.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </div>
+                <span class="spot-caption" aria-hidden="true"><span>Card 001 / 007</span><span class="spot-hint">Look closer ↗</span></span>
+            </div>
+        </header>
+
+        <!-- Wall text (the description) and credits (the details). -->
+        <section class="wall-text" aria-label="About the project">
+            <div class="wall-copy">
+                <h2 class="desc-heading">Overview</h2>
+                <p>In an era where the public library remains the final "public palace"—one of the few spaces offering free entry and utility—this project proposes a new typology for the American city. Developed in collaboration with Pele Carney, The Palace of All Trades is an architectural homage to the "hidden labor" that sustains our built environment.</p>
+                <p>Rather than concealing the mechanical, electrical, and plumbing systems that traditional architecture tucks away, our design utilizes an industrial aesthetic that brings these vital systems to the forefront. The building functions as a pedagogical hub where the public can learn the very trades that power the structure itself. Within the celebrated floorplates, spaces for metalworking, plumbing, and wiring turn the act of labor into a public spectacle, bridging the gap between the user and the maker.</p>
+            </div>
+            <div>
+            <div class="slot" data-slot="credits"></div>
+            <dl class="credits" aria-label="Project details">
+                <div><dt>Location</dt><dd>Chicago, IL</dd></div>
+                <div><dt>Year</dt><dd>2024</dd></div>
+                <div><dt>Instructor</dt><dd><a href="https://www.outpost-office.com/about" target="_blank" rel="noopener noreferrer">Ashley Bigham</a></dd></div>
+                <div><dt>Partner</dt><dd><a href="https://www.thecreativedesignprocess.com/" target="_blank" rel="noopener noreferrer">Pelé Carney</a></dd></div>
+                <div><dt>Software</dt><dd>Rhino 8</dd></div>
+            </dl>
+            </div>
+        </section>
+
+        <nav class="plan" aria-label="Rooms">
+            <span>Floor plan</span>
+            <ol>
+                <li><a href="#room-1" aria-label="Room 1: Axonometric view of the tower on its site">1</a></li>
+                <li><a href="#room-2" aria-label="Room 2: Site plan">2</a></li>
+                <li><a href="#room-3" aria-label="Room 3: Physical model">3</a></li>
+                <li><a href="#room-4" aria-label="Room 4: Elevations">4</a></li>
+                <li><a href="#room-5" aria-label="Room 5: Section through the tower and atrium">5</a></li>
+                <li><a href="#room-6" aria-label="Room 6: Atrium plan">6</a></li>
+                <li><a href="#room-7" aria-label="Room 7: Axonometric views of one floor, whole and cut away">7</a></li>
+            </ol>
+        </nav>
+
+        <!-- Room 1 is the lead image (loaded first). One <figure class="project-figure room"> per image. -->
+        <figure class="project-figure project-lead room" id="room-1">
+            <img src="../palace/images/web/palace_1-800.png" srcset="../palace/images/web/palace_1-800.png 800w, ../palace/images/web/palace_1-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="4698" height="2812" alt="Axonometric line drawing of a tall rectangular tower with its structure, cross-bracing and pipes exposed, standing among low-rise city blocks." fetchpriority="high">
+            <figcaption><span class="maker">Henry Gleeson with Pelé Carney</span><span class="med">2024</span><span class="work">Axonometric view of the tower on its site.</span> <a href="../palace/images/palace_1.png">Full size<span class="visually-hidden">: Axonometric view of the tower on its site</span> (4698 × 2812, 1.8 MB)</a><span class="no" aria-hidden="true">ROOM 1 / 7</span></figcaption>
+        </figure>
+
+        <section aria-label="Project images">
+            <figure class="project-figure room" id="room-2">
+                <img src="../palace/images/web/palace_2-800.png" srcset="../palace/images/web/palace_2-800.png 800w, ../palace/images/palace_2.png 1499w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="1499" height="1499" alt="Black-and-white site plan. Surrounding buildings are solid black; the square tower sits at the centre beside a diagonal street and a curving, contoured strip of open land." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Pelé Carney</span><span class="med">2024</span><span class="work">Site plan.</span> <a href="../palace/images/palace_2.png">Full size<span class="visually-hidden">: Site plan</span> (1499 × 1499, 316 KB)</a><span class="no" aria-hidden="true">ROOM 2 / 7</span></figcaption>
+            </figure>
+            <figure class="project-figure portrait room" id="room-3">
+                <img src="../palace/images/web/palace_3-800.jpg" srcset="../palace/images/web/palace_3-800.jpg 800w, ../palace/images/web/palace_3-1600.jpg 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="3024" height="4032" alt="Physical model of the tower on a grey surface: stacked white perforated floors held in a tan and dark grey frame with cross-bracing, and dark pipes running up the outside." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Pelé Carney</span><span class="med">2024</span><span class="work">Physical model.</span> <a href="../palace/images/palace_3.JPG">Full size<span class="visually-hidden">: Physical model</span> (3024 × 4032, 2.3 MB)</a><span class="no" aria-hidden="true">ROOM 3 / 7</span></figcaption>
+            </figure>
+            <figure class="project-figure room" id="room-4">
+                <img src="../palace/images/web/palace_4-800.png" srcset="../palace/images/web/palace_4-800.png 800w, ../palace/images/palace_4.png 2390w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="2390" height="1417" alt="Two elevations of the tower drawn in white lines on black, showing stacked floors, cross-bracing, and vertical pipes on the facade." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Pelé Carney</span><span class="med">2024</span><span class="work">Elevations.</span> <a href="../palace/images/palace_4.png">Full size<span class="visually-hidden">: Elevations</span> (2390 × 1417, 478 KB)</a><span class="no" aria-hidden="true">ROOM 4 / 7</span></figcaption>
+            </figure>
+            <figure class="project-figure portrait room" id="room-5">
+                <img src="../palace/images/web/palace_5-800.png" srcset="../palace/images/web/palace_5-800.png 800w, ../palace/images/web/palace_5-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="5400" height="7200" alt="Section through the tower in white on black. A large pipe loops down past the stacked floors to an atrium with trees near the base." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Pelé Carney</span><span class="med">2024</span><span class="work">Section through the tower and atrium.</span> <a href="../palace/images/palace_5.png">Full size<span class="visually-hidden">: Section through the tower and atrium</span> (5400 × 7200, 1.8 MB)</a><span class="no" aria-hidden="true">ROOM 5 / 7</span></figcaption>
+            </figure>
+            <figure class="project-figure room" id="room-6">
+                <img src="../palace/images/web/palace_6-800.png" srcset="../palace/images/web/palace_6-800.png 800w, ../palace/images/web/palace_6-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="4992" height="3182" alt="Atrium plan in white on black: rows of trees at the centre of a square floor, with two service cores, a spiral stair, and round pipes along the edges." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Pelé Carney</span><span class="med">2024</span><span class="work">Atrium plan.</span> <a href="../palace/images/palace_6.png">Full size<span class="visually-hidden">: Atrium plan</span> (4992 × 3182, 556 KB)</a><span class="no" aria-hidden="true">ROOM 6 / 7</span></figcaption>
+            </figure>
+            <figure class="project-figure room" id="room-7">
+                <img src="../palace/images/web/palace_7-800.png" srcset="../palace/images/web/palace_7-800.png 800w, ../palace/images/web/palace_7-1600.png 1600w" sizes="(max-width: 860px) calc(100vw - 28px), 70vw" width="4992" height="3182" alt="Two axonometric drawings of a single floor in white on black. In the right-hand drawing a corner is cut away to show the structure inside the floor." loading="lazy" decoding="async">
+                <figcaption><span class="maker">Henry Gleeson with Pelé Carney</span><span class="med">2024</span><span class="work">Axonometric views of one floor, whole and cut away.</span> <a href="../palace/images/palace_7.png">Full size<span class="visually-hidden">: Axonometric views of one floor, whole and cut away</span> (4992 × 3182, 1.6 MB)</a><span class="no" aria-hidden="true">ROOM 7 / 7</span></figcaption>
+            </figure>
+        </section>
+
+        <!-- Gift shop: the next project's card. -->
+        <nav class="shop" aria-label="Next project">
+            <div class="stand">
+                <a href="../hybrid/" class="card" data-variant="regular" tabindex="-1" aria-hidden="true">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/hybrid_reg.jpg'); --art-full: url('../../assets/images/cards/hybrid_full.jpg')"></div>
+                    <div class="card-head">
+                        <h3 class="card-title">The Hybrid of Lincoln Heights</h3>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Building - Hybrid Hotel</span><span class="card-index">002</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A proposal to transform the Lincoln Heights Jail in Los Angeles into an off-grid hotel.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </a>
+            </div>
+            <div>
+                <span class="label">Gift shop · next exhibition</span>
+                <h2>The Hybrid of Lincoln Heights</h2>
+                <p>A proposal to transform the Lincoln Heights Jail in Los Angeles into an off-grid hotel.</p>
+                <a class="next-link" href="../hybrid/">Visit the next gallery →</a>
+            </div>
+        </nav>
+
+    </main>
+
+    <div class="slot" data-slot="pocket"></div>
+
+    <!-- The vitrine: this project's homepage card, opened by "View the card". -->
+    <dialog class="vitrine" id="card-vitrine" aria-label="The card for The Palace of All Trades">
+        <div class="vitrine-case">
+            <button type="button" class="vitrine-close" aria-label="Close">×</button>
+            <div class="vitrine-stage">
+                <div class="card" data-variant="regular">
+                    <div class="card-art" style="--art: url('../../assets/images/cards/palace_reg.jpg'); --art-full: url('../../assets/images/cards/palace_full.jpg')"></div>
+                    <div class="card-head">
+                        <p class="card-title">The Palace of All Trades</p>
+                        </div>
+                    <div class="card-type"><span class="card-type-label">Building - Mechanical Tower</span><span class="card-index">001</span></div>
+                    <div class="card-body">
+                        <p class="card-desc">A building designed to celebrate the labor of construction and the people who perform it.</p>
+                    </div>
+                    <div class="card-foot"><span>PROJECT</span><span class="card-cta">OPEN →</span></div>
+                </div>
+            </div>
+            <div class="vitrine-label">
+                <p class="no">Object 001 / 007 · Set 01</p>
+                <h2>The Palace of All Trades</h2>
+                <p class="type">Building - Mechanical Tower</p>
+                <div class="variant" role="group" aria-label="Card variant">
+                    <button type="button" aria-pressed="true" data-v="regular">Regular</button><button type="button" aria-pressed="false" data-v="full">Full art</button>
+                </div>
+                <p class="note">The card this project has on the homepage. About one in twenty turns up there as full art.</p>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="../../assets/js/theme.js"></script>
+    <script src="../../assets/js/cards.js"></script>
+    <script src="../../assets/js/exhibition.js"></script>
+    <script src="card-lab.js"></script>
+</body>
+</html>

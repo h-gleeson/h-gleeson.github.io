@@ -5,7 +5,7 @@
    The calm one. An exhibition wall (Narly for the show title, the only
    loud thing), wall text and credits, a small floor plan that jumps
    between rooms, then each image hung alone with a museum label. The
-   project's card sits in a vitrine (a dialog) behind "View the card",
+   project's card hangs off the edge beside the title and opens a vitrine,
    and the next project's card is in the gift shop at the end. Dark mode
    is the gallery after hours.
 
@@ -29,22 +29,26 @@ a:hover { color: var(--orange); }
 .dates { font: 0.9rem var(--mono); color: var(--text); letter-spacing: 0.06em; }
 .entrance .project-summary { font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.5; color: var(--text-bright); max-width: 36rem; }
 
-/* "View the card" (shown by exhibition.js) */
-.see-card {
-    display: inline-flex; align-items: center; gap: 12px; min-height: 2.75rem; margin-top: 6px;
-    padding: 8px 18px 8px 12px; cursor: pointer;
-    background: var(--label); color: var(--text-bright); border: 1px solid var(--border-mid);
-    font: 0.8125rem/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
-    box-shadow: 0 10px 20px -16px rgba(0, 0, 0, 0.5);
-    transition: border-color 0.2s, transform 0.2s;
+/* ── The card at the edge (shown by exhibition.js) ──────────
+   Hangs half off the right edge of the page beside the title, tilted.
+   Hover or focus slides it in; a click opens the vitrine. It scrolls away
+   with the entrance, so the rooms stay clear. */
+html { overflow-x: clip; }   /* the card hangs off the page without a sideways scroll */
+main { position: relative; }   /* on wider screens the card is placed against <main>, so it reaches the page edge */
+.edge-card { position: absolute; right: 0; top: clamp(60px, 13vw, 170px); z-index: 2; }
+.card-spot {
+    display: grid; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transform: translateX(52%) rotate(-10deg);
+    filter: drop-shadow(-10px 20px 26px rgba(0, 0, 0, 0.4));
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.see-card:hover { border-color: var(--orange); transform: translateY(-1px); }
-.see-card[hidden] { display: none; }
-.see-card-icon {
-    width: 20px; height: 28px; flex: none; border: 2px solid var(--accent); border-radius: 3px;
-    background: linear-gradient(var(--accent) 0 0) 3px 3px / calc(100% - 6px) 42% no-repeat;
-}
-.see-card .no { color: var(--text-dim); }
+.card-spot[hidden] { display: none; }
+.card-spot .card { zoom: 0.85; pointer-events: none; transition: border-color 0.3s ease; }
+.card-spot:hover, .card-spot:focus-visible { transform: translateX(-12%) rotate(-3deg); }
+.card-spot:hover .card, .card-spot:focus-visible .card { border-color: var(--orange); }
+.card-spot:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; }
+:root.reduce-motion .card-spot { transition: none; }
+@media (prefers-reduced-motion: reduce) { .card-spot { transition: none; } }
 
 /* ── Wall text + credits ────────────────────────────────── */
 .wall-text { max-width: 1100px; margin: 0 auto 30px; padding: 0 clamp(16px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 30px 60px; align-items: start; }
@@ -118,6 +122,14 @@ html:has(.vitrine[open]) { overflow: hidden; }
 
 /* ── Smaller screens ────────────────────────────────────── */
 @media (max-width: 860px) {
+    /* Smaller, and level with the summary (which narrows to clear it)
+       rather than the title, so long titles keep their full width */
+    .entrance { position: relative; }
+    .edge-card { top: auto; bottom: clamp(24px, 5vw, 60px); }
+    .card-spot { transform: translateX(60%) rotate(-10deg); }
+    .card-spot .card { zoom: 0.36; }
+    .card-spot:hover, .card-spot:focus-visible { transform: translateX(-8%) rotate(-3deg); }
+    .entrance .project-summary { padding: 0 40px; }
     .wall-text { grid-template-columns: 1fr; }
     .room { grid-template-columns: 1fr; min-height: 0; gap: 16px; padding: 34px 14px; }
     .project-figure.room > img { max-height: none; width: 100%; }

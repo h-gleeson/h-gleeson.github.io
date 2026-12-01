@@ -3,9 +3,10 @@
 
     const trigger = document.getElementById('rip-pack');
     const dialog = document.getElementById('pack-dialog');
-    const projects = Array.from(document.querySelectorAll('#projects .card-rail > a.card'));
+    // Every card in the set: projects, writing and experiments.
+    const pool = Array.from(document.querySelectorAll('main .card-rail > a.card'));
     const packSize = 6;
-    if (projects.length < packSize || typeof dialog.showModal !== 'function') return;
+    if (pool.length < packSize || typeof dialog.showModal !== 'function') return;
 
     const sealed = dialog.querySelector('.pack-sealed');
     const wrapper = dialog.querySelector('.pack-wrapper');
@@ -26,13 +27,14 @@
     let openingTimer;
 
     function deal() {
-        const pool = projects.slice();
+        const deck = pool.slice();
         const hasFullArt = Math.random() < 1 / 3;
         return Array.from({ length: packSize }, (_, index) => {
-            const source = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+            const source = deck.splice(Math.floor(Math.random() * deck.length), 1)[0];
             return {
                 source,
                 title: source.querySelector('.card-title').textContent,
+                kind: (source.querySelector('.card-foot span')?.textContent || 'card').trim().toLowerCase(),
                 full: index === packSize - 1 && hasFullArt
             };
         });
@@ -64,7 +66,7 @@
     }
 
     function showCard() {
-        const { source, title, full } = cards[cardIndex];
+        const { source, title, kind, full } = cards[cardIndex];
         // Copy the catalogue design without its link, rail selection or rarity roll.
         const card = document.createElement('article');
         card.className = 'card art-in';
@@ -83,8 +85,10 @@
         announcement.textContent = ' — ' + title + (full ? ', Full Art' : '');
         counter.append(announcement);
         projectLink.href = source.href;
-        projectLink.setAttribute('aria-label', 'Open project: ' + title);
+        projectLink.firstChild.textContent = 'Open ' + kind + ' ';
+        projectLink.setAttribute('aria-label', 'Open ' + kind + ': ' + title);
         face.replaceChildren(card);
+        window.SiteCards.reveal(card);
         if (full && !window.SiteTheme.motionOff()) sparkle();
     }
 
