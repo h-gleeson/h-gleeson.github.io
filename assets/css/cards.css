@@ -45,9 +45,10 @@
     margin-left: calc(var(--rail-pad) - var(--rail-gap) - 1px);
 }
 
-/* Narrow screens: cards.js sets --rail-zoom on the rail so at least three
-   cards fit across, and the whole card (art, text, frame) scales down
-   together. It stays 1 wherever three already fit at full size. */
+/* Narrow screens: cards.js sets --rail-zoom on the rail and the whole card
+   (art, text, frame) scales down together, so it keeps its desktop layout.
+   It never goes below cards.js's MIN_ZOOM (80%), and stays 1 wherever
+   two cards already fit at full size. */
 @supports (zoom: 0.5) {
     .card-rail .card {
         --card-w: var(--card-base-w);

@@ -177,10 +177,14 @@
             if (scroll !== false && !grid) centre(cards[active]);
         }
 
-        /* ── Fit three across ───────────────────────────────────────────
-           On a narrow screen the cards shrink (CSS zoom, see cards.css)
-           until at least three fit in the row. --rail-zoom stays 1
-           wherever three already fit at full size. */
+        /* ── Fit the row ─────────────────────────────────────────────────
+           On a narrow screen the whole card (art, text, frame) shrinks
+           together (CSS zoom, see cards.css), aiming for PER_ROW cards
+           across but never below MIN_ZOOM of full size, so the text stays
+           readable. --rail-zoom stays 1 wherever PER_ROW fit at full size.
+           Tune these two numbers to taste. */
+        var PER_ROW = 2;       // cards to fit across the row, if MIN_ZOOM allows
+        var MIN_ZOOM = 0.8;    // smallest a card gets: 0.8 = 80% of full size
         var ZOOM_OK = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'));
         var zoom = 1, cardW = 0;   // cardW: one card's width on screen, in px
         function fitRow() {
@@ -195,8 +199,10 @@
             var base = probe.offsetWidth;
             probe.remove();
             if (!base) return;
-            var room = rail.clientWidth - 2 * pad - 2 * gap - 1;   // 1px slack for rounding
-            var z = Math.max(0.2, Math.min(1, room / (3 * base)));
+            var inner = rail.clientWidth - 2 * pad - 1;   // 1px slack for rounding
+            var room = inner - (PER_ROW - 1) * gap;
+            var z = Math.max(MIN_ZOOM, Math.min(1, room / (PER_ROW * base)));
+            z = Math.min(z, inner / base);   // a very narrow screen: one card must still fit
             z = Math.floor(z * 1000) / 1000;
             cardW = base * z;
             if (z === zoom) return false;
