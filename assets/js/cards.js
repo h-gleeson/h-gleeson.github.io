@@ -177,9 +177,53 @@
             if (scroll !== false && !grid) centre(cards[active]);
         }
 
+        /* ── Fit three across ───────────────────────────────────────────
+           On a narrow screen the cards shrink (CSS zoom, see cards.css)
+           until at least three fit in the row. --rail-zoom stays 1
+           wherever three already fit at full size. */
+        var ZOOM_OK = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'));
+        var zoom = 1, cardW = 0;   // cardW: one card's width on screen, in px
+        function fitRow() {
+            if (!rail.clientWidth) return;   // inside a closed section
+            var cs = getComputedStyle(rail);
+            var pad = parseFloat(cs.paddingLeft) || 0;
+            var gap = parseFloat(cs.columnGap) || 0;
+            if (!ZOOM_OK) { cardW = cards[0].offsetWidth; return; }
+            var probe = document.createElement('div');
+            probe.style.cssText = 'position:absolute;visibility:hidden;height:0;width:var(--card-base-w)';
+            rail.appendChild(probe);
+            var base = probe.offsetWidth;
+            probe.remove();
+            if (!base) return;
+            var room = rail.clientWidth - 2 * pad - 2 * gap - 1;   // 1px slack for rounding
+            var z = Math.max(0.2, Math.min(1, room / (3 * base)));
+            z = Math.floor(z * 1000) / 1000;
+            cardW = base * z;
+            if (z === zoom) return false;
+            zoom = z;
+            rail.style.setProperty('--rail-zoom', z);
+            return true;
+        }
+
+        /* The middle of card i's slot along the row, in scroll coordinates.
+           Worked out from the layout (every card is the same width), not
+           from offsetLeft or the screen: offsets don't agree across
+           browsers once a card is zoomed, and the screen position moves
+           with the tricks in card-tricks.js. */
+        function middleOf(i) {
+            if (!cardW) fitRow();
+            var cs = getComputedStyle(rail);
+            var pad = parseFloat(cs.paddingLeft) || 0;
+            var gap = parseFloat(cs.columnGap) || 0;
+            return pad + i * (cardW + gap) + cardW / 2;
+        }
+        // card-tricks.js aims its deal and shuffle with these
+        rail._slotMiddle = middleOf;
+        rail._cardZoom = function () { return zoom; };
+
         /* Scroll the rail (not the page) so the active card sits centred. */
         function centre(card) {
-            var target = card.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2;
+            var target = middleOf(cards.indexOf(card)) - rail.clientWidth / 2;
             var max = rail.scrollWidth - rail.clientWidth;
             target = Math.max(0, Math.min(max, target));
             if (Math.abs(target - rail.scrollLeft) < 2) return;
@@ -201,7 +245,7 @@
                 // Ignore the trailing sliver of the previous card once most
                 // of it has left the row. Layout offsets ignore tilt/scale.
                 for (var i = 0; i < cards.length; i++) {
-                    if (cards[i].offsetLeft + cards[i].offsetWidth / 2 > left + padding) {
+                    if (middleOf(i) > left + padding) {
                         next = i;
                         break;
                     }
@@ -430,8 +474,16 @@
         }
 
         /* Re-centre when the rail is revealed (<details> opens) or resized */
-        var reveal = function () { if (rail.clientWidth && !grid) centre(cards[active]); };
+        var reveal = function () {
+            fitRow();
+            if (rail.clientWidth && !grid) centre(cards[active]);
+        };
         window.addEventListener('resize', reveal);
+        // also catches the row changing width without a window resize
+        if (window.ResizeObserver) new ResizeObserver(function () {
+            if (fitRow() && !grid) centre(cards[active]);   // cards changed size: keep the pick centred
+        }).observe(rail);
+        fitRow();
         var details = rail.closest('details');
         if (details) details.addEventListener('toggle', function () {
             if (!details.open) return;

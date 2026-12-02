@@ -62,9 +62,13 @@
         /* Where the middle of the visible row is, from each card: the deal
            and the shuffle start every card there, stacked. */
         function aimAtMiddle() {
-            var mid = rail.scrollLeft + rail.clientWidth / 2, far = rail.clientWidth;
+            // cards.js knows each card's slot and how far the cards are zoomed;
+            // a translate inside a zoomed card is zoomed too, so divide it back out.
+            var z = rail._cardZoom ? rail._cardZoom() : 1;
+            var mid = rail.scrollLeft + rail.clientWidth / 2, far = rail.clientWidth / z;
             cards.forEach(function (c, i) {
-                var dx = mid - (c.offsetLeft + c.offsetWidth / 2);
+                var at = rail._slotMiddle ? rail._slotMiddle(i) : c.offsetLeft + c.offsetWidth / 2;
+                var dx = (mid - at) / z;
                 c.style.setProperty('--tk-dx', Math.max(-far, Math.min(far, dx)).toFixed(0) + 'px');
                 c.style.setProperty('--tk-rz', rand(-16, 16).toFixed(1) + 'deg');
                 c.style.setProperty('--tk-jx', (i % 2 ? -1 : 1) * rand(4, 12).toFixed(0) + 'px');

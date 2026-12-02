@@ -14,7 +14,11 @@
 /* Headroom: the row clips anything above it, so give the hops and
    tosses room (pulled back up so the page doesn't move), and depth so
    the flips turn in 3D. */
-.card-rail:not(.is-grid) { padding-top: 96px; margin-top: -52px; perspective: 1600px; }
+.card-rail:not(.is-grid) {
+    padding-top: calc(96px * var(--rail-zoom, 1));     /* the hops shrink with the cards */
+    margin-top: calc(-52px * var(--rail-zoom, 1));
+    perspective: 1600px;
+}
 .card-rail.is-grid { perspective: 1600px; }
 
 /* ── Picked: one of four tricks ─────────────────────────── */

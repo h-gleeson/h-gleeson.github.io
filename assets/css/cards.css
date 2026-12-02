@@ -16,12 +16,15 @@
 }
 
 .card-rail {
+    --rail-gap: 22px;        /* space between cards */
+    --rail-pad: 20px;        /* room at each end of the row, clear of the edge fades */
     position: relative;
     display: flex;
     align-items: stretch;    /* every card in the rail matches the tallest */
-    gap: 22px;
-    /* room above for the raised card, room below for its shadow */
-    padding: 44px 12px 24px;
+    gap: var(--rail-gap);
+    /* room above for the raised card, room below for its shadow. No right
+       padding: the ::after spacer below gives the room at the end. */
+    padding: calc(44px * var(--rail-zoom, 1)) 0 24px var(--rail-pad);
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;   /* a sideways swipe never becomes "back" */
@@ -30,6 +33,27 @@
     -webkit-overflow-scrolling: touch;
 }
 .card-rail::-webkit-scrollbar { display: none; }
+
+/* Room after the last card. A spacer rather than padding-right, because
+   browsers disagree on whether a flex row's end padding counts toward
+   its scroll width; without it the last card scrolls up against the edge
+   and its frame is cut off. The margin cancels the gap before it, so the
+   room at the end matches --rail-pad at the start. */
+.card-rail:not(.is-grid)::after {
+    content: '';
+    flex: 0 0 1px;
+    margin-left: calc(var(--rail-pad) - var(--rail-gap) - 1px);
+}
+
+/* Narrow screens: cards.js sets --rail-zoom on the rail so at least three
+   cards fit across, and the whole card (art, text, frame) scales down
+   together. It stays 1 wherever three already fit at full size. */
+@supports (zoom: 0.5) {
+    .card-rail .card {
+        --card-w: var(--card-base-w);
+        zoom: var(--rail-zoom, 1);
+    }
+}
 
 /* fade the rail edges so cards slide out of frame rather than get cut */
 .card-rail-wrap::before,
@@ -623,11 +647,11 @@
 
 .card-rail.is-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--card-base-w), 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--card-base-w) * var(--rail-zoom, 1)), 100%), 1fr));
     justify-items: center;
     align-items: stretch;
-    gap: 28px 22px;
-    padding: 20px 12px 24px;
+    gap: 28px var(--rail-gap);
+    padding: 20px var(--rail-pad) 24px;
     overflow: visible;
 }
 .card-rail.is-grid .card {
@@ -681,8 +705,8 @@
 /* ── Responsive ────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
-    .card-rail { gap: 12px; padding: 44px 10px 24px; }
-    .card-rail.is-grid { padding: 16px 10px 24px; }
+    .card-rail { --rail-gap: 12px; --rail-pad: 12px; }
+    .card-rail.is-grid { row-gap: 16px; padding-top: 16px; }
     .rail-title { display: none; }
     .rail-hud { padding: 0 10px 8px; }
     .card-rail-wrap::before,
