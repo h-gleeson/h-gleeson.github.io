@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-motion-control>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <title>Background generator — hsgleeson.xyz</title>
+    <meta name="description" content="A generator for animated, layered backgrounds: scanline wobble from 16-bit battle screens, and a swirling paint field from a modern card game.">
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ywv5zti.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="backgrounds.css">
+    <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+
+    <header class="bg-door">
+        <a href="../../" class="bg-home">Home</a>
+        <span class="bg-title">Background generator</span>
+        <button id="theme-toggle" type="button">MODE: <span>DARK</span></button>
+    </header>
+
+    <main class="bg-main">
+
+        <!-- The stage: the canvas renders at a low resolution and is scaled up with hard pixel edges. -->
+        <section class="bg-stage-col" aria-label="Preview">
+            <div class="bg-stage" id="stage">
+                <canvas id="bg-canvas" role="img" aria-label="An animated, abstract background made from two layers of patterns and colours."></canvas>
+                <div class="bg-crt" aria-hidden="true"></div>
+                <p class="bg-nogl" id="nogl" hidden>This browser can't run WebGL 2, which the generator needs.</p>
+                <!-- Shown before anything moves; backgrounds.js keeps the preview still until Start is pressed. -->
+                <section class="bg-warning" id="warning" aria-labelledby="warning-title">
+                    <h2 id="warning-title">Before you start</h2>
+                    <p>This generator makes <strong>moving, rippling patterns</strong>, some with fine stripes and lines that shimmer. They can be uncomfortable to watch, and could affect people with <strong>photosensitive epilepsy</strong> or motion sensitivity.</p>
+                    <p>If that's you, please don't start it. Otherwise, take breaks, and use <em>Pause</em> (or the Space key) whenever you like. The site's MOTION switch also stops it.</p>
+                    <button type="button" class="bg-btn bg-btn-main" id="warning-start">Start the generator</button>
+                    <label class="bg-warning-skip"><input type="checkbox" id="warning-skip"> Don't show this again</label>
+                </section>
+            </div>
+            <fieldset class="bg-target">
+                <legend>Buttons change</legend>
+                <label><input type="radio" name="target" value="both" checked><span>Both layers</span></label>
+                <label><input type="radio" name="target" value="0"><span>Layer A</span></label>
+                <label><input type="radio" name="target" value="1"><span>Layer B</span></label>
+            </fieldset>
+            <div class="bg-bar" role="toolbar" aria-label="Generator actions">
+                <button type="button" class="bg-btn bg-btn-main" data-act="random">Randomize</button>
+                <button type="button" class="bg-btn" data-act="colours">New colours</button>
+                <button type="button" class="bg-btn" data-act="motion">New motion</button>
+                <label class="bg-btn bg-upload">Use an image<input type="file" id="img-file" accept="image/*"></label>
+                <button type="button" class="bg-btn" data-act="noimg" hidden>Remove image</button>
+                <button type="button" class="bg-btn" data-act="play" aria-pressed="true">Pause</button>
+                <button type="button" class="bg-btn" data-act="png">Save PNG</button>
+                <button type="button" class="bg-btn" data-act="video">Record 6s video</button>
+                <button type="button" class="bg-btn" data-act="copy">Copy settings</button>
+                <button type="button" class="bg-btn" data-act="full">Fullscreen</button>
+            </div>
+            <p class="bg-status" id="status" aria-live="polite"></p>
+            <p class="bg-hint">Drop an image anywhere on the page to use its colours and shapes. It stays on your computer. Keys: <kbd>R</kbd> randomize, <kbd>Space</kbd> pause.</p>
+        </section>
+
+        <!-- The controls are built by backgrounds.js from one list, so every setting is in one place. -->
+        <aside class="bg-panel" aria-label="Settings">
+            <div class="bg-group">
+                <label class="bg-field"><span>Preset</span><select id="preset"></select></label>
+            </div>
+            <div id="global-controls" class="bg-group"></div>
+            <div class="bg-tabs" role="tablist" aria-label="Layers">
+                <button type="button" role="tab" id="tab-0" aria-controls="layer-0" aria-selected="true">Layer A</button>
+                <button type="button" role="tab" id="tab-1" aria-controls="layer-1" aria-selected="false" tabindex="-1">Layer B</button>
+            </div>
+            <div id="layer-0" class="bg-group bg-layer" role="tabpanel" aria-labelledby="tab-0"></div>
+            <div id="layer-1" class="bg-group bg-layer" role="tabpanel" aria-labelledby="tab-1" hidden></div>
+        </aside>
+
+    </main>
+
+    <!-- ── Notes ─────────────────────────────────────────────── -->
+    <article class="bg-notes">
+        <h2>Notes: where this comes from</h2>
+        <p class="bg-lede">Two games, thirty years apart, that both make a background feel alive with very little: a 16-bit RPG whose battle screens wobble and pulse, and a modern card game whose table seems to be made of slowly stirred paint. This generator is my attempt to understand how they do it and to make my own tool from those ideas. No art, code or data from either game is used here; every pattern and colour is generated on the page.</p>
+
+        <section>
+            <h3>EarthBound (Mother 2), 1994</h3>
+            <p>EarthBound is a Super Nintendo RPG written and directed by Shigesato Itoi, made by Ape and HAL Laboratory (released in Japan as <i>Mother 2</i> in 1994 and in North America in 1995). Its battles are seen head-on: the enemy stands in front of a full-screen background that never stops moving. Every enemy has its own, and they are some of the strangest images in any game, closer to op-art or a lava lamp than to a place.</p>
+            <p>What I love is how cheap they are. Each background is a single small, repeating tile image with a palette of 4 or 16 colours. All of the motion comes from three tricks the console was good at:</p>
+            <ul>
+                <li><strong>Scanline distortion.</strong> The hardware could move a layer sideways by a different amount on every horizontal line of the screen. Shift each line by a sine wave, <code>offset = amplitude × sin(frequency × line + speed × time)</code>, and a still pattern starts to ripple. There are three versions: every line moves the same way (a wave), alternate lines move in opposite directions (an interlaced shimmer that tears the image into combs), or each line samples a different row of the source (a vertical squash and stretch, like breathing). Amplitude, frequency and squash can also slowly change over time, which is how some backgrounds build up into chaos.</li>
+                <li><strong>Palette cycling.</strong> The picture never changes; only its colour table does. Rotate a run of colours one step at a time, or bounce them back and forth, and stripes appear to flow, rings pulse and flat areas flash. It's an old technique from 8- and 16-bit art that makes motion out of colour alone.</li>
+                <li><strong>Two layers, mixed.</strong> Most backgrounds are two of these animated layers added together at half strength each, using the console's colour maths. Two simple patterns moving against each other produce interference that neither has alone. With 327 layer styles, the number of pairings is huge.</li>
+            </ul>
+            <p>Seeing it as a system rather than as pictures is what made me want to build a generator: a few parameters per layer, and two layers, give endless results.</p>
+        </section>
+
+        <section>
+            <h3>Balatro, 2024</h3>
+            <p>Balatro is a poker-based roguelike deck-builder made by a solo developer, LocalThunk, and published by Playstack. Its cards are crisp pixel art, and the whole screen goes through a CRT-style filter (scanlines, a soft glow, slightly bent edges), but the thing everyone remembers is the table: a background of thick, swirling paint in two or three colours that turns slowly around the middle of the screen and changes colour with the state of the game.</p>
+            <p>The effect is a shader, which means a small program that works out the colour of every pixel from its position and the time. As I understand the technique (from its look and from the shader recreations people have shared, such as <a href="https://www.shadertoy.com/view/XXtBRr" rel="noopener noreferrer">this one on Shadertoy</a>; I couldn't read that one's code from here), it does three things:</p>
+            <ul>
+                <li><strong>Spin.</strong> Each pixel is turned around the centre by an angle that grows with distance, so the field twists into a spiral, and the whole thing rotates slowly.</li>
+                <li><strong>Stir.</strong> The coordinates are pushed around by sine and cosine waves of themselves, several times in a row. Each pass folds the space a little further, which is what turns smooth stripes into marbled paint. Time is fed into the waves, so it never stops moving.</li>
+                <li><strong>Few colours, sharp bands.</strong> The stirred value is cut into two or three colour bands with a high contrast, so it reads like flat paint rather than a soft gradient, and it's drawn at a low resolution so the pixels show.</li>
+            </ul>
+            <p>Its connection to my site is obvious: the homepage is a set of trading cards, and Balatro shows how a card game's table can have as much personality as the cards on it.</p>
+        </section>
+
+        <section>
+            <h3>How the generator uses them</h3>
+            <ul>
+                <li><strong>Two layers</strong>, A and B, each with its own pattern, palette and motion, mixed together (half and half, as on the SNES, or with other blends, including alternating scanlines).</li>
+                <li><strong>Patterns</strong> are drawn by the shader, not stored: stripes, checks, diamonds, rings, dots, zigzags, waves, weaves, spirals and marble. Or an image you give it, cut down to a few colours.</li>
+                <li><strong>Scanline distortion</strong> with the three EarthBound-style modes: wave, interlaced and squash.</li>
+                <li><strong>Swirl</strong> from the Balatro-style field: spin, twist (spin that grows towards the edges) and stir (the repeated wave fold), on any pattern.</li>
+                <li><strong>Left out on purpose: palette cycling.</strong> I built it first, and it was a lot to look at: whole areas of colour stepping and flashing several times a second. The colours here stay put, and all the movement comes from wobble, swirl and drift instead, which is calmer and safer to watch.</li>
+                <li><strong>Low resolution, hard pixels</strong> and optional scanlines, with frame rates of 15 or 30 fps for a choppier, older feel.</li>
+                <li><strong>Images</strong>: an image's colours become the palette (reduced to a few colours with a median-cut, the same idea old image converters used), and the image itself can be a layer, which then ripples and swirls like any pattern.</li>
+            </ul>
+            <p>Every background can be saved as a PNG or a short video, and <em>Copy settings</em> gives the exact recipe, so a favourite can later become the homepage background, with a different set of colours for light and dark mode.</p>
+        </section>
+
+        <section class="bg-credits">
+            <h3>Credits and references</h3>
+            <ul>
+                <li><a href="https://gjtorikian.online/Earthbound-Battle-Backgrounds-JS/" rel="noopener noreferrer">EarthBound Battle Backgrounds JS</a> by Garen Torikian (MIT licensed), which reads the original backgrounds from the game and documents the distortion and palette maths. It's how I learned the formulas above.</li>
+                <li>The Balatro background recreation on <a href="https://www.shadertoy.com/view/XXtBRr" rel="noopener noreferrer">Shadertoy</a>, and Balatro itself by LocalThunk.</li>
+                <li>EarthBound and Mother 2 are © Nintendo, Ape and HAL Laboratory; Balatro is © LocalThunk and Playstack. This is an independent study, not affiliated with either.</li>
+            </ul>
+        </section>
+    </article>
+
+    <script src="../../assets/js/theme.js"></script>
+    <script src="backgrounds.js"></script>
+</body>
+</html>

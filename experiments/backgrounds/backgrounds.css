@@ -1,0 +1,145 @@
+/* Background generator. Loaded after theme.css (colours, fonts, MODE /
+   MOTION buttons). The preview canvas renders at a low resolution and is
+   scaled up with hard pixel edges; the controls sit beside it, and the
+   notes run underneath. */
+
+body { background: var(--bg); color: var(--text); font-family: var(--sans); }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { color: var(--orange); }
+
+/* ── Top strip, set like the project pages ──────────────── */
+.bg-door { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; padding: 10px clamp(16px, 3vw, 36px); border-bottom: 1px solid var(--border); }
+.bg-home,
+.bg-door #theme-toggle,
+.bg-door #motion-toggle {
+    display: inline-flex; align-items: center; gap: 0.3em; min-height: 2.75rem; padding: 0 6px;
+    font: 700 1rem/1 var(--narly); letter-spacing: 0.02em; text-transform: none;
+    color: var(--text); background: none; border: 0; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.bg-home { margin-left: -6px; }
+.bg-home:hover, .bg-door #theme-toggle:hover, .bg-door #motion-toggle:hover { color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
+.bg-door #theme-toggle span, .bg-door #motion-toggle span { color: var(--orange); }
+.bg-title { font: 0.8125rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+.bg-door .theme-controls { margin-left: auto; flex-direction: row; align-items: center; gap: 0 6px; }
+
+/* ── Layout ─────────────────────────────────────────────── */
+.bg-main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 24px; align-items: start; padding: 20px clamp(16px, 3vw, 36px) 30px; }
+
+/* ── Stage ──────────────────────────────────────────────── */
+.bg-stage { position: relative; background: #000; border: 1px solid var(--border); overflow: hidden; }
+.bg-stage canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+/* Scanlines: one dark band per rendered row (--rows is set by backgrounds.js), and a vignette */
+.bg-crt {
+    position: absolute; inset: 0; pointer-events: none; opacity: var(--scan, 0);
+    background:
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+        linear-gradient(rgba(0, 0, 0, 0.55) 50%, transparent 50%);
+    background-size: 100% 100%, 100% calc(100% / var(--rows, 180));
+}
+.bg-nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: #fff; font: 0.9rem var(--mono); }
+.bg-nogl[hidden] { display: none; }
+/* The warning covers the preview completely until Start is pressed */
+.bg-warning {
+    position: absolute; inset: 0; z-index: 2; overflow: auto;
+    display: grid; align-content: center; justify-items: start; gap: 12px;
+    padding: clamp(16px, 4vw, 44px); background: var(--bg-panel); color: var(--text); line-height: 1.55;
+}
+.bg-warning[hidden] { display: none; }
+.bg-warning h2 { font: 700 clamp(1.4rem, 3vw, 2rem)/1.1 var(--narly); color: var(--text-bright); }
+.bg-warning p { max-width: 38rem; font-size: 0.95rem; }
+.bg-warning strong { color: var(--text-bright); }
+.bg-warning-skip { display: inline-flex; align-items: center; gap: 8px; min-height: 2.5rem; font-size: 0.875rem; color: var(--text-dim); cursor: pointer; }
+.bg-warning-skip input { width: 1.1rem; height: 1.1rem; accent-color: var(--orange); }
+.bg-stage:has(.bg-warning:not([hidden])) { min-height: min(26rem, 80vh); }
+.bg-stage:fullscreen { display: grid; place-items: center; border: 0; }
+.bg-stage:fullscreen canvas { width: 100vw; height: 100vh; object-fit: contain; }
+
+/* Which layer the buttons change: a three-way switch above them */
+.bg-target { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; border: 0; padding: 0; }
+.bg-target legend { float: left; margin-right: 4px; font: 0.75rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-label); }
+.bg-target label { position: relative; cursor: pointer; }
+.bg-target input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bg-target span {
+    display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 14px;
+    font: 700 0.95rem var(--narly); letter-spacing: 0.02em; color: var(--text);
+    border: 1px solid var(--border-mid); border-radius: 999px;
+}
+.bg-target label:hover span { border-color: var(--orange); }
+.bg-target input:checked + span { background: var(--orange); color: var(--on-accent); border-color: var(--orange); }
+.bg-target input:focus-visible + span { outline: 2px solid var(--text-bright); outline-offset: 2px; }
+
+.bg-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bg-btn {
+    position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 14px;
+    font: 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    background: transparent; color: var(--text-bright); border: 1px solid var(--border-mid); border-radius: 999px; cursor: pointer;
+}
+.bg-btn:hover { border-color: var(--orange); color: var(--orange); }
+.bg-btn:focus-visible, .bg-upload:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
+.bg-btn[hidden] { display: none; }
+.bg-btn-main { background: var(--orange); color: var(--on-accent); border-color: var(--orange); }
+.bg-btn-main:hover { background: transparent; }
+.bg-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.bg-status { min-height: 1.4em; margin-top: 10px; font: 0.8125rem var(--mono); color: var(--orange); }
+.bg-hint { font-size: 0.85rem; color: var(--text-dim); line-height: 1.5; }
+kbd { font: 0.75rem var(--mono); border: 1px solid var(--border-mid); border-radius: 3px; padding: 1px 5px; color: var(--text-bright); }
+body.is-dropping .bg-stage { outline: 3px dashed var(--orange); outline-offset: 4px; }
+
+/* ── Settings panel ─────────────────────────────────────── */
+.bg-panel { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; overscroll-behavior: contain; background: var(--bg-panel); border: 1px solid var(--border); padding: 14px; }
+.bg-group { display: grid; gap: 10px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.bg-group:last-child { border-bottom: 0; margin-bottom: 0; }
+.bg-group h4 { font: 0.72rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-label); margin-top: 6px; }
+.bg-field { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4.25rem; align-items: center; gap: 8px; font-size: 0.875rem; }
+.bg-field > span:first-child { color: var(--text); }
+.bg-field select { grid-column: 2 / -1; }
+.bg-field.is-check { grid-template-columns: 7.5rem auto; }
+.bg-num {
+    width: 100%; min-height: 2rem; padding: 2px 4px; box-sizing: border-box;
+    font: 0.8rem var(--mono); text-align: right; color: var(--text-bright);
+    background: var(--bg); border: 1px solid var(--border-mid); border-radius: 3px;
+    -moz-appearance: textfield; appearance: textfield;
+}
+.bg-num::-webkit-inner-spin-button, .bg-num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.bg-num:hover { border-color: var(--orange); }
+.bg-num:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.bg-field select, .bg-field input[type="range"] { width: 100%; min-height: 2rem; accent-color: var(--orange); }
+.bg-field select { font: 0.875rem var(--sans); color: var(--text-bright); background: var(--bg); border: 1px solid var(--border-mid); padding: 4px 6px; }
+.bg-field input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--orange); }
+
+.bg-swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bg-swatch { position: relative; width: 2rem; height: 2rem; border: 1px solid var(--border-mid); border-radius: 4px; overflow: hidden; }
+.bg-swatch input { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); border: 0; padding: 0; cursor: pointer; }
+.bg-swatch:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
+.bg-mono > label { color: var(--text); }
+.bg-mono-pick { grid-column: 2 / -1; display: flex; align-items: center; gap: 10px; }
+.bg-mono-note { font-size: 0.8rem; color: var(--text-dim); }
+
+.bg-tabs { display: flex; gap: 0; margin-bottom: 12px; border: 1px solid var(--border-mid); }
+.bg-tabs button { flex: 1; min-height: 2.5rem; font: 700 0.95rem var(--narly); letter-spacing: 0.02em; background: none; color: var(--text); border: 0; cursor: pointer; }
+.bg-tabs button + button { border-left: 1px solid var(--border-mid); }
+.bg-tabs button[aria-selected="true"] { background: var(--orange); color: var(--on-accent); }
+.bg-tabs button:focus-visible { outline: 2px solid var(--text-bright); outline-offset: -4px; }
+.bg-layer[hidden] { display: none; }
+
+/* ── Notes ──────────────────────────────────────────────── */
+.bg-notes { max-width: 46rem; margin: 10px auto 0; padding: 30px clamp(16px, 3vw, 36px) 80px; border-top: 1px solid var(--border); line-height: 1.7; }
+.bg-notes h2 { font: 700 clamp(1.8rem, 4vw, 2.6rem)/1.05 var(--narly); color: var(--text-bright); margin-bottom: 18px; }
+.bg-notes h3 { font: 700 1.25rem/1.2 var(--narly); color: var(--text-bright); margin: 34px 0 10px; letter-spacing: 0.02em; }
+.bg-notes p { margin-bottom: 1em; }
+.bg-notes .bg-lede { font-size: 1.1rem; color: var(--text-bright); }
+.bg-notes ul { padding-left: 1.2em; display: grid; gap: 10px; margin-bottom: 1em; }
+.bg-notes strong { color: var(--text-bright); }
+.bg-notes code { font: 0.85rem var(--mono); background: var(--bg-panel); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; }
+.bg-credits { font-size: 0.9rem; color: var(--text-dim); }
+.bg-notes a { color: var(--text-bright); }
+
+/* ── Smaller screens ────────────────────────────────────── */
+@media (max-width: 960px) {
+    .bg-main { grid-template-columns: 1fr; }
+    .bg-panel { position: static; max-height: none; }
+}
+@media (max-width: 420px) {
+    .bg-field { grid-template-columns: 6rem minmax(0, 1fr) 3.75rem; }
+    .bg-title { display: none; }
+}

@@ -26,3 +26,5 @@ Notes
 - Art is lazy-loaded: a card only downloads the variant it shows, and only
   once it's near the visible part of its rail.
 - Aim for under ~300 KB per image.
+- Pixel art (hard-edged, few colours) can stay PNG: JPG blurs the edges and
+  the PNG is often smaller anyway (backgrounds_reg/full.png are ~20-30 KB).

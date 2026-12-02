@@ -1,0 +1,14 @@
+/* Homepage background (assets/js/home-background.js draws it).
+   A fixed canvas behind everything: z-index -1 puts it above the page's
+   own background colour but under all the content. It's faded so text
+   laid straight over it (the top bar, the name, the intro) stays easy to
+   read; the section tabs and pages have solid backgrounds of their own.
+   Change the strength here: higher shows more of the pattern. */
+#home-bg {
+    position: fixed; inset: 0; z-index: -1;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    opacity: var(--home-bg-strength, 0.4);
+}
+:root.light-mode #home-bg { opacity: var(--home-bg-strength-light, 0.4); }
