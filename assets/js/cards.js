@@ -184,7 +184,7 @@
            readable. --rail-zoom stays 1 wherever PER_ROW fit at full size.
            Tune these two numbers to taste. */
         var PER_ROW = 2;       // cards to fit across the row, if MIN_ZOOM allows
-        var MIN_ZOOM = 0.8;    // smallest a card gets: 0.8 = 80% of full size
+        var MIN_ZOOM = 0.6;    // smallest a card gets: 0.6 = 60% of full size
         var ZOOM_OK = !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'));
         var zoom = 1, cardW = 0;   // cardW: one card's width on screen, in px
         function fitRow() {

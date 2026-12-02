@@ -47,7 +47,7 @@
 
 /* Narrow screens: cards.js sets --rail-zoom on the rail and the whole card
    (art, text, frame) scales down together, so it keeps its desktop layout.
-   It never goes below cards.js's MIN_ZOOM (80%), and stays 1 wherever
+   It never goes below cards.js's MIN_ZOOM (60%), and stays 1 wherever
    two cards already fit at full size. */
 @supports (zoom: 0.5) {
     .card-rail .card {
