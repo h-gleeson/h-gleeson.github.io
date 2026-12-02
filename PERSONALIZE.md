@@ -50,7 +50,7 @@ Keep text on separate layers from your artwork so titles and descriptions can re
 
 Every card shares one back: black, a giant cropped G, your name beside it, HG index corners and a short list (architecture, drawings, models, maps, experiments). It is drawn in `assets/js/cards.js` (`BACK_SVG`) and only shows while a card is turning over: when a section deals its cards, when a section closes, when a pack card is revealed, and in a project page's vitrine (opening it, and switching Regular / Full art). The animations are in `assets/css/cards.css` under "Card back", "Glare", "Idle float" and "Deal-in animation", and they all stop with MOTION: OFF.
 
-The existing image assets are in `assets/images/cards/`. Card styling lives in `assets/css/cards.css`; the surrounding homepage (the collector's binder) is styled in `assets/css/binder.css`, and its checklist is built by `assets/js/collection.js`. The dealing, tilt, random full-art behavior, Prev / Next buttons and the "View all cards" grid are in `assets/js/cards.js`.
+The existing image assets are in `assets/images/cards/`. Card styling lives in `assets/css/cards.css`; the surrounding homepage (the collector's binder) is styled in `assets/css/binder.css`, and its checklist is built by `assets/js/collection.js`. The dealing, tilt, random full-art behavior, Prev / Next buttons and the "View all cards" grid are in `assets/js/cards.js`. The homepage's extra card tricks (the deck deal, a trick when a card is clicked or tapped, the hover wiggle, fidgeting, turning over to open, cards travelling to and from the grid, and the Shuffle button) are in `assets/js/card-tricks.js` and `assets/css/card-tricks.css`; they only move the cards, never restyle them.
 
 Optional later additions: a few symbols drawn by you, a process image with a caption, or a short personal line on a card. These do not need to be consistent jokes or a complete icon set.
 
@@ -94,4 +94,4 @@ Every page has a description and a 1200 × 630 preview image in `assets/images/s
 ## Colour and motion
 
 - The accent presets and the custom colour keep their hue, but `assets/js/theme-init.js` lightens or darkens accent-coloured text until it is readable in the current mode. If you add a preset in `assets/js/theme.js`, it is handled automatically.
-- The homepage **MOTION** switch (and a visitor's "reduce motion" system setting) holds the card shimmer, dealing and tilt still. The interactive facade has its own **pause motion** button.
+- The homepage **MOTION** switch (and a visitor's "reduce motion" system setting) holds the card shimmer, dealing, tilt and card tricks still (and hides the Shuffle button). The interactive facade has its own **pause motion** button.
