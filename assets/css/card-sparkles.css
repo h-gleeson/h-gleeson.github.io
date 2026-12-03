@@ -1,0 +1,33 @@
+.card-sparkles {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.card-sparkles i {
+    position: absolute;
+    width: var(--spark-size);
+    height: var(--spark-size);
+    opacity: 0;
+    background: #fff7d5;
+    clip-path: polygon(50% 0%, 61% 37%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0% 50%, 39% 37%);
+    animation: full-art-sparkle 950ms ease-out var(--spark-delay) both;
+}
+
+.card-sparkles i:nth-child(3n) { background: #eac36b; }
+.card-sparkles i:nth-child(3n + 1) { background: #fff; }
+
+@keyframes full-art-sparkle {
+    0% { opacity: 0; transform: translate(-50%, 0) scale(0.15) rotate(-25deg); }
+    25% { opacity: 1; transform: translate(-50%, -4px) scale(1) rotate(0deg); }
+    55% { opacity: 0.85; }
+    100% { opacity: 0; transform: translate(-50%, var(--spark-drift)) scale(0.1) rotate(65deg); }
+}
+
+:root.reduce-motion .card-sparkles { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .card-sparkles { display: none; }
+}
